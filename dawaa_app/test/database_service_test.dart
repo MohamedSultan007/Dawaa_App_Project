@@ -1,0 +1,673 @@
+import 'dart:io';
+
+import 'package:dawaa_app/data/database_service.dart';
+import 'package:dawaa_app/data/models.dart';
+import 'package:dawaa_app/data/dosage_form.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+const dbPath = '/home/mohameds/dawaa/data_pipeline/output/dawaa_en.db';
+
+void expectBrandOrder(List<ProductItem> products) {
+  for (var index = 1; index < products.length; index++) {
+    final previous = products[index - 1];
+    final current = products[index];
+    if (previous.popularityScore != current.popularityScore) {
+      expect(previous.popularityScore, greaterThan(current.popularityScore));
+    } else if (previous.priceEgp != current.priceEgp) {
+      expect(
+        previous.priceEgp ?? double.infinity,
+        lessThan(current.priceEgp ?? double.infinity),
+      );
+    } else {
+      expect(
+        previous.tradeName.compareTo(current.tradeName),
+        lessThanOrEqualTo(0),
+      );
+    }
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final service = DatabaseService.instance;
+  late Database reference;
+
+  setUpAll(() async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    reference = await databaseFactory.openDatabase(
+      dbPath,
+      options: OpenDatabaseOptions(readOnly: true, singleInstance: false),
+    );
+  });
+
+  tearDownAll(() => reference.close());
+  tearDown(service.close);
+
+  test(
+    'Concurrent initialization extracts once and replaces a truncated cache',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('dawaa_test_');
+      final originalPath = await databaseFactory.getDatabasesPath();
+      try {
+        await databaseFactory.setDatabasesPath(directory.path);
+        final legacy = [
+          for (final version in [1, 2, 3])
+            File('${directory.path}/dawaa_en_v$version.db'),
+        ];
+        for (final old in legacy) {
+          await old.writeAsString('old');
+        }
+        final file = File('${directory.path}/dawaa_en_v4.db');
+        for (var attempt = 0; attempt < 2; attempt++) {
+          if (attempt == 1) await file.writeAsString('truncated');
+          var extracting = false;
+          final first = service.init(onExtracting: () => extracting = true);
+          expect(service.init(), same(first));
+          await first;
+          expect(extracting, isTrue);
+          for (final old in legacy) {
+            expect(await old.exists(), isFalse);
+          }
+          expect((await service.getStats()).totalProducts, 51021);
+          expect(await file.length(), await File(dbPath).length());
+          expect(await File('${file.path}.tmp').exists(), isFalse);
+          await service.close();
+        }
+        final timestamp = await file.lastModified();
+        await service.init(
+          onExtracting: () =>
+              fail('Valid database must not be extracted again.'),
+        );
+        expect(await file.lastModified(), timestamp);
+      } finally {
+        await service.close();
+        await databaseFactory.setDatabasesPath(originalPath);
+        await directory.delete(recursive: true);
+      }
+    },
+  );
+
+  group('Prebuilt database', () {
+    setUp(() => service.initWithPath(dbPath));
+
+    test(
+      'SQL and local form rules agree across both markets and all forms',
+      () async {
+        for (final market in ['EG', 'UK']) {
+          final rows = await reference.rawQuery(
+            'SELECT * FROM products WHERE market = ?',
+            [market],
+          );
+          final local = {
+            for (final row in rows)
+              row['id'] as int: classifyProductDosageForm(
+                ProductItem.fromMap(row),
+              ),
+          };
+          for (final form in DosageFormFilter.values.skip(1)) {
+            final rule = form.predicate;
+            final hits = await reference.rawQuery(
+              'SELECT p.id FROM products p WHERE p.market = ? AND ${rule.sql}',
+              [market, ...rule.args],
+            );
+            final ids = hits.map((row) => row['id']).toSet();
+            final expected = local.keys
+                .where((id) => local[id]!.contains(form))
+                .toSet();
+            expect(ids.difference(expected), isEmpty, reason: '$market $form');
+            expect(expected.difference(ids), isEmpty, reason: '$market $form');
+          }
+        }
+      },
+    );
+
+    test(
+      'Injection results exclude topical routes and shampoos in all chapters',
+      () async {
+        const form = DosageFormFilter.injections;
+        const excluded = {
+          'Topical',
+          'Medicated Soap',
+          'Ophthalmic (Eye)',
+          'Otic (Ear)',
+          'Nasal',
+          'Rectal',
+          'Vaginal',
+        };
+        final matches = <int, ProductItem>{};
+        for (final chapter in await service.getChapters()) {
+          final products = await service.getProductsByChapter(
+            chapter.code,
+            marketFilter: 'ALL',
+            dosageForm: form,
+            limit: 51021,
+          );
+          for (final product in products) {
+            matches[product.id] = product;
+          }
+        }
+        final rows = await reference.rawQuery('SELECT * FROM products');
+        expect(rows, hasLength(51021));
+        for (final row in rows) {
+          final product = ProductItem.fromMap(row);
+          if (!excluded.contains(product.route) &&
+              !product.tradeName.toLowerCase().contains('shampoo')) {
+            continue;
+          }
+          expect(
+            matches.containsKey(product.id),
+            isFalse,
+            reason: product.tradeName,
+          );
+          expect(
+            classifyProductDosageForm(product),
+            isNot(contains(form)),
+            reason: product.tradeName,
+          );
+        }
+        for (final id in [10797, 23517, 12260]) {
+          // Ceftriaxone vial, diclofenac ampoule, insulin injection.
+          expect(matches, contains(id));
+          expect(classifyProductDosageForm(matches[id]!), contains(form));
+        }
+      },
+    );
+
+    test('SQL and Dart apply the same injection token boundaries', () async {
+      final rule = DosageFormFilter.injections.predicate;
+      final sample = (await reference.rawQuery(
+        'SELECT * FROM products LIMIT 1',
+      )).single;
+      for (final (name, route, expected) in [
+        ('Drug 10 mg AMP.', 'Other', true),
+        ('AMP 10 ml', 'Other', true),
+        ('Drug amps', 'Other', true),
+        ('Drug-ampule', 'Other', true),
+        ('Drug (ampoules)', 'Other', true),
+        ('Drug / inj.', 'Other', true),
+        ('Drug vial', 'Other', true),
+        ('Drug infusion', 'Other', true),
+        ('Drug syringe', 'Other', true),
+        ('Cramps', 'Other', false),
+        ('Ampicillin', 'Other', false),
+        ('Example', 'Other', false),
+        ('Drug shampoo', 'Injection', false),
+        ('Drug amp', 'Topical', false),
+        ('Drug injection', 'Medicated Soap', false),
+        ('Drug vial', 'Ophthalmic (Eye)', false),
+        ('Drug', 'Injection', true),
+      ]) {
+        final result = await reference.rawQuery(
+          'SELECT 1 FROM (SELECT ? AS route, ? AS trade_name_lc) p WHERE ${rule.sql}',
+          [route, name.toLowerCase(), ...rule.args],
+        );
+        expect(result.isNotEmpty, expected, reason: name);
+        final product = ProductItem.fromMap({
+          ...sample,
+          'route': route,
+          'trade_name': name,
+        });
+        expect(
+          classifyProductDosageForm(product)
+              .contains(DosageFormFilter.injections),
+          expected,
+          reason: name,
+        );
+      }
+    });
+
+    test('Form availability is cached per subgroup and products keep popularity order across pages', () async {
+      final forms = await service.getAvailableDosageFormsForChapter('05');
+      expect(forms.first, DosageFormFilter.all);
+      expect(
+        await service.getAvailableDosageFormsForChapter('05'),
+        same(forms),
+      );
+      final subgroup = await service.getAvailableDosageFormsForChapter(
+        '05',
+        sectionCode: '0504',
+      );
+      expect(subgroup, isNot(contains(DosageFormFilter.topical)));
+      for (final form in [
+        DosageFormFilter.tabletsCapsules,
+        DosageFormFilter.injections,
+        DosageFormFilter.drops,
+        DosageFormFilter.topical,
+      ]) {
+        expect(forms, contains(form));
+        final first = await service.getProductsByChapter(
+          '05',
+          dosageForm: form,
+          limit: 3,
+        );
+        final next = await service.getProductsByChapter(
+          '05',
+          dosageForm: form,
+          limit: 3,
+          offset: 3,
+        );
+        final products = [...first, ...next];
+        expect(products.map((p) => p.id).toSet(), hasLength(6));
+        for (final p in products) {
+          expect(p.market, 'EG');
+          expect(classifyProductDosageForm(p), contains(form));
+        }
+        final scores = products.map((p) => p.popularityScore).toList();
+        expect(
+          scores,
+          orderedEquals([...scores]..sort((a, b) => b.compareTo(a))),
+        );
+      }
+      expect(
+        await service.getAvailableDosageFormsForChapter(
+          '16',
+          marketFilter: 'UK',
+        ),
+        [DosageFormFilter.all],
+      );
+    });
+
+    test(
+      'Ingredient matches require a linked form in the selected market',
+      () async {
+        for (final market in ['EG', 'UK', 'ALL']) {
+          final ingredients = await service.getIngredientsByChapter(
+            '05',
+            sectionCode: '0501',
+            query: 'amoxicillin',
+            dosageForm: DosageFormFilter.injections,
+            marketFilter: market,
+          );
+          expect(ingredients.map((i) => i.id).contains(821), market != 'UK');
+        }
+      },
+    );
+
+    test(
+      'Oversized pages bypass retention and recent normal pages stay cached',
+      () async {
+        final first = await service.getProductsByChapter('05', limit: 201);
+        expect(first, hasLength(201));
+        final page = await service.getProductsByChapter('05');
+        final again = await service.getProductsByChapter('05', limit: 201);
+        expect(again, isNot(same(first)));
+        expect(again.map((p) => p.id), orderedEquals(first.map((p) => p.id)));
+        expect(await service.getProductsByChapter('05'), same(page));
+        for (var offset = 1; offset <= 48; offset++) {
+          await service.getProductsByChapter('05', limit: 1, offset: offset);
+        }
+        expect(await service.getProductsByChapter('05'), isNot(same(page)));
+      },
+    );
+
+    test('Dataset totals match the release', () async {
+      final stats = await service.getStats();
+      expect(stats.totalProducts, 51021);
+      expect(stats.egProducts, 25070);
+      expect(stats.ukProducts, 25951);
+      expect(stats.totalIngredients, 7787);
+      expect(stats.totalMonographs, 2425);
+      expect(stats.totalChapters, 16);
+    });
+
+    test('BNF hierarchy leads to products and ingredients', () async {
+      final chapters = await service.getChapters();
+      expect(chapters, hasLength(16));
+      for (var index = 0; index < chapters.length; index++) {
+        expect(chapters[index].displayOrder, index + 1);
+        expect(chapters[index].isOtcChapter, index == 15);
+      }
+      expect(chapters.last.name, 'OTC & Skin/Hair Care');
+      expect(chapters.first.name, 'Infections & Antibiotics');
+      expect(chapters.map((c) => c.totalCount).reduce((a, b) => a + b), 51021);
+      final sections = await service.getSections('01');
+      expect(
+        sections.map((s) => s.displayOrder),
+        orderedEquals(List.generate(sections.length, (i) => i + 1)),
+      );
+      final section = sections.singleWhere((s) => s.code == '0101');
+      final paragraphs = await service.getParagraphs(section.code);
+      final paragraph = paragraphs.first;
+      expect(paragraph.sectionCode, section.code);
+      expect(paragraph.chapterCode, '01');
+      expect(section.totalCount, greaterThanOrEqualTo(paragraph.totalCount));
+      final products = await service.getProductsByParagraph(
+        paragraph.code,
+        limit: 500,
+      );
+      expect(products, isNotEmpty);
+      expect(products, hasLength(paragraph.totalCount));
+      expect(products.map((p) => p.market).toSet(), {'EG', 'UK'});
+      for (var index = 1; index < products.length; index++) {
+        final previous = products[index - 1];
+        final current = products[index];
+        if (previous.popularityScore == current.popularityScore) {
+          expect(
+            previous.tradeName.compareTo(current.tradeName),
+            lessThanOrEqualTo(0),
+          );
+        } else {
+          expect(
+            previous.popularityScore,
+            greaterThan(current.popularityScore),
+          );
+        }
+      }
+      for (final product in products) {
+        expect(product.chapterName, 'GI & Hepatology');
+        expect(product.sectionName, section.name);
+        expect(product.paragraphName, paragraph.name);
+      }
+      final uk = await service.getProductsByParagraph(
+        paragraph.code,
+        marketFilter: 'UK',
+        limit: 5,
+      );
+      expect(uk, hasLength(5));
+      expect(uk.every((p) => p.market == 'UK'), isTrue);
+      final ingredients = await service.getIngredientsByParagraph(
+        paragraph.code,
+      );
+      expect(ingredients, isNotEmpty);
+      expect(
+        ingredients.every((i) => i.bnfParagraphCode == paragraph.code),
+        isTrue,
+      );
+      for (var n = 1; n < ingredients.length; n++) {
+        final previous = ingredients[n - 1];
+        final current = ingredients[n];
+        if (current.popularityScore != previous.popularityScore) {
+          expect(
+            previous.popularityScore,
+            greaterThan(current.popularityScore),
+          );
+        } else if (current.hasMonograph == previous.hasMonograph) {
+          expect(
+            current.productCount,
+            lessThanOrEqualTo(previous.productCount),
+          );
+        } else {
+          expect(previous.hasMonograph, isTrue);
+        }
+      }
+    });
+
+    for (final name in ['amlodipine', 'amoxicillin']) {
+      test('$name matches both markets and honors strict filters', () async {
+        final results = await service.searchProducts(name, marketFilter: 'ALL');
+        expect(results.map((p) => p.market).toSet(), {'EG', 'UK'});
+        expect(results.first.tradeName.toLowerCase(), startsWith(name));
+        for (final market in ['EG', 'UK']) {
+          final filtered = await service.searchProducts(
+            name,
+            marketFilter: market,
+            limit: 8,
+          );
+          expect(filtered, hasLength(8));
+          expect(filtered.every((p) => p.market == market), isTrue);
+        }
+      });
+    }
+
+    test(
+      'Both SQL searches handle punctuation and keywords literally',
+      () async {
+        for (final query in [
+          'co-amoxiclav',
+          '500mg/5ml',
+          '(test) OR NOT',
+          '"AND"',
+          'a+b: c*',
+          "x' OR 1=1 --",
+        ]) {
+          await service.searchProducts(query);
+          await service.searchIngredients(query);
+        }
+        for (final query in ['', '   ', '()-*/"']) {
+          expect(await service.searchProducts(query), isEmpty);
+          expect(await service.searchIngredients(query), isEmpty);
+        }
+        expect(
+          await service.searchProducts('co-amoxiclav', marketFilter: 'ALL'),
+          isNotEmpty,
+        );
+        expect(
+          await service.searchProducts('500mg/5ml', marketFilter: 'ALL'),
+          isNotEmpty,
+        );
+      },
+    );
+
+    for (final name in ['domperidone', 'gliclazide', 'mebeverine']) {
+      test('$name resolves to a populated monograph', () async {
+        final matches = await service.searchIngredients(name);
+        final match = matches.first;
+        expect(match.canonicalName, startsWith(name));
+        expect(match.hasMonograph, isTrue);
+        expect(match.productCount, greaterThan(0));
+        final detail = (await service.getIngredientDetail(match.id))!;
+        expect(detail.ingredient.id, match.id);
+        expect(detail.monograph!.ingredientId, match.id);
+        expect(detail.monograph!.ingredientName, match.displayName);
+        expect(detail.monograph!.hasAnyContent, isTrue);
+        expect(detail.egProducts.every((p) => p.isEgypt), isTrue);
+        expect(detail.ukProducts.every((p) => p.market == 'UK'), isTrue);
+        expect(detail.egProducts.length, lessThanOrEqualTo(100));
+        expect(detail.ukProducts.length, lessThanOrEqualTo(100));
+        expect(
+          detail.egProducts.length + detail.ukProducts.length,
+          greaterThan(0),
+        );
+        expectBrandOrder(detail.egProducts);
+        expectBrandOrder(detail.ukProducts);
+      });
+    }
+
+    test(
+      'Ingredient details default to the first 100 ranked products per market',
+      () async {
+        final limited = (await service.getIngredientDetail(285))!;
+        final full = (await service.getIngredientDetail(
+          285,
+          includeAll: true,
+        ))!;
+        expect(limited.egProducts, hasLength(100));
+        expect(full.egProducts, hasLength(192));
+        expect(
+          limited.egProducts.map((p) => p.id),
+          orderedEquals(full.egProducts.take(100).map((p) => p.id)),
+        );
+        expectBrandOrder(full.egProducts);
+        expectBrandOrder(full.ukProducts);
+      },
+    );
+
+    test(
+      'Specialty queries cache pages and order both markets by popularity',
+      () async {
+        final page = await service.getProductsByChapter('05');
+        expect(page, hasLength(60));
+        expect(page.every((p) => p.isEgypt), isTrue);
+        expect(await service.getProductsByChapter('05'), same(page));
+        final second = await service.getProductsByChapter('05', offset: 60);
+        final all = [...page, ...second];
+        expect(all.map((p) => p.id).toSet(), hasLength(120));
+        final scores = all.map((p) => p.popularityScore).toList();
+        expect(
+          scores,
+          orderedEquals([...scores]..sort((a, b) => b.compareTo(a))),
+        );
+        final ingredients = await service.getIngredientsByChapter('05');
+        expect(ingredients.first.displayName, 'Ciprofloxacin');
+        expect(ingredients.first.topEgBrands, contains('CIPROFAR'));
+        expect(ingredients.first.egProductCount, 81);
+        final uk = await service.getIngredientsByChapter(
+          '05',
+          marketFilter: 'UK',
+        );
+        expect(uk, isNotEmpty);
+        expect(uk.every((i) => i.ukProductCount > 0), isTrue);
+        expect(
+          await service.getIngredientsByChapter('16', marketFilter: 'UK'),
+          isEmpty,
+        );
+      },
+    );
+
+    test(
+      'Search combines brand and scientific tokens and caps results',
+      () async {
+        final matches = await service.searchProducts('augmentin / amoxicillin');
+        expect(matches, isNotEmpty);
+        for (final p in matches) {
+          final text = '${p.tradeName} ${p.scientificName}'.toLowerCase();
+          expect(text, contains('augmentin'));
+          expect(text, contains('amoxicillin'));
+          expect(p.isEgypt, isTrue);
+        }
+        final hits = await service.searchProducts('amlodipine', limit: 100);
+        expect(hits, hasLength(50));
+        expect(hits.first.tradeName, startsWith('AMLODIPINE'));
+        expect(
+          (await service.searchIngredients('amlodipine')).first.displayName,
+          'Amlodipine',
+        );
+      },
+    );
+
+    Future<Set<int>> ingredientIds(int id) async {
+      final links = await reference.query(
+        'product_ingredients',
+        columns: ['ingredient_id'],
+        where: 'product_id = ?',
+        whereArgs: [id],
+      );
+      return links.map((row) => row['ingredient_id'] as int).toSet();
+    }
+
+    test(
+      'Amlodipine equivalents share ingredients and alternatives share none',
+      () async {
+        final product = (await service.searchProducts(
+          'amlodipine',
+          marketFilter: 'UK',
+        )).first;
+        final detail = (await service.getProductDetail(product.id))!;
+        final ids = await ingredientIds(product.id);
+        expect(ids, hasLength(1));
+        expect(detail.ingredients.single.id, ids.single);
+        expect(detail.monographs.single.ingredientId, ids.single);
+        expect(detail.monographs.single.hasAnyContent, isTrue);
+        expect(detail.egEquivalents, isNotEmpty);
+        expect(detail.ukEquivalents, isNotEmpty);
+        expect(detail.egEquivalents.length, lessThanOrEqualTo(40));
+        expect(detail.ukEquivalents.length, lessThanOrEqualTo(30));
+        expect(detail.egEquivalents.every((p) => p.isEgypt), isTrue);
+        expect(detail.ukEquivalents.every((p) => p.market == 'UK'), isTrue);
+        expectBrandOrder(detail.egEquivalents);
+        expectBrandOrder(detail.ukEquivalents);
+        expectBrandOrder(detail.therapeuticAlternatives);
+        for (final item in [...detail.egEquivalents, ...detail.ukEquivalents]) {
+          expect(item.id, isNot(product.id));
+          expect(await ingredientIds(item.id), contains(ids.single));
+        }
+        expect(detail.therapeuticAlternatives, isNotEmpty);
+        expect(detail.therapeuticAlternatives.length, lessThanOrEqualTo(25));
+        for (final item in detail.therapeuticAlternatives) {
+          expect(item.bnfParagraphCode, product.bnfParagraphCode);
+          expect((await ingredientIds(item.id)).intersection(ids), isEmpty);
+        }
+      },
+    );
+
+    test(
+      'Combination products prioritize the most shared ingredients',
+      () async {
+        final detail = (await service.getProductDetail(29734))!;
+        final ids = await ingredientIds(detail.product.id);
+        expect(ids, hasLength(2));
+        for (final group in [detail.egEquivalents, detail.ukEquivalents]) {
+          final counts = <int>[];
+          for (final item in group) {
+            counts.add((await ingredientIds(item.id)).intersection(ids).length);
+          }
+          expect(counts, isNotEmpty);
+          for (final shared in counts.toSet()) {
+            expectBrandOrder([
+              for (var i = 0; i < group.length; i++)
+                if (counts[i] == shared) group[i],
+            ]);
+          }
+          expect(counts.last, greaterThan(0));
+          expect(
+            counts,
+            orderedEquals([...counts]..sort((a, b) => b.compareTo(a))),
+          );
+        }
+        for (final item in detail.therapeuticAlternatives) {
+          expect((await ingredientIds(item.id)).intersection(ids), isEmpty);
+        }
+      },
+    );
+
+    test('ID lookup keeps order and duplicates across batches', () async {
+      final ids = [3084, 1, 3083, 1, ...List.generate(950, (i) => 950 - i)];
+      final products = await service.getProductsByIds(ids);
+      expect(products.map((p) => p.id), orderedEquals(ids));
+      expect(await service.getProductsByIds([]), isEmpty);
+      expect(await service.getProductsByIds([-1]), isEmpty);
+      expect(await service.getProductDetail(-1), isNull);
+      expect(await service.getIngredientDetail(-1), isNull);
+    });
+
+    test(
+      'Sampled names and clinical content contain no Arabic characters',
+      () async {
+        final samples = <String?>[];
+        for (final chapter in await service.getChapters()) {
+          samples.add(chapter.name);
+        }
+        for (final name in ['amoxicillin', 'amlodipine', 'mebeverine']) {
+          for (final p in await service.searchProducts(name)) {
+            samples.addAll([
+              p.tradeName,
+              p.scientificName,
+              p.manufacturer,
+              p.route,
+              p.drugClass,
+              p.chapterName,
+              p.sectionName,
+              p.paragraphName,
+            ]);
+          }
+          final ingredient = (await service.searchIngredients(name)).first;
+          final m = (await service.getIngredientDetail(ingredient.id))!
+              .monograph!;
+          samples.addAll([
+            ingredient.canonicalName,
+            m.ingredientName,
+            m.summary,
+            m.whatItIsFor,
+            m.howToTake,
+            m.missedDose,
+            m.overdose,
+            m.commonSideEffects,
+            m.seriousSideEffects,
+            m.whoCanCannotTake,
+            m.pregnancyBreastfeeding,
+            m.interactions,
+            m.foodAlcohol,
+            m.source,
+            m.lastReviewed,
+          ]);
+        }
+        expect(
+          samples.whereType<String>().join(' '),
+          isNot(matches(RegExp(r'[\u0600-\u06FF]'))),
+        );
+      },
+    );
+  });
+}

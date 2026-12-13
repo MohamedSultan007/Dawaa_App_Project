@@ -1,0 +1,19 @@
+
+# Release binaries
+*.apk
+*.aab
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Flutter build
+dawaa_app/build/

@@ -1,0 +1,2452 @@
+{
+  "1004": {
+    "after": "d617b0de580b850260ea2a9c558be97adb4d9ffc59917f1bdbe182c3f4d9411c",
+    "before": "ed8819e719829f49e40ffe706d148c6037ecf20d3f3e886a1ea22812aa54a8a9",
+    "generic": [
+      "TENOFOVIR ALAFENAMIDE"
+    ],
+    "id": "18b2b653-5894-4f7f-ab46-9c9fa83c891e",
+    "name": "tenofovir alafenamide",
+    "reason": "reviewed pairing",
+    "set_id": "72e6b33c-0351-4070-9172-eeaa186c01d2",
+    "substances": [
+      "TENOFOVIR ALAFENAMIDE FUMARATE"
+    ]
+  },
+  "1007": {
+    "after": "11687561d3ee46e7164b721c3f23726a56a2724f77bdd8e3af29ab1ebec761ae",
+    "before": "3d7ae907fbabf88962c88072280b2365421b2d544c27ccc5580c8d3b62ca3d01",
+    "generic": [
+      "SOFOSBUVIR"
+    ],
+    "id": "74c52ec6-8358-4e63-b299-64ec1ff7f434",
+    "name": "sofosbuvir",
+    "reason": "is a fixed-dose combination of",
+    "set_id": "80beab2c-396e-4a37-a4dc-40fdb62859cf",
+    "substances": [
+      "SOFOSBUVIR"
+    ]
+  },
+  "1031": {
+    "after": "c59e5a8eaa3db19ce880d838ee980c323855c0a2fe3b1f37406e94bb959f8a42",
+    "before": "7952e6bb523063b92c30890e5a4edbf9d78b5c667db170048a135f29a2f74b40",
+    "cid": 6178111,
+    "name": "proguanil hydrochloride",
+    "reason": "reviewed pairing",
+    "title": "Proguanil"
+  },
+  "1071": {
+    "after": "c9772aaf5129f2366692e7cb4a2006f872ab048516aa14f95245a99aeef8ce89",
+    "before": "2baccd926bd63a338e12d7e64526d03980ea1ce501302b559babdc3d4580e449",
+    "generic": [
+      "INSULIN DEGLUDEC"
+    ],
+    "id": "e5571110-ca7e-4fcc-88a8-9f1d0104c508",
+    "name": "insulin degludec",
+    "reason": "is a combination of",
+    "set_id": "456c5e87-3dfd-46fa-8ac0-c6128d4c97c6",
+    "substances": [
+      "INSULIN DEGLUDEC"
+    ]
+  },
+  "1074": {
+    "after": "4e795d23aaa2ebfd29af564e6d0fe540eb1e5f881cb5b27663a81205b42118fb",
+    "before": "abef361cf22254109b0c50067f9a8bc0356f3c54add7dc17a07930a146a5ffe6",
+    "generic": [
+      "GLYBURIDE"
+    ],
+    "id": "217890d0-dc57-e148-e063-6294a90a9b0a",
+    "name": "glibenclamide",
+    "reason": "are a combination of",
+    "set_id": "21786ac0-da3c-16cb-e063-6394a90a4596",
+    "substances": [
+      "GLYBURIDE"
+    ]
+  },
+  "1079": {
+    "after": "74ad1967ff35b5b3b2433790740f2863f0a36a24cabf94d64e90720ccaff9b02",
+    "before": "3a787c13ab6aa7ff3249dba46bd8b4f15d22de2f77edef892b71d6d78c84efc7",
+    "generic": [
+      "METFORMIN HYDROCHLORIDE"
+    ],
+    "id": "19e4bfb8-2ed1-4a6b-adf5-853ad2953362",
+    "name": "metformin hydrochloride",
+    "reason": "secondary active",
+    "set_id": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "substances": [
+      "METFORMIN HYDROCHLORIDE"
+    ]
+  },
+  "1083": {
+    "after": "0e71b422d002cf2c488a9545254ac4acaea17fd68d1fe00f2698d8778dbae0ff",
+    "before": "42b2bd9f7c0e5d23085d7f4a81ab196395940e3aafbedee1c7d117f29524f9d8",
+    "generic": [
+      "SAXAGLIPTIN"
+    ],
+    "id": "5844f950-ed79-43de-a6c4-2233878a9222",
+    "name": "saxagliptin",
+    "reason": "is a combination of",
+    "set_id": "6e8d8c4f-96eb-4b64-9c8c-4a5448a23a78",
+    "substances": [
+      "SAXAGLIPTIN HYDROCHLORIDE DIHYDRATE"
+    ]
+  },
+  "1085": {
+    "after": "e2979946d09d8a69bfae038a986ae585d8c8d860c62312c166b3f78e390c3d07",
+    "before": "5f327bb425f4fd3d91e39c12e1df1a0dcd115a6bb7404bcaa621d518d2934839",
+    "generic": [
+      "LINAGLIPTIN"
+    ],
+    "id": "706b12b0-f37f-4e9c-9776-038d78f4b9de",
+    "name": "linagliptin",
+    "reason": "is a combination of",
+    "set_id": "b1da67d4-51e0-41b7-9fe1-7f38c0d1baa1",
+    "substances": [
+      "LINAGLIPTIN"
+    ]
+  },
+  "1089": {
+    "after": "b155d01308457a0720dfda61f96477b235c4b3fadc8f090adeb4eaeb66fb2542",
+    "before": "e1d95e3f0f60fd7791f59fcb71f027e601db9d9dbd8bd3bf3503b6fde4e11748",
+    "cid": 90472060,
+    "name": "lixisenatide",
+    "reason": "is a combination of",
+    "title": "Lixisenatide"
+  },
+  "1091": {
+    "after": "63246c9d99f4d8230e2cbbc0dc65d3de7a5cb869937b60400803967c1615a77d",
+    "before": "5df65e726e493653dcdf68a384b3ffa3211742d13b14844f3a1bd8098f0d4cb3",
+    "generic": [
+      "ALOGLIPTIN"
+    ],
+    "id": "b2747bb4-79a6-4e24-aa7c-79fe610523e1",
+    "name": "alogliptin",
+    "reason": "are a combination of",
+    "set_id": "38d30e4f-4212-4f7a-96b5-74b277b56cba",
+    "substances": [
+      "ALOGLIPTIN BENZOATE"
+    ]
+  },
+  "1094": {
+    "after": "ab5a846260dc24ae11d7851e280715361ce86336ac829a73fab41024bb380828",
+    "before": "b40d3c33ccb9a8d456c09975e0543be35ac8cac6a8a12a1a90d59d236a460131",
+    "generic": [
+      "EMPAGLIFLOZIN"
+    ],
+    "id": "46a68ec5-d52b-46dd-920f-38eff4165301",
+    "name": "empagliflozin",
+    "reason": "is a combination of",
+    "set_id": "1782b947-4a72-4feb-a488-1469d9af82bd",
+    "substances": [
+      "EMPAGLIFLOZIN"
+    ]
+  },
+  "1102": {
+    "after": "1d4fd8b198569780f7dbde0b8d80ef973af33959bd2de8216564449d32eddd10",
+    "before": "25a732bd3e5ed5f12081e097c113a99fe1ff5cf01cee5bc7af937f30da05a390",
+    "generic": [
+      "ERTUGLIFLOZIN"
+    ],
+    "id": "17e6fd06-3cc6-4bad-8809-76e38dbc4471",
+    "name": "ertugliflozin",
+    "reason": "is a combination of",
+    "set_id": "e6f3e718-bb99-48f1-ab94-b9f0af05fed6",
+    "substances": [
+      "ERTUGLIFLOZIN PIDOLATE"
+    ]
+  },
+  "1113": {
+    "after": "347dc9e38ae2db1b53bc3fcb166bd7041ed95adaca28a23e3b05a1f109af3c23",
+    "before": "3a787c13ab6aa7ff3249dba46bd8b4f15d22de2f77edef892b71d6d78c84efc7",
+    "generic": [
+      "SITAGLIPTIN"
+    ],
+    "id": "5e9c2adc-02b6-452b-8c25-12cdaf989152",
+    "name": "sitagliptin",
+    "reason": "is a combination of",
+    "set_id": "194c3718-5eb5-4cf5-85d0-2bb1ed8293b8",
+    "substances": [
+      "SITAGLIPTIN PHOSPHATE"
+    ]
+  },
+  "1117": {
+    "after": "e1a335963597cd3538d74703860516d5f1977793d68e24a589592382eef42bf2",
+    "before": "9b5ba392633908548b523e1f2fe290c1f00ec2441f2a2f58c07fa30b408a22b0",
+    "generic": [
+      "DEXTROSE"
+    ],
+    "id": "4d2d3d3d-d96f-4005-e063-6394a90afd9a",
+    "name": "glucose",
+    "reason": "reviewed pairing",
+    "set_id": "4d2d3d3d-d96e-4005-e063-6394a90afd9a",
+    "substances": [
+      "DEXTROSE MONOHYDRATE"
+    ]
+  },
+  "1128": {
+    "after": "95a939c0bc29e709dbaf1acb23fc34559c18f1138610091a2e90d62cdac5109c",
+    "before": "eb28bf618a61b2d7485ed77f6aaf566c657a320cdb4e5f1750cfad357740b160",
+    "generic": [
+      "IODINE"
+    ],
+    "id": "4cd627b7-4d2d-0a03-e063-6294a90ae4f7",
+    "name": "iodine",
+    "reason": "reviewed pairing",
+    "set_id": "857f13fe-51c9-4e5b-b5e2-a981dedabf71",
+    "substances": [
+      "IODINE"
+    ]
+  },
+  "1134": {
+    "after": "c7e7dabc7b4674c001f080a87bc9e93c6050dd1616b2888bf6eebb5ef28913c9",
+    "before": "12df4136a64a4370d0fd664187ea54fe71a0e4cdfa1c31b207832fb447c17a63",
+    "cid": 65478,
+    "name": "betamethasone sodium phosphate",
+    "reason": "reviewed pairing",
+    "title": "Betamethasone Sodium Phosphate"
+  },
+  "1142": {
+    "after": "5d294253299e0ac23a9e242f129cfa8135daf7893561d9b1887d9bf166f91204",
+    "before": "eb28bf618a61b2d7485ed77f6aaf566c657a320cdb4e5f1750cfad357740b160",
+    "generic": [
+      "METHYLPREDNISOLONE"
+    ],
+    "id": "24f454f7-fece-4084-8926-c7e7c7fcbe81",
+    "name": "methylprednisolone",
+    "reason": "reviewed pairing",
+    "set_id": "01f0126c-da22-4ac0-8755-3bc589602e6a",
+    "substances": [
+      "METHYLPREDNISOLONE"
+    ]
+  },
+  "1147": {
+    "after": "e96b749b17123ea96d6aee9fefc4a2672523e9df9e1e3bfbaa7965a368c09589",
+    "before": "4cdd156c909a6d00487ffcbc9607a242edc299011f6c808f7b82eb6f99cccbbc",
+    "generic": [
+      "ESTRADIOL"
+    ],
+    "id": "3fc22c10-fb9e-400b-bbfd-45394485cd07",
+    "name": "oestradiol",
+    "reason": "is a combination of",
+    "set_id": "0137d491-6917-4060-9b32-e0cd7b0badbb",
+    "substances": [
+      "ESTRADIOL"
+    ]
+  },
+  "1150": {
+    "after": "d9c3f7d7253b73263da94be78807b3be39b30a5a4b255d5e18cce4341a6bf479",
+    "before": "7b47fceabed38afd5ddca7e1aadbaeb89a5b8e61456bbc88539e06f4c6e89b0b",
+    "generic": [
+      "ESTRADIOL VALERATE"
+    ],
+    "id": "55f31479-e1dc-2169-e063-6294a90a8817",
+    "name": "estradiol valerate",
+    "reason": "is a combination of",
+    "set_id": "2e5c7559-7420-168d-6272-92bb4d20035d",
+    "substances": [
+      "ESTRADIOL VALERATE"
+    ]
+  },
+  "1162": {
+    "after": "59a300a602add7ec788bde84fcd2ee1ac3258fa330775d224bd7886e346d612f",
+    "before": "10a25339950d1d8f74b76e117487d1ea9d04f57998ca59e2799a23c65f461201",
+    "generic": [
+      "NORETHINDRONE"
+    ],
+    "id": "5a1f7007-bfeb-4899-a1a3-b3c005cbcabb",
+    "name": "norethisterone",
+    "reason": "is a combination of",
+    "set_id": "0d2f8fea-3675-40d2-afd9-9fcb148dbd4b",
+    "substances": [
+      "NORETHINDRONE"
+    ]
+  },
+  "1165": {
+    "after": "32b736927c5af1db0aeaea113cc27b1c87b0c4672bb9096b7ef682504e7b4d7c",
+    "before": "7b47fceabed38afd5ddca7e1aadbaeb89a5b8e61456bbc88539e06f4c6e89b0b",
+    "cid": 68861,
+    "name": "dienogest",
+    "reason": "is a combination of",
+    "title": "Dienogest"
+  },
+  "1171": {
+    "after": "693ea262f4e2507eb7cc3bc6b9f41b30c93b83078d5e38a5f108f1ed3cf52680",
+    "before": "c97fc6e5e6975f77c55d948cf4d66480118266f463be57346013e0dd3a3e7a95",
+    "generic": [
+      "METHYLTESTOSTERONE"
+    ],
+    "id": "12d97eee-36cf-470e-819a-02ec2218fb94",
+    "name": "methyltestosterone",
+    "reason": "reviewed pairing",
+    "set_id": "9bed4886-fcd0-4056-be8d-5bb4d15081ce",
+    "substances": [
+      "METHYLTESTOSTERONE"
+    ]
+  },
+  "118": {
+    "after": "92e1c68d8a511b1801366595e46d5e3130550316657e2a5844cfea40f3419c8b",
+    "before": "eb28bf618a61b2d7485ed77f6aaf566c657a320cdb4e5f1750cfad357740b160",
+    "generic": [
+      "LIDOCAINE HYDROCHLORIDE"
+    ],
+    "id": "10e6f471-d23a-2a9a-e063-6394a90acd55",
+    "name": "lidocaine hydrochloride",
+    "reason": "reviewed pairing",
+    "set_id": "0050d05a-b8e9-c544-e063-6294a90a0243",
+    "substances": [
+      "LIDOCAINE HYDROCHLORIDE"
+    ]
+  },
+  "1245": {
+    "before": "b96371c209ce1d3e1129ad90d6dac06fdfa7c0bc4ede90d08a195d19909b49f2",
+    "generic": [
+      "IBUPROFEN"
+    ],
+    "id": "5e595111-8477-4ec7-8d32-a0aeabc04e1a",
+    "name": "ibuprofen",
+    "reason": null,
+    "set_id": "00872852-680a-41b3-901b-b991b12a176d",
+    "substances": [
+      "IBUPROFEN"
+    ]
+  },
+  "1259": {
+    "after": "d21587b09505fdf74df82a5c8b8db765cf51b42f6b4624792f5fe28c646c3f50",
+    "before": "d1c0ad43a01a13f02667bd6c27f7d458ea6874f0d6f9639bcd718b95eba62327",
+    "generic": [
+      "POVIDONE IODINE"
+    ],
+    "id": "085d4652-ab23-36c0-e063-6294a90a01a9",
+    "name": "povidone iodine",
+    "reason": "reviewed pairing",
+    "set_id": "01bcad25-efdc-426f-ba91-acbdff8421b3",
+    "substances": [
+      "POVIDONE-IODINE"
+    ]
+  },
+  "1274": {
+    "after": "3d14e38b6c8f74cf3303ff36ca9df016d0a5764a0f71acc42d503febb2efa53b",
+    "before": "4cdd156c909a6d00487ffcbc9607a242edc299011f6c808f7b82eb6f99cccbbc",
+    "generic": [
+      "LEVONORGESTREL"
+    ],
+    "id": "5e63d013-fee0-4ed8-bb10-96053a391952",
+    "name": "levonorgestrel",
+    "reason": "is a combination of",
+    "set_id": "01c8c95c-6fbe-4068-915d-74418a6bb570",
+    "substances": [
+      "LEVONORGESTREL"
+    ]
+  },
+  "1275": {
+    "after": "cd7a57cc9b0d647399c8a69d4a8036c3053e39c785054f351220a7b41a1a073d",
+    "before": "17813e6fc1f500ae175a67ade0dbec530f622bd69b7651271c4ee36685577228",
+    "generic": [
+      "NORGESTREL"
+    ],
+    "id": "2729baef-8caf-4c72-8899-fc1d76ebeb98",
+    "name": "norgestrel",
+    "reason": "reviewed pairing",
+    "set_id": "20477912-c1d6-4190-8f6e-00fb122134a1",
+    "substances": [
+      "NORGESTREL"
+    ]
+  },
+  "1277": {
+    "after": "cfc44477ca7695af4cfcdc9c7421c09f9ef4f996dce63cbaadb1d560d5ca9ffa",
+    "before": "44ace7b41cc157a30bbc56a087874bbd23423e063977d30574d99ab4908bf47d",
+    "generic": [
+      "DROSPIRENONE"
+    ],
+    "id": "5a0ab043-729d-904e-e063-6394a90a0cae",
+    "name": "drospirenone",
+    "reason": "is a combination of",
+    "set_id": "db32bc55-f295-4d87-9dbb-0a2f45573dcf",
+    "substances": []
+  },
+  "1279": {
+    "after": "2aedcee26c041e75a1bdd6724eb441e730c99e50af019a9ba6e7c643994daa95",
+    "before": "5980973518a5ee4aae8714d67b798204d224ba8e272d884fb8d66eb0ca0448f2",
+    "generic": [
+      "ETONOGESTREL"
+    ],
+    "id": "13748a04-4d80-4340-9017-9daf83f1da8e",
+    "name": "etonogestrel",
+    "reason": "reviewed pairing",
+    "set_id": "487f8a62-e142-457c-97cc-2e398fde7594",
+    "substances": [
+      "ETONOGESTREL"
+    ]
+  },
+  "1337": {
+    "after": "c4e35693a041c8b4229e5492b43cc65d71d285c14cb72b559e2410909d05b154",
+    "before": "5b7b4099d92a39497bdd230fe708a8d062562c98583d31c6678a1b9c2f7c9d10",
+    "cid": 30323,
+    "name": "daunorubicin",
+    "reason": "is a liposomal combination of",
+    "title": "Daunorubicin"
+  },
+  "1399": {
+    "after": "d99fe0b88be2dee1e82745c5a510d4055076f87aeaa825de4b954bd5ddef0df3",
+    "before": "a7eead00b65db34b98695e4cea43315c1b39ed474aae6ee4ad2ae0dc0e65bf6f",
+    "generic": [
+      "PERTUZUMAB"
+    ],
+    "id": "dfebfe9c-a0c5-41d8-bf11-ed643627e264",
+    "name": "pertuzumab",
+    "reason": "is a combination of",
+    "set_id": "17f85d17-ab71-4f5b-9fe3-0b8c822f69ff",
+    "substances": [
+      "PERTUZUMAB"
+    ]
+  },
+  "1414": {
+    "after": "ad8c55cf005ab8a1e634f3455e38e8aef7efb92372207dc94b6e28ce2baf2e01",
+    "before": "bb9dc4072677800add0293953fb7d853ac587ec734a4cb4688133b02fffaa73c",
+    "generic": [
+      "PEMBROLIZUMAB"
+    ],
+    "id": "2291b8ec-f403-4671-9dda-da13b1a824f8",
+    "name": "pembrolizumab",
+    "reason": "is a combination of",
+    "set_id": "9333c79b-d487-4538-a9f0-71b91a02b287",
+    "substances": [
+      "PEMBROLIZUMAB"
+    ]
+  },
+  "1423": {
+    "after": "f7890656278f82a06f694437daede0c8d26fc33238d07a5b129699e078cc0467",
+    "before": "b542ea868a51fcd4bdf9d771d5f870246b791eba010f4fe6c5719831eae66276",
+    "generic": [
+      "NIRAPARIB"
+    ],
+    "id": "b5e85656-77f8-405d-982e-c3d890a0f99b",
+    "name": "niraparib",
+    "reason": "is a combination of",
+    "set_id": "b7f675e2-159c-490c-b6f4-3f16d9492b7d",
+    "substances": [
+      "NIRAPARIB TOSYLATE"
+    ]
+  },
+  "1436": {
+    "after": "1d826a4ffc68bc7dc9a73ed421f4c5757e955c54f667e7bb15f9ddf1e4d16121",
+    "before": "655164d245c4288b2b49f8245f892b7e6c311c4eaa01b6e1071185b0de368334",
+    "generic": [
+      "NIVOLUMAB"
+    ],
+    "id": "1fce9e6a-6a7c-4fc0-a3a4-a0099f7bd2ce",
+    "name": "nivolumab",
+    "reason": "is a combination of",
+    "set_id": "f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
+    "substances": [
+      "NIVOLUMAB"
+    ]
+  },
+  "146": {
+    "after": "c85b81f6b1cfddf6c2e108925ac248e1531f01f6aff3d62ad6265b91804da3a5",
+    "before": "a14e51e1953b91c1e3ffe164642a62d6fef53bada305f8a92fea784218fa6e7f",
+    "generic": [
+      "HYDROCHLOROTHIAZIDE"
+    ],
+    "id": "697cc789-b0dc-48af-a4aa-4d3cc253cd1d",
+    "name": "hydrochlorothiazide",
+    "reason": "and hydrochlorothiazide",
+    "set_id": "01ad3531-5ed9-434c-b7d5-02d72aa82e46",
+    "substances": [
+      "HYDROCHLOROTHIAZIDE"
+    ]
+  },
+  "1465": {
+    "after": "dcb1bc2d8cbafc9310ba40881a83e6da3c684276814e1ce24d4c449a9146cb8e",
+    "before": "df5d984a0c4e5bbec5e95355d1c464c82ebd8f6433a90436cb092341051dac9d",
+    "generic": [
+      "RITUXIMAB"
+    ],
+    "id": "3a716937-c2af-4bf9-976c-c34746b22ff0",
+    "name": "rituximab",
+    "reason": "is a combination of",
+    "set_id": "b172773b-3905-4a1c-ad95-bab4b6126563",
+    "substances": [
+      "RITUXIMAB"
+    ]
+  },
+  "1512": {
+    "after": "2254e0380d26c6053787a08cf5d27555abcba1845c5b1b3a4e569cf217f71362",
+    "before": "1928ff07f6e96f986dff7d97ea44df08651592a7132e34de05461c5d842321f1",
+    "generic": [
+      "RELUGOLIX"
+    ],
+    "id": "3090b0d4-bc5f-4d32-91d9-bf63a0ce3a84",
+    "name": "relugolix",
+    "reason": "is a combination of",
+    "set_id": "077a92f6-9f1b-479a-87c7-c92b5db6aa9c",
+    "substances": [
+      "RELUGOLIX"
+    ]
+  },
+  "1520": {
+    "after": "fd45a4957efd3490a32ab420673195c44e85d8ccc23a8bd5aa7ca6e92ead4c0e",
+    "before": "818e5954d7980c2b5c8d52ea28074dcf261b9bd909010c05ddb385d958f769c5",
+    "cid": 6433164,
+    "name": "ferrous fumarate",
+    "reason": "reviewed pairing",
+    "title": "Ferrous Fumarate"
+  },
+  "1521": {
+    "after": "8cbcc47d94c1288d5da2e488a99afadb9cc134af45e6e29bc920c0f4bc10f8eb",
+    "before": "818e5954d7980c2b5c8d52ea28074dcf261b9bd909010c05ddb385d958f769c5",
+    "cid": 23616740,
+    "name": "ferrous gluconate",
+    "reason": "reviewed pairing",
+    "title": "Ferrous Gluconate"
+  },
+  "1523": {
+    "after": "f772813c5f3de4a3901b60fcb86e16509a7bb098d8405ff6d23ab2b2001fec7b",
+    "before": "2538b3217f906a5012ec2bd109a79e2e7d648aea05b55388958d16318582092d",
+    "cid": 24393,
+    "name": "ferrous sulfate",
+    "reason": "reviewed pairing",
+    "title": "Ferrous Sulfate"
+  },
+  "1526": {
+    "after": "eb39b11b76706ceb497deab5491194f8f9792e6482c9fcf209e94d70f024c46f",
+    "before": "aec8d47099391cddcf53cb367d74ac926665272baad30f7b07a7d6dc45ee4db4",
+    "mesh": "https://id.nlm.nih.gov/mesh/D058085",
+    "name": "polysaccharide-iron complex",
+    "reason": "reviewed pairing"
+  },
+  "1528": {
+    "after": "411e6ac5a3202bf24eadaca667480f9223fdcc1c0451b0d3e8fd1da0ba0fd280",
+    "before": "818e5954d7980c2b5c8d52ea28074dcf261b9bd909010c05ddb385d958f769c5",
+    "cid": 10097975,
+    "descriptor": "https://id.nlm.nih.gov/mesh/D005296",
+    "name": "ferrous calcium citrate",
+    "reason": "reviewed pairing",
+    "title": "Ferrous calcium citrate"
+  },
+  "1536": {
+    "after": "882810656ed00961b078311069f55aede391d2600e509acb0f6c463da885235e",
+    "before": "818e5954d7980c2b5c8d52ea28074dcf261b9bd909010c05ddb385d958f769c5",
+    "generic": [
+      "FOLIC ACID"
+    ],
+    "id": "291dfcdf-7bc5-4313-a533-25c72defdd72",
+    "name": "folic acid",
+    "reason": "reviewed pairing",
+    "set_id": "0b263a1e-260b-4775-a76e-766add336f12",
+    "substances": [
+      "FOLIC ACID"
+    ]
+  },
+  "156": {
+    "after": "10a8d002caba5db0abda0039388a52562f5c18afc97a69063924a8e7a0b380a0",
+    "before": "f726e670b832e66b7bd4a926272f7f54494b5994a36939a29bc0ecf7cea97819",
+    "generic": [
+      "TRIAMTERENE"
+    ],
+    "id": "d7ce0a55-ba61-4995-8141-43c4736d4be9",
+    "name": "triamterene",
+    "reason": "and hydrochlorothiazide",
+    "set_id": "a09c2212-1dd5-4fbe-ad09-2a57aeabcaea",
+    "substances": [
+      "TRIAMTERENE"
+    ]
+  },
+  "1571": {
+    "after": "03de5cd2cb515786e97e071788f9fde0df690062ce0479a0d7e31457f7abbcd7",
+    "before": "c9df2fe409a1ce0081885ee4ad90075ec2f1e8ad26ff1e6738a2bec3ca6c6f81",
+    "generic": [
+      "SODIUM CHLORIDE"
+    ],
+    "id": "4110390b-2806-4c92-b283-a90115f89114",
+    "name": "sodium chloride",
+    "reason": "reviewed pairing",
+    "set_id": "037ac04d-f8f3-4bb8-993a-ac8f7683ff83",
+    "substances": [
+      "SODIUM CHLORIDE"
+    ]
+  },
+  "1573": {
+    "after": "027d759558ebb86408cb99818f9bf2599760792fc0f6abce5c8aef0225ed2875",
+    "before": "07868d1c06dd737fe134b404515c1b572270335576ebce14b80d9060caa41fec",
+    "cid": 23666456,
+    "name": "sodium lactate",
+    "reason": "reviewed pairing",
+    "title": "Sodium Lactate"
+  },
+  "1597": {
+    "after": "ada1de9f1cad95758aaec106504ea955891eae7ad62cbca39e8bd964ff498eef",
+    "before": "9b5ba392633908548b523e1f2fe290c1f00ec2441f2a2f58c07fa30b408a22b0",
+    "cid": 2723872,
+    "name": "fructose",
+    "reason": "reviewed pairing",
+    "title": "D-Fructose"
+  },
+  "16": {
+    "after": "fbb42b4ef2c135b8179bcd2bdf946b30208d40d6632eed333ef1708ac2dfce71",
+    "before": "1519d810066edbe4642b5980bb2697ac4c4197b0ffabc922b166ec4b751b651c",
+    "generic": [
+      "SODIUM CITRATE"
+    ],
+    "id": "3855cf13-09b3-1dd7-e063-6394a90a19d1",
+    "name": "sodium citrate",
+    "reason": "reviewed pairing",
+    "set_id": "25c9825d-a4e8-4671-e063-6294a90ab46d",
+    "substances": [
+      "TRISODIUM CITRATE DIHYDRATE"
+    ]
+  },
+  "1609": {
+    "after": "58e3ff6258a49c4314891363a9debff24fa4eb5e255ae46ad461a9a155857429",
+    "before": "c9df2fe409a1ce0081885ee4ad90075ec2f1e8ad26ff1e6738a2bec3ca6c6f81",
+    "generic": [
+      "CALCIUM CHLORIDE"
+    ],
+    "id": "28c8a6c6-ffe4-40ed-816c-bd9e23464e4e",
+    "name": "calcium chloride",
+    "reason": "reviewed pairing",
+    "set_id": "28c8a6c6-ffe4-40ed-816c-bd9e23464e4e",
+    "substances": [
+      "CALCIUM CHLORIDE"
+    ]
+  },
+  "1618": {
+    "after": "b4298f2a7ae30c169a8cf54647c866b0a6ed90225ed13035ea91b0237d61ee60",
+    "before": "3e627539fd5f9c1a2a15c6e70e549bcb78b85f067abc486e8a08b38911af645b",
+    "generic": [
+      "MAGNESIUM CHLORIDE"
+    ],
+    "id": "46f389a6-b16b-44af-b468-973805cc3c49",
+    "name": "magnesium chloride",
+    "reason": "reviewed pairing",
+    "set_id": "2105d1c1-54ef-4d1a-a63c-b1619e8b50db",
+    "substances": [
+      "MAGNESIUM CHLORIDE"
+    ]
+  },
+  "1624": {
+    "after": "d417eeba6874b54f9f81851b17d83a1a2212fdfdf70aab25530d9561d728c463",
+    "before": "cb4ef56b25beae171fea2500117c5c0b3987e91a4d1d5e6075a314484349a53a",
+    "cid": 24450,
+    "name": "dibasic potassium phosphate",
+    "reason": "reviewed pairing",
+    "title": "Potassium Phosphate, Dibasic"
+  },
+  "1633": {
+    "after": "1073f6c1a006cc032e9be94de93d4fdb81267e09978e699133b1d3f3ca722c04",
+    "before": "68fb65ae2f65daf44b56b5bce7eaf4aff4c40b533cf7fb2628a8284bb0f551a7",
+    "generic": [
+      "SODIUM FLUORIDE"
+    ],
+    "id": "4b318df0-16aa-afb2-e063-6394a90ace68",
+    "name": "sodium fluoride",
+    "reason": "reviewed pairing",
+    "set_id": "001777fb-196c-499a-94c8-6cdcef0958e9",
+    "substances": [
+      "SODIUM FLUORIDE"
+    ]
+  },
+  "1650": {
+    "after": "a36777b2b5d26350a7fdebe2ec6a9a8cdbd69f94782013ceb9071ac01efbe04e",
+    "before": "5b15e78c139e381255df6e7306f4e55f35719147c790cc1f171e853dbfd87f4d",
+    "cid": 6613,
+    "name": "pantothenic acid",
+    "reason": "reviewed pairing",
+    "title": "Pantothenic Acid"
+  },
+  "1651": {
+    "after": "f7e515c4e08f9e41b1f1784a3ad321cf2ddbbcd71293959dde42556008a7ffff",
+    "before": "08892c6388e94cb769487400a35742a7f37af36628a05d1d04775a3a08c806b8",
+    "generic": [
+      "PYRIDOXINE HYDROCHLORIDE"
+    ],
+    "id": "621c0b5c-be50-4bb5-9475-6acba6114cbe",
+    "name": "pyridoxine hydrochloride",
+    "reason": "fixed dose combination",
+    "set_id": "a56d11c0-b033-4201-85ff-fc710506481a",
+    "substances": [
+      "PYRIDOXINE HYDROCHLORIDE"
+    ]
+  },
+  "1653": {
+    "after": "5c000267a41d280664297c2f02045b351795c2d338e9365a8000b523943d3c91",
+    "before": "a30d555722c106bc3042b2b7f748cf5c473eea148aa8a6df9803c1a4ae1b8e2c",
+    "cid": 493570,
+    "name": "riboflavin",
+    "reason": "reviewed pairing",
+    "title": "Riboflavin"
+  },
+  "1660": {
+    "after": "8bb9d56eb4660fc30e46c2dbfacb2378e647dfb29f183923ae9e227abff9a690",
+    "before": "74c8f2bd6da32d796bc7d36e1e70b3d12b834eda4f6db5eb1ec91879e70cfbb0",
+    "generic": [
+      "ASCORBIC ACID"
+    ],
+    "id": "d6fd1a37-70e1-477a-afc9-4977a54c7b75",
+    "name": "ascorbic acid",
+    "reason": "reviewed pairing",
+    "set_id": "1606e29f-0e80-4069-b688-daab9cbff20a",
+    "substances": [
+      "ASCORBIC ACID"
+    ]
+  },
+  "1663": {
+    "after": "af2bfac700fa0235dd92afb070cc0b39ee8e7d240a7a33189f8b9d9e188c9cb8",
+    "before": "5f01114541e1b264a7a6432aa1bf78f2deae9cf30be529b69dc03f25d87344ec",
+    "cid": 5280795,
+    "name": "colecalciferol",
+    "reason": "is a combination of",
+    "title": "Vitamin D3"
+  },
+  "1670": {
+    "after": "a67fb9e93c5a85f32604814c86dc225aa54b406569ce8dccf216e7a9693412b8",
+    "before": "477a1a44ef671e89a877af3f64b3c382d3858a9733a96cdca3f08fdb4e482a7a",
+    "mesh": "https://id.nlm.nih.gov/mesh/D014810",
+    "name": "tocopherol",
+    "reason": "a multivitamin"
+  },
+  "1671": {
+    "after": "cd349d4f554fa55a3f9826f82aaa6b574fb0d4ff45abc4e39f332fe51dab3370",
+    "before": "8cd294860c847940c878d8ec76f5543c7dbc549f800dd1ea04fc0af88388c4e6",
+    "cid": 2117,
+    "name": "tocopheryl acetate",
+    "reason": "reviewed pairing",
+    "title": "Dl-alpha-tocopherol acetate"
+  },
+  "1704": {
+    "after": "c15222e95d0eb568477a3e927af3efc887f0b42b6ec9ae6fe91bbe70e98e0afc",
+    "before": "659f41b129df7bf21d5b017e0f401ba4726c9a7e8f196efad0d1f4fdcc5ba84c",
+    "cid": 517055,
+    "name": "sodium benzoate",
+    "reason": "reviewed pairing",
+    "title": "Sodium Benzoate"
+  },
+  "184": {
+    "after": "4eaf425497f173dedd17e621bf142b9d29ca890c8e40ea70d629e533a5583a7d",
+    "before": "497149029d9d88e75ea86f6f449e066280cb7721328165b2fed2ec570c7e2baa",
+    "cid": 441074,
+    "name": "quinidine sulfate",
+    "reason": "reviewed pairing",
+    "title": "Quinidine"
+  },
+  "200": {
+    "after": "3093f345be1eb786e3f80b3eb8216b07fd76954c18cf5f64bc16e7006cf42003",
+    "before": "be8596f0eb054256d85a4b2c9e7b2813051b70576836ec97980690ac4d9e2726",
+    "generic": [
+      "BISOPROLOL FUMARATE"
+    ],
+    "id": "e8b6cea1-8a7f-4255-8a24-ff96d6ceece2",
+    "name": "bisoprolol fumarate",
+    "reason": "and hydrochlorothiazide",
+    "set_id": "084308e4-3b8b-40d6-acbf-d775772a8a73",
+    "substances": [
+      "BISOPROLOL FUMARATE"
+    ]
+  },
+  "2009": {
+    "before": "3744f26e4fd07df2d071db1a3febac24e2d3302cbe06aab036a27036f186a2a6",
+    "generic": [
+      "IBUPROFEN LYSINE"
+    ],
+    "id": "67ff91a5-d5cb-4a5e-a349-07f99b1e7af0",
+    "name": "ibuprofen lysine",
+    "reason": null,
+    "set_id": "307431c7-12de-21e5-e054-00144ff88e88",
+    "substances": [
+      "IBUPROFEN LYSINE"
+    ]
+  },
+  "2012": {
+    "before": "ea93c883a2fe136f92e73f359011cf86da10391fac34a8d630ef813db5ff1411",
+    "generic": [
+      "DICLOFENAC POTASSIUM"
+    ],
+    "id": "2a824504-c49c-b0d3-e063-6294a90a973c",
+    "name": "diclofenac potassium",
+    "reason": null,
+    "set_id": "0d83cab3-c698-4763-9e77-27d72ba94e30",
+    "substances": [
+      "DICLOFENAC POTASSIUM"
+    ]
+  },
+  "2018": {
+    "before": "b96371c209ce1d3e1129ad90d6dac06fdfa7c0bc4ede90d08a195d19909b49f2",
+    "cid": 3672,
+    "name": "ibuprofen sodium dihydrate",
+    "reason": null,
+    "title": "Ibuprofen, (+-)-"
+  },
+  "2020": {
+    "before": "75fae8858be6b774df153e00c353c2fdb78a6796090c9bc3893593b4cf4cbb40",
+    "generic": [
+      "DICLOFENAC SODIUM"
+    ],
+    "id": "9f0592a4-9652-4315-8f56-0774af4c5fb5",
+    "name": "diclofenac sodium",
+    "reason": null,
+    "set_id": "02e90e33-384f-4e29-b508-2503def22214",
+    "substances": [
+      "DICLOFENAC SODIUM"
+    ]
+  },
+  "2035": {
+    "after": "3c950d2d6ab87a890e5a20ea28364b21fea5329e2a8d21cd91cdcd4a55316367",
+    "before": "eb28bf618a61b2d7485ed77f6aaf566c657a320cdb4e5f1750cfad357740b160",
+    "generic": [
+      "METHYLPREDNISOLONE ACETATE"
+    ],
+    "id": "c5f61720-6b57-4514-b833-24ce74c1074c",
+    "name": "methylprednisolone acetate",
+    "reason": "reviewed pairing",
+    "set_id": "04a15892-79e5-4e00-8a7d-21d3242cefca",
+    "substances": [
+      "METHYLPREDNISOLONE ACETATE"
+    ]
+  },
+  "2063": {
+    "after": "fb664fabe3c5ebe7f1bef04a94cee32e357641ab57701ba384945c9f6ae992d2",
+    "before": "181e9b8aa9e181926dd9d0a3838bc9b9605b7df354cf6a3636e1dbc8e2f3f991",
+    "generic": [
+      "PROBENECID"
+    ],
+    "id": "5ed7efca-d5dc-0104-e063-6394a90aa263",
+    "name": "probenecid",
+    "reason": "reviewed pairing",
+    "set_id": "5d552de5-2d18-4464-bcaf-0311fa3f080d",
+    "substances": [
+      "PROBENECID"
+    ]
+  },
+  "2082": {
+    "after": "4b575c45722c6504dddb3be964d816f60a63031e71704f505d239401d9d72567",
+    "before": "a7eead00b65db34b98695e4cea43315c1b39ed474aae6ee4ad2ae0dc0e65bf6f",
+    "generic": [
+      "HYALURONIDASE"
+    ],
+    "id": "37c02d08-e964-4065-ba96-69fe8eed5c2e",
+    "name": "hyaluronidase",
+    "reason": "is a combination of",
+    "set_id": "3023cc56-ed4b-4e87-b3a1-81b20943f658",
+    "substances": [
+      "HYALURONIDASE (HUMAN RECOMBINANT)"
+    ]
+  },
+  "2095": {
+    "after": "2e97428771d3991c2003bd64b8b443bc76f86dc723491edfab21628220622304",
+    "before": "0b9e190bc3f8383b5a0bcc89ac1bd72d0284548e8afe0fbcca4f515b69af9c72",
+    "generic": [
+      "METHYL SALICYLATE"
+    ],
+    "id": "3a89cc64-eb78-0ae0-e063-6394a90a706c",
+    "name": "methyl salicylate",
+    "reason": "reviewed pairing",
+    "set_id": "08819ad0-97c2-49bd-b923-535b94a27167",
+    "substances": [
+      "METHYL SALICYLATE"
+    ]
+  },
+  "210": {
+    "after": "6a1a26068a1f6b61142c62ca83dec23c92816871917cade909c44ef41b20bfcf",
+    "before": "e02a14192bdeff3d7f10950187c51a6d101a452d01c317576efbabf2bed40902",
+    "generic": [
+      "TIMOLOL"
+    ],
+    "id": "3891d7f3-d858-9f71-e063-6394a90af95b",
+    "name": "timolol",
+    "reason": "is a combination of",
+    "set_id": "3ae775f4-340c-4bf4-aa49-8a31daba0f8b",
+    "substances": [
+      "TIMOLOL"
+    ]
+  },
+  "2107": {
+    "after": "b6898725e2b804d42065aeb9d2c235a748f54fee4b775dbe214246efac4f9750",
+    "before": "e76c3149852ccf885874ab946790ee58736561dda612e1a37887317d4db4d30d",
+    "generic": [
+      "POLYMYXIN B SULFATE"
+    ],
+    "id": "dc529b6b-bbf4-44da-a829-f506c41d47f6",
+    "name": "polymyxin b sulphate",
+    "reason": "reviewed pairing",
+    "set_id": "18daf0d1-b6f5-46f4-ab2f-01a594f3959c",
+    "substances": [
+      "POLYMYXIN B SULFATE"
+    ]
+  },
+  "2120": {
+    "after": "33d3c96be12ebdbd07ceb87058846d9424561f30cdfef27ab12c36cf5191ce9e",
+    "before": "b556e6da6046b7a81d7ece01ead1dbcf131bd54f5f917ad81976b06451a8c207",
+    "cid": 2200,
+    "name": "antazoline",
+    "reason": "reviewed pairing",
+    "title": "Antazoline"
+  },
+  "2124": {
+    "after": "9a217f4290d2070cbdab01a99bad1ad85fa87fb31be34766840c26389fa4f251",
+    "before": "a33df352b2232bb58d43d29338ab0e0186cb9d2b1ae1cbe93f5bee47282d9f85",
+    "generic": [
+      "NAPHAZOLINE HYDROCHLORIDE"
+    ],
+    "id": "463c40c9-6e49-e804-e063-6394a90a3db8",
+    "name": "naphazoline hydrochloride",
+    "reason": "reviewed pairing",
+    "set_id": "30cade3d-208f-8594-e063-6394a90ad2a0",
+    "substances": [
+      "NAPHAZOLINE HYDROCHLORIDE"
+    ]
+  },
+  "2125": {
+    "after": "8773959c6222a9b5e27f6840240a2f52ae6221f687f288af9ba4c277e7ae9031",
+    "before": "15a3a63aa97a3714ddd69e853e8ade41922601e1f6af9036208eb1092a360c74",
+    "generic": [
+      "AZELASTINE HYDROCHLORIDE"
+    ],
+    "id": "d2dfdb55-40a8-441e-8454-9f3b1eb3e89d",
+    "name": "azelastine hydrochloride",
+    "reason": "reviewed pairing",
+    "set_id": "02257284-4bb1-4fe6-8134-e5a67a645114",
+    "substances": [
+      "AZELASTINE HYDROCHLORIDE"
+    ]
+  },
+  "2132": {
+    "after": "9c7f91915736f9091faea05fb03495aaaa823936538296569e5858c0883ed64a",
+    "before": "0a1f1aa824f7fa83dc0d1d1b09094c97a462dabc3b349c248d790a4e24a65520",
+    "generic": [
+      "BRIMONIDINE TARTRATE"
+    ],
+    "id": "5f587723-8395-4bff-8846-baf8413cd08d",
+    "name": "brimonidine tartrate",
+    "reason": "is a combination of",
+    "set_id": "146be56d-ba0f-448a-b3b1-61a16c59ae4b",
+    "substances": [
+      "BRIMONIDINE TARTRATE"
+    ]
+  },
+  "2149": {
+    "after": "d4d5d335488b95cfb5581f01afa90b12dce430fab92a6c4e378bc9ddba6620a2",
+    "before": "d6fd6ba9e982f00b17a6c0962009a6a307b197b0af0d4cd67249a2e4ef89a96b",
+    "generic": [
+      "CARBACHOL"
+    ],
+    "id": "a76a34d0-2e07-408d-a8c8-d00f2715cad7",
+    "name": "carbachol",
+    "reason": "is a combination of",
+    "set_id": "f28d7a56-e079-4a8b-ad81-9a97c780de67",
+    "substances": [
+      "CARBACHOL"
+    ]
+  },
+  "2183": {
+    "after": "99b9ee4659bdfba44eba947eb3ec0706c5b29f83bedd18bda70fc971d8e8521c",
+    "before": "ff6e2eb5b597ef722cd489292aa64b36595b0562606c871a3857dc06136612f7",
+    "generic": [
+      "FLUORESCEIN SODIUM"
+    ],
+    "id": "7490418c-b489-4b90-bc3d-33ed71231e2d",
+    "name": "fluorescein sodium",
+    "reason": "is a combination of",
+    "set_id": "04866053-f973-471e-b3bc-241fb76303a2",
+    "substances": [
+      "FLUORESCEIN SODIUM"
+    ]
+  },
+  "2202": {
+    "after": "9b0bfd5e89857caed69e193591bd907d98e272033849ffb19ea8b443978cfcdd",
+    "before": "c8f1112283d740cf893926ce5057da51ab23adcb5f2a85adc07e16b7ce1bce0d",
+    "generic": [
+      "FLUTICASONE FUROATE"
+    ],
+    "id": "aab25efb-3b3e-462a-bdae-5dfe807b11ac",
+    "name": "fluticasone furoate",
+    "reason": "is a combination of",
+    "set_id": "50f193ee-1691-486d-9370-a664df63695c",
+    "substances": [
+      "FLUTICASONE FUROATE"
+    ]
+  },
+  "2226": {
+    "after": "043306ecb0fd9c34fca841480ac7f3fa49bab6c81305434b9e5ad57285b289ac",
+    "before": "c6efdb04aeb0f51970ac0b431917305d7705c8ebfa820d7441dc2de1b8dcb1f2",
+    "generic": [
+      "CETYLPYRIDINIUM CHLORIDE"
+    ],
+    "id": "49ef6843-fbfb-84f2-e063-6294a90a1c77",
+    "name": "cetylpyridinium chloride",
+    "reason": "reviewed pairing",
+    "set_id": "0162bc02-9c93-4f15-883c-68794c92e64d",
+    "substances": [
+      "CETYLPYRIDINIUM CHLORIDE"
+    ]
+  },
+  "2229": {
+    "after": "9b4ba75fc9a5a777a0f0f0ba6d7e3ca1ef149a2ed384bfcdb28d6aa7d56d7715",
+    "before": "0ace3a592325f4a2ae1e49fb5b79a2a566361adffbda7e13f15fe4f163b2b03e",
+    "cid": 6989,
+    "name": "thymol",
+    "reason": "reviewed pairing",
+    "title": "Thymol"
+  },
+  "2235": {
+    "after": "a506a5a148237884f0c74aeda7ac0714737310d16ca2b76992495e111ebab822",
+    "before": "d1c0ad43a01a13f02667bd6c27f7d458ea6874f0d6f9639bcd718b95eba62327",
+    "generic": [
+      "POVIDONE-IODINE"
+    ],
+    "id": "b8f5797b-73e1-4201-b824-2cdd50c90497",
+    "name": "povidone-iodine",
+    "reason": "reviewed pairing",
+    "set_id": "00002127-02bc-4c66-b0c3-ca29d8224afc",
+    "substances": [
+      "POVIDONE-IODINE"
+    ]
+  },
+  "2246": {
+    "after": "1f3eb5559b2cb339f69da42a69d1a8f2e5befb2fc2babc19871b9867733f48de",
+    "before": "b8d3683f56d093b5020415e571255d98bba784b6ebda0341530a5f425fc2d92a",
+    "generic": [
+      "DEXPANTHENOL"
+    ],
+    "id": "25cb134c-b31f-af58-e063-6394a90adbb7",
+    "name": "dexpanthenol",
+    "reason": "is a combination of",
+    "set_id": "8a4782fc-5917-4f63-b9bf-6597be2afc6c",
+    "substances": [
+      "DEXPANTHENOL"
+    ]
+  },
+  "2249": {
+    "after": "124acb3a390525e0540b9fecb33b7d8dfa8db6b7ab30dd98d17df68c237c310d",
+    "before": "07033725f7977548479464126cf6bbf8b7f4a3945f5c914ce62c364c7ce4d876",
+    "cid": 612,
+    "name": "lactic acid",
+    "reason": "is a combination of",
+    "title": "Lactic Acid"
+  },
+  "2262": {
+    "after": "33d3c96be12ebdbd07ceb87058846d9424561f30cdfef27ab12c36cf5191ce9e",
+    "before": "b556e6da6046b7a81d7ece01ead1dbcf131bd54f5f917ad81976b06451a8c207",
+    "cid": 2200,
+    "name": "antazoline hydrochloride",
+    "reason": "reviewed pairing",
+    "title": "Antazoline"
+  },
+  "2317": {
+    "after": "18355d2bffdf6bde9bbb95f8a9a218ba39f9220f240d0f9e711e2923ddd78bc5",
+    "before": "1558b59a49134fda01d3c6625ed5bddd29cbb5a54c85706866d2bbc60f8eda3c",
+    "generic": [
+      "BENZOYL PEROXIDE"
+    ],
+    "id": "4a284b02-2a3b-a040-e063-6294a90a8482",
+    "name": "benzoyl peroxide",
+    "reason": "is a combination of",
+    "set_id": "04514cbb-6041-4bd5-9ab9-31312b0d8f19",
+    "substances": [
+      "BENZOYL PEROXIDE"
+    ]
+  },
+  "2319": {
+    "after": "66ad58191b0e9dcfe7a0f69f0da158f9b711243cbc24fd1eccdb04856ce64470",
+    "before": "1558b59a49134fda01d3c6625ed5bddd29cbb5a54c85706866d2bbc60f8eda3c",
+    "generic": [
+      "ADAPALENE"
+    ],
+    "id": "21bf71d1-8aea-5bec-e063-6294a90aed2c",
+    "name": "adapalene",
+    "reason": "is a combination of",
+    "set_id": "0682cb55-6ae3-437f-e063-6294a90ac510",
+    "substances": [
+      "ADAPALENE"
+    ]
+  },
+  "2381": {
+    "after": "86d9fa2b854a881f8a891aba9e43c26acfb72548a9b8b3392a1fae5209a4b6ab",
+    "before": "eb28bf618a61b2d7485ed77f6aaf566c657a320cdb4e5f1750cfad357740b160",
+    "generic": [
+      "ISOPROPYL ALCOHOL"
+    ],
+    "id": "498ec015-7aed-6b6a-e063-6394a90aa008",
+    "name": "isopropyl alcohol",
+    "reason": "reviewed pairing",
+    "set_id": "001c1fcf-2808-467c-86d8-c038513fa3b5",
+    "substances": [
+      "ISOPROPYL ALCOHOL"
+    ]
+  },
+  "243": {
+    "after": "1e49f985a8b07514c6e158f4403ff45fe58f736500b6d3f87b6754f972895211",
+    "before": "3b96e71aff28c91ea2e7081967b7ebfb613adf0c2e778462577d645e999e0335",
+    "generic": [
+      "CAPTOPRIL"
+    ],
+    "id": "25806eb6-45bd-4684-887c-5ae1705ec201",
+    "name": "captopril",
+    "reason": "and hydrochlorothiazide",
+    "set_id": "1395ba5b-2fc9-41ff-9c43-e0740d781dee",
+    "substances": [
+      "CAPTOPRIL"
+    ]
+  },
+  "2470": {
+    "after": "f7522b6d179888fec6d13025ea1afd958be7521fecef87d6332619a63a3a041e",
+    "before": "441baa5c5d73835157cfc3fd81fdb6b3084fd94c5a5afa3667919a29170a9615",
+    "generic": [
+      "NALOXONE HYDROCHLORIDE"
+    ],
+    "id": "9415145a-f0c8-452d-8c56-750a184df984",
+    "name": "naloxone hydrochloride",
+    "reason": "reviewed pairing",
+    "set_id": "0b3b5214-6f91-4bba-82d6-d57b16845df5",
+    "substances": [
+      "NALOXONE HYDROCHLORIDE"
+    ]
+  },
+  "2478": {
+    "after": "94e6cd59af37c89f70dff96a9c9997c9d9f2bd445973f4e9ac27c217cfccf3ae",
+    "before": "e7c5ee54590e4a01d7f2492bf3104247dd27e968a71405adce11ccd913b97751",
+    "cid": 4914,
+    "name": "procaine hydrochloride",
+    "reason": "reviewed pairing",
+    "title": "Procaine"
+  },
+  "2492": {
+    "after": "ab0c74e1e7beb9d5d645df749c2f235db915a9b23a6f70a7aded8771e40c4a11",
+    "before": "1519d810066edbe4642b5980bb2697ac4c4197b0ffabc922b166ec4b751b651c",
+    "generic": [
+      "CITRIC ACID"
+    ],
+    "id": "2bca3c4b-7fc3-7ded-e063-6294a90ae46d",
+    "name": "citric acid",
+    "reason": "reviewed pairing",
+    "set_id": "04a27a71-b7b2-12aa-e063-6294a90a312f",
+    "substances": [
+      "CITRIC ACID MONOHYDRATE"
+    ]
+  },
+  "256": {
+    "after": "37c6540a52604a80be7aea6d9888863e1c5d80bac9522c4502beb9ec08c171e8",
+    "before": "f23ed4fc3a2dd1ca7b0ff71c039749501a56994913204dda293f7b12fa1fdc70",
+    "generic": [
+      "TRANDOLAPRIL"
+    ],
+    "id": "3c365d52-7f5f-477f-8342-4c507b2a7936",
+    "name": "trandolapril",
+    "reason": "reviewed pairing",
+    "set_id": "0107d19a-b43a-4a36-8b8c-4dfc247630e9",
+    "substances": [
+      "TRANDOLAPRIL"
+    ]
+  },
+  "2567": {
+    "after": "8191fd8b7301b6e5a4ebf5a88183c85deb698cbfb90392b1955936dbc0b82907",
+    "before": "1247351a74ed3bd7cb3d268ebf65260647bdb64bfdff4cd2e7f34a201b5ba2fd",
+    "generic": [
+      "VONOPRAZAN FUMARATE"
+    ],
+    "id": "120b19bf-feb2-43bd-8043-fca9521bebc1",
+    "name": "vonoprazan",
+    "reason": "reviewed pairing",
+    "set_id": "0cc52ac5-77ec-4d66-a770-762a1a960914",
+    "substances": [
+      "VONOPRAZAN FUMARATE"
+    ]
+  },
+  "2614": {
+    "after": "eb562bc6df08a7a62cfc3ad3e3808facfb152cb45eb65499f8e01d388aba49b1",
+    "before": "aab64ba1020ec4b97ca550ed5c3401d7ec3bfaaa14257686d2547c2d8730ef71",
+    "generic": [
+      "VITAMIN D"
+    ],
+    "id": "30b47c4b-3c4d-d6fd-e063-6294a90a5664",
+    "name": "vitamin d",
+    "reason": "a multivitamin",
+    "set_id": "84647b52-3c4c-31bb-e053-2991aa0a8a7e",
+    "substances": [
+      "ERGOCALCIFEROL"
+    ]
+  },
+  "2616": {
+    "after": "40e771f4b8c55b51c8475ff0d53f28e9de2a20f2f2baac6083ded003a8549bf6",
+    "before": "b8d3683f56d093b5020415e571255d98bba784b6ebda0341530a5f425fc2d92a",
+    "cid": 171548,
+    "name": "biotin",
+    "reason": "is a combination of",
+    "title": "Biotin"
+  },
+  "2634": {
+    "after": "20e120b0dd6675171c54195b0e664e5095a2be506f9881ba54fddc0657cab6a5",
+    "before": "aab64ba1020ec4b97ca550ed5c3401d7ec3bfaaa14257686d2547c2d8730ef71",
+    "mesh": "https://id.nlm.nih.gov/mesh/D003300",
+    "name": "copper",
+    "reason": "a multivitamin"
+  },
+  "2652": {
+    "after": "5b33d69b712657d730696ab27f1a70c6bdda46a5da3bdebc590387d4e507436a",
+    "before": "b8d3683f56d093b5020415e571255d98bba784b6ebda0341530a5f425fc2d92a",
+    "generic": [
+      "PHYTONADIONE"
+    ],
+    "id": "c4a2bf44-0ad2-c0d2-164f-562ba6df930c",
+    "name": "vitamin k1",
+    "reason": "is a combination of",
+    "set_id": "02445c07-7b4b-cd70-54e8-ebefc814f547",
+    "substances": [
+      "PHYTONADIONE"
+    ]
+  },
+  "2653": {
+    "after": "4bbc8213d346f80451d17eff0c5f1a000eaccc5bf34596d03847b59abaef7571",
+    "before": "e76c3149852ccf885874ab946790ee58736561dda612e1a37887317d4db4d30d",
+    "mesh": "https://id.nlm.nih.gov/mesh/D011113",
+    "name": "polymyxin",
+    "reason": "reviewed pairing"
+  },
+  "267": {
+    "after": "ff1158c766c9357eb3a224232658d05c069d5642d5f4a848e32e4715c8f1429a",
+    "before": "a14e51e1953b91c1e3ffe164642a62d6fef53bada305f8a92fea784218fa6e7f",
+    "generic": [
+      "OLMESARTAN MEDOXOMIL"
+    ],
+    "id": "d684dacc-934f-45f2-9f15-6a1fd772b9b3",
+    "name": "olmesartan medoxomil",
+    "reason": "and hydrochlorothiazide",
+    "set_id": "04f0107b-4194-4412-9ebb-3219da5a9ac9",
+    "substances": [
+      "OLMESARTAN MEDOXOMIL"
+    ]
+  },
+  "2677": {
+    "after": "bd377264b784b5645e8c061c6e811ec2b2c162d76cce722ab640d5c08b5f3b06",
+    "before": "2bc2d581e8044316c41914c21721d204767735607928af39d15b25ce9f6fd1b0",
+    "generic": [
+      "DEXTROMETHORPHAN"
+    ],
+    "id": "52d13984-c194-57c2-e063-6294a90a8393",
+    "name": "dextromethorphan",
+    "reason": "reviewed pairing",
+    "set_id": "234e6a2c-a280-4a39-8777-9316e9d681fb",
+    "substances": [
+      "DEXTROMETHORPHAN"
+    ]
+  },
+  "2693": {
+    "after": "e6cfa824e7155ce1c04d19c0b4bd4f9f0cede38c0ff136341c9fd5b98edf3699",
+    "before": "44db97c5810af1272d32f833c09f85b9baab2c5f3e5dfbf888fa0fe4f793c0cf",
+    "mesh": "https://id.nlm.nih.gov/mesh/D004281",
+    "name": "dha",
+    "reason": "reviewed pairing"
+  },
+  "270": {
+    "before": "1e80e8d750d7d60808179dfb2422155db1553ec0c5637ad989c1dff5ce9209c0",
+    "generic": [
+      "LOSARTAN POTASSIUM"
+    ],
+    "id": "eac1fcee-bf28-45b9-911b-5c4bc86312a1",
+    "name": "losartan potassium",
+    "reason": null,
+    "set_id": "021cd76a-b093-4704-8410-5e7d01e20a54",
+    "substances": [
+      "LOSARTAN POTASSIUM"
+    ]
+  },
+  "274": {
+    "after": "4efb514ff475dfbed810758befdafea4d90cce278230abcdee473c9d3ca5dbd3",
+    "before": "fd799be588817a83ebf7adbbfabc619dd2b711a6c407e46b81a89a0b86bc34f8",
+    "generic": [
+      "VALSARTAN"
+    ],
+    "id": "4b81c300-9f11-6269-e063-6294a90adc2c",
+    "name": "valsartan",
+    "reason": "is a combination of",
+    "set_id": "03af7d09-314a-fe85-e063-6294a90afa25",
+    "substances": [
+      "VALSARTAN"
+    ]
+  },
+  "2794": {
+    "after": "f4b0eba60d34f5b6a8d780633e277cdcfac4d8a237c184b67ffaed9861dabfdd",
+    "before": "0bb58c09e6d2f8aeeaca3bc100f59ae8dd6a7e3bd3ce30954c749bf6bbdf97d1",
+    "cid": 9837124,
+    "descriptor": "https://id.nlm.nih.gov/mesh/D005296",
+    "name": "ferrous bisglycinate",
+    "reason": "prescription multivitamin",
+    "title": "Ferrous glycinate"
+  },
+  "2796": {
+    "after": "6782a7c4522884116c4a1ecce660f6f05b16bd41fa5777df3f058825f3ca23c1",
+    "before": "818e5954d7980c2b5c8d52ea28074dcf261b9bd909010c05ddb385d958f769c5",
+    "mesh": "https://id.nlm.nih.gov/mesh/D007501",
+    "name": "iron",
+    "reason": "reviewed pairing"
+  },
+  "282": {
+    "after": "0753e3b0633797cb5e989c7611c9422300aa82ec4265d1c1359fe51e174ff735",
+    "before": "c959d6af38f9b9b37f81e067c8c3f0f2cf37e9671c8c18bfbd2b9601c9d5f717",
+    "generic": [
+      "ISOSORBIDE DINITRATE"
+    ],
+    "id": "4a7f77ca-73e0-4162-e063-6294a90a1418",
+    "name": "isosorbide dinitrate",
+    "reason": "are a combination of",
+    "set_id": "0e5842f2-74f6-1f02-01bc-07578bd3b393",
+    "substances": [
+      "ISOSORBIDE DINITRATE"
+    ]
+  },
+  "285": {
+    "before": "943c9cdceb8a1848648bff170874d5206f1522bb1f3855348bf818b75fdf8390",
+    "generic": [
+      "AMLODIPINE"
+    ],
+    "id": "4fee8eba-2fa2-4a9c-884a-ccec171e1977",
+    "name": "amlodipine",
+    "reason": null,
+    "set_id": "614d974f-51c7-4b18-8171-39eb6e8d4c03",
+    "substances": [
+      "AMLODIPINE"
+    ]
+  },
+  "2868": {
+    "after": "3ba9a3095304051d01536f42b1c2cf1615bf58b1cb6df91b3dfbbb32afdbddc0",
+    "before": "7d7e058d6d8f86c7003f068e723c3e364e8ccb0fd12e8344c92fd9fa72e8b5ed",
+    "cid": 32170,
+    "name": "articaine",
+    "reason": "is a combination of",
+    "title": "Articaine"
+  },
+  "2896": {
+    "after": "04c5c85ed8a327936bc94caeff03d492deafd033ebc2e3cb02a72baa0fdd3215",
+    "before": "b556e6da6046b7a81d7ece01ead1dbcf131bd54f5f917ad81976b06451a8c207",
+    "generic": [
+      "CYANOCOBALAMIN"
+    ],
+    "id": "5a299d3b-fc7a-44a0-a9bc-fbcd7eb83e19",
+    "name": "b12",
+    "reason": "reviewed pairing",
+    "set_id": "064c6841-3ed2-417f-a77c-a730785b6036",
+    "substances": [
+      "CYANOCOBALAMIN"
+    ]
+  },
+  "2967": {
+    "after": "5ec587122d0b10927fa5907700eb352fff1b456892c83c8a4d9d860632e187a7",
+    "before": "cada720470575343d6c28a68da7f7261c662e105cd41461da62661000bf807f4",
+    "cid": 124886,
+    "name": "glutathione",
+    "reason": "reviewed pairing",
+    "title": "Glutathione"
+  },
+  "2969": {
+    "after": "08d4b2cc4ce86c76d97c549dd3bd9606e16d11c9d58321056eb622b84fbeb221",
+    "before": "cb4ef56b25beae171fea2500117c5c0b3987e91a4d1d5e6075a314484349a53a",
+    "cid": 6137,
+    "name": "methionine",
+    "reason": "reviewed pairing",
+    "title": "L-Methionine"
+  },
+  "3035": {
+    "after": "c2f213b88350990fd59b49fb9a0c154d129a526c496977bd4844a26d2b1784a6",
+    "before": "60fbd48aa3ffe334651cec4da022f6aa4e2df7e5934278fac1a21c49ac3fe50f",
+    "generic": [
+      "BENAZEPRIL HYDROCHLORIDE"
+    ],
+    "id": "4ec5fd64-ed88-4751-be23-71c9a83da0ab",
+    "name": "benazepril",
+    "reason": "reviewed pairing",
+    "set_id": "01a3c9f6-41aa-47a7-8c56-5462c6b54416",
+    "substances": [
+      "BENAZEPRIL HYDROCHLORIDE"
+    ]
+  },
+  "3037": {
+    "after": "69f95c43503b51c4397d05bff7f691d590db45950f8647f20438b446c7f774c7",
+    "before": "7999cfba4c5e55bb05a234f6f6e6f23e6d6546a17989448a92ddcfc3adcc26dc",
+    "cid": 5280980,
+    "name": "clavulanic acid",
+    "reason": "and Clavulanate",
+    "title": "Clavulanic Acid"
+  },
+  "3039": {
+    "after": "835a757a18c4e17108f319febde4a07a5b6e4e408f37ff3a0babd75b301e8409",
+    "before": "929e5eb9a3259253f1b235190902304700fda46b2ec79cfa5708b75b3fee3b73",
+    "mesh": "https://id.nlm.nih.gov/mesh/D006096",
+    "name": "gramicidin",
+    "reason": "reviewed pairing"
+  },
+  "3044": {
+    "after": "8eff361d2399f0877ae27e5adf40e9a383e9317624d972d05dae9af0943ca93b",
+    "before": "01de3ec38839bc486338baed6cab13305b8a7af9b139c1383479373ca6cfc729",
+    "cid": 130313,
+    "name": "sulbactam",
+    "reason": "reviewed pairing",
+    "title": "Sulbactam"
+  },
+  "3046": {
+    "after": "fa1cfe9a906941a44e69e52054e835262945ef54d5e957a8ab39ad8b45eae1d8",
+    "before": "5b15e78c139e381255df6e7306f4e55f35719147c790cc1f171e853dbfd87f4d",
+    "generic": [
+      "LEVOCARNITINE"
+    ],
+    "id": "2a4543d7-2fcf-548c-e063-6394a90af66e",
+    "name": "l-carnitine",
+    "reason": "reviewed pairing",
+    "set_id": "05ab18c1-fb01-48fa-8f05-0200bb8a5edf",
+    "substances": [
+      "LEVOCARNITINE"
+    ]
+  },
+  "3070": {
+    "after": "533a07227745ae01f43174e8056e31231e6fe5b36dd90f961aa7456da4589998",
+    "before": "4cdd156c909a6d00487ffcbc9607a242edc299011f6c808f7b82eb6f99cccbbc",
+    "cid": 5991,
+    "name": "ethinyl estradiol",
+    "reason": "is a combination of",
+    "title": "Ethinylestradiol"
+  },
+  "3103": {
+    "after": "a391a64ec5d5c0568e0a56be2a92f4b5bc64bdbe8472e9d358c79442ef90752e",
+    "before": "f86553c7bb3796bf75538b1254b457f33bfd66f6fd629e8c02a5613291d93852",
+    "cid": 10184665,
+    "name": "vilanterol",
+    "reason": "is a combination of",
+    "title": "Vilanterol"
+  },
+  "3113": {
+    "after": "2e97428771d3991c2003bd64b8b443bc76f86dc723491edfab21628220622304",
+    "before": "d94fb0c55cab301d465e8482fd877c407791cda8d901d98fede83d16afea14e8",
+    "generic": [
+      "METHYL SALICYLATE"
+    ],
+    "id": "3a89cc64-eb78-0ae0-e063-6394a90a706c",
+    "name": "methylsalicylate",
+    "reason": "reviewed pairing",
+    "set_id": "08819ad0-97c2-49bd-b923-535b94a27167",
+    "substances": [
+      "METHYL SALICYLATE"
+    ]
+  },
+  "3165": {
+    "after": "391f1686d4305e8ee35d8d3eaf4618316c79421e8a7a2c45ee5583030ec0f101",
+    "before": "9ea240a8b35a2990dc9a99224bc92b543683ba046b25f271bb1e2b4d0d492db7",
+    "mesh": "https://id.nlm.nih.gov/mesh/D001532",
+    "name": "belladonna",
+    "reason": "reviewed pairing"
+  },
+  "3253": {
+    "after": "68c6b4cedb66ad701dd3be7a9823dbf144da92581559c51b3cb5536584793dc7",
+    "before": "a33df352b2232bb58d43d29338ab0e0186cb9d2b1ae1cbe93f5bee47282d9f85",
+    "cid": 5282139,
+    "name": "pheniramine maleate",
+    "reason": "reviewed pairing",
+    "title": "Pheniramine Maleate"
+  },
+  "3357": {
+    "after": "7cc7c421801ea8de8dc1e09382fc0f30d2fa317bc447bab1669fcc0289a595fe",
+    "before": "f79ff8722369178e69c995c9f0928313dc54a0d88b7ae85117c730366509114a",
+    "cid": 6435415,
+    "name": "cilastatin",
+    "reason": "is a combination of",
+    "title": "Cilastatin"
+  },
+  "3358": {
+    "after": "ce1d457d954dd1cb521cccbe71cb9ca1a77de886b5637fc465263a2cf05b3dbc",
+    "before": "f79ff8722369178e69c995c9f0928313dc54a0d88b7ae85117c730366509114a",
+    "cid": 104838,
+    "name": "imipenem",
+    "reason": "is a combination of",
+    "title": "Imipenem"
+  },
+  "3391": {
+    "after": "78eead8b86e14f6b3deafbf825d253084e684eaf28ac3fd60b9ecfbac4393118",
+    "before": "3e627539fd5f9c1a2a15c6e70e549bcb78b85f067abc486e8a08b38911af645b",
+    "generic": [
+      "SODIUM ACETATE"
+    ],
+    "id": "0006a5e7-aedf-40a7-9d69-c290ec63ffaa",
+    "name": "sodium acetate",
+    "reason": "reviewed pairing",
+    "set_id": "0c0b11da-d7fc-4b4c-b0ef-d97af8e88abf",
+    "substances": [
+      "SODIUM ACETATE ANHYDROUS"
+    ]
+  },
+  "3439": {
+    "after": "882810656ed00961b078311069f55aede391d2600e509acb0f6c463da885235e",
+    "before": "818e5954d7980c2b5c8d52ea28074dcf261b9bd909010c05ddb385d958f769c5",
+    "generic": [
+      "FOLIC ACID"
+    ],
+    "id": "291dfcdf-7bc5-4313-a533-25c72defdd72",
+    "name": "folic",
+    "reason": "reviewed pairing",
+    "set_id": "0b263a1e-260b-4775-a76e-766add336f12",
+    "substances": [
+      "FOLIC ACID"
+    ]
+  },
+  "3480": {
+    "after": "ce91054d8016f6b514b4a41d31fa99566e8ae35b1e74f34924229f2816db07a7",
+    "before": "ff6e2eb5b597ef722cd489292aa64b36595b0562606c871a3857dc06136612f7",
+    "cid": 4633,
+    "name": "benoxinate",
+    "reason": "is a combination of",
+    "title": "Oxybuprocaine"
+  },
+  "350": {
+    "after": "619f7cfe408a88378579931f4df439ff734798678cc34806537001d23b9e0604",
+    "before": "9ca24fb0f3dc18ddcc57f77a9f9b1c4aa12820bc166181415630d45e21b48207",
+    "generic": [
+      "DIPYRIDAMOLE"
+    ],
+    "id": "8b638b19-214a-4a58-a336-656d690130e3",
+    "name": "dipyridamole",
+    "reason": "is a combination of",
+    "set_id": "004bada0-dbf7-4a94-8792-6833d7eeda2b",
+    "substances": [
+      "DIPYRIDAMOLE"
+    ]
+  },
+  "3522": {
+    "after": "10b0beade053531f933b8e149842db4a6f4c564f7758d519662f1c8ab25d9543",
+    "before": "9b65c5c2c4a7afb15ed6b6c0a404aa81d3ba6ffdb8adf9561029342046e5a633",
+    "cid": 64685,
+    "name": "borneol",
+    "reason": "reviewed pairing",
+    "title": "Borneol"
+  },
+  "3581": {
+    "after": "4977f820b593643d7fca486be5598ed6609d1d517641106f1475a90e89706521",
+    "before": "3bb6234cd4346574f6889636528b20340da3dca334c485e010870d5bfc7f20c3",
+    "cid": 91667825,
+    "name": "bismuth subcitrate potassium",
+    "reason": "is a combination of",
+    "title": "Bismuth Subcitrate Potassium"
+  },
+  "36": {
+    "after": "754c3a09b277770ab0b0f10ccbcb3ad21abfdc5cad25adfa39bec75e07bc1357",
+    "before": "9b65c5c2c4a7afb15ed6b6c0a404aa81d3ba6ffdb8adf9561029342046e5a633",
+    "mesh": "https://id.nlm.nih.gov/mesh/D036142",
+    "name": "peppermint oil",
+    "reason": "reviewed pairing"
+  },
+  "3626": {
+    "after": "1adfdf0a58f8ae9d7bd9f214b17354d74e0166cf84fd268ef851217c6a952fdb",
+    "before": "aab64ba1020ec4b97ca550ed5c3401d7ec3bfaaa14257686d2547c2d8730ef71",
+    "cid": 13136,
+    "name": "calcium citrate",
+    "reason": "a multivitamin",
+    "title": "Tricalcium Citrate"
+  },
+  "3680": {
+    "after": "e6cfa824e7155ce1c04d19c0b4bd4f9f0cede38c0ff136341c9fd5b98edf3699",
+    "before": "7aa20b40ae00d77220d4f78ffee9b789c511fe32c44e2270eeb23992e4e76a0a",
+    "mesh": "https://id.nlm.nih.gov/mesh/D004281",
+    "name": "docosahexaenoic acid",
+    "reason": "a multivitamin"
+  },
+  "3770": {
+    "after": "726cb1d54b8b226497f2fbbd132e09a2ed7e121c213537d7fc3cacac90abbadd",
+    "before": "8dd91d92c47922bb7cb284cbbbb5211e717a84581c54a421733bde03371a724b",
+    "generic": [
+      "DOXYLAMINE SUCCINATE"
+    ],
+    "id": "67863f1b-c028-41f8-8980-05c9452c215a",
+    "name": "doxylamine succinate",
+    "reason": "reviewed pairing",
+    "set_id": "005b5ad8-d762-46b5-a7a5-e0ff11ba936a",
+    "substances": [
+      "DOXYLAMINE SUCCINATE"
+    ]
+  },
+  "3782": {
+    "after": "f4b9186067059229158047603e2e16c126db5e2b8fd9970743c4b4d85a725109",
+    "before": "0bb58c09e6d2f8aeeaca3bc100f59ae8dd6a7e3bd3ce30954c749bf6bbdf97d1",
+    "cid": 10130287,
+    "descriptor": "https://id.nlm.nih.gov/mesh/D017610",
+    "name": "calcium bisglycinate",
+    "reason": "prescription multivitamin",
+    "title": "Calcium Glycinate"
+  },
+  "3855": {
+    "after": "5fd090d392f736270e952b00db60ea7bf0fed8cf6112e87e277379921cbda369",
+    "before": "5b15e78c139e381255df6e7306f4e55f35719147c790cc1f171e853dbfd87f4d",
+    "cid": 10917,
+    "name": "l-carnitine l-tartrate",
+    "reason": "reviewed pairing",
+    "title": "(-)-Carnitine"
+  },
+  "386": {
+    "after": "d444c6c9b0ae321946129b1c407952188d5f86bcb2d92dcdb7f0f3814f9ad5e6",
+    "before": "3a6e8f0a33e87151a19ebb27acb2d0675f35c671a65c0f2c60ca62760c383efd",
+    "generic": [
+      "BEMPEDOIC ACID"
+    ],
+    "id": "e67aa4eb-b86f-4cc0-8a38-e8405de2a113",
+    "name": "bempedoic acid",
+    "reason": "reviewed pairing",
+    "set_id": "88d06d89-a3da-40b4-b273-8f4f7d56c4c9",
+    "substances": [
+      "BEMPEDOIC ACID"
+    ]
+  },
+  "3899": {
+    "after": "5114426f0b30fa3b5d64457f0a05d5394578537b897e03061450c4ca4aed4b0f",
+    "before": "4308765f5c8a764ab4cc236e655cdb2d4707b9aebec0a3e0f72fde92bbacb1a3",
+    "generic": [
+      "CEFTAZIDIME"
+    ],
+    "id": "57ce314f-eda1-4438-8a50-2010d4d8aefd",
+    "name": "ceftazidime",
+    "reason": "is a combination of",
+    "set_id": "112c5457-8d71-49f5-b531-9761d7d38c93",
+    "substances": [
+      "CEFTAZIDIME"
+    ]
+  },
+  "391": {
+    "before": "3e1743c11f7d7ed17956bd8cd85878ca6c1b0c1312af1ac8b6476d6002e5d8f2",
+    "generic": [
+      "ATORVASTATIN CALCIUM"
+    ],
+    "id": "05b0f170-ac97-4a83-b03a-659a4b493ee2",
+    "name": "atorvastatin",
+    "reason": null,
+    "set_id": "00afce9b-48c9-487a-a738-e359c005c707",
+    "substances": [
+      "ATORVASTATIN CALCIUM TRIHYDRATE"
+    ]
+  },
+  "396": {
+    "after": "37282cfd8776ca3aa6807e5ebd5038af7e61cb54a9d5c0d06fa66605f3171b33",
+    "before": "3ea71ea9a3dbde57de90f07dbcf5dd7c27cbd012623f8d9972f07e3790e65b79",
+    "generic": [
+      "EZETIMIBE"
+    ],
+    "id": "1329fd6e-ab21-40be-8584-6886362ab4b6",
+    "name": "ezetimibe",
+    "reason": "reviewed pairing",
+    "set_id": "02b00cb2-7253-4fb4-a216-53691a929a28",
+    "substances": [
+      "EZETIMIBE"
+    ]
+  },
+  "3977": {
+    "after": "455fbe39841b56f9797d495f824c326f712091f5b5079dbac5f50ade99077408",
+    "before": "6cb8e3f1cd01b8958be713e4642dd8a4958a384e3d89aa07630be5aa9f16edde",
+    "mesh": "https://id.nlm.nih.gov/mesh/D018554",
+    "name": "oat bran",
+    "reason": "reviewed pairing"
+  },
+  "4009": {
+    "after": "66f6658e72f4e366a460edd2c496683840eaf3ce4ed4b2031f6991c8eea937ee",
+    "before": "c26342ae98364afa311cf17e24cbd24b4f138bf9a6e8b9c8275d2be04d374114",
+    "cid": 6540478,
+    "name": "norgestimate",
+    "reason": "is a combination of",
+    "title": "Norgestimate"
+  },
+  "4066": {
+    "after": "b83a42c415f478543827abbd7f4a304cd831564f265d003f31c5126c1550e780",
+    "before": "f1d5ffcdee220beb204364927f1771bcc6489c0c8af865a4b1f06b7836e1f45c",
+    "cid": 19004,
+    "name": "clidinium bromide",
+    "reason": "reviewed pairing",
+    "title": "Clidinium Bromide"
+  },
+  "409": {
+    "before": "5248ed26d5d00a2e39770841010fe2d95e574e0df2cf6589dea90eb3abc6bd42",
+    "generic": [
+      "ALBUTEROL"
+    ],
+    "id": "efcb5cab-b9c0-4ef9-84fc-5f321c13a0ed",
+    "name": "salbutamol",
+    "reason": null,
+    "set_id": "230d66fc-f62c-42a6-adb3-0a0f879c8ad4",
+    "substances": [
+      "ALBUTEROL SULFATE"
+    ]
+  },
+  "410": {
+    "after": "f48c0562283c913e0f80de09e314fefa0d610cd17f9bd57f580c05dcb8819edd",
+    "before": "2ace60fbd9a57abecb72f358071d1b94b58697b5afc55dc1ba43beae40066754",
+    "generic": [
+      "SALMETEROL XINAFOATE"
+    ],
+    "id": "58899d4d-8769-43e0-94aa-3002f4097f9a",
+    "name": "salmeterol",
+    "reason": "is a combination of",
+    "set_id": "12d9728e-6b5c-4aee-bfb0-745e542ed2e4",
+    "substances": [
+      "SALMETEROL XINAFOATE"
+    ]
+  },
+  "413": {
+    "after": "521262c668252799985128141c29642096a25e52f958f57007e587890df42191",
+    "before": "631bcfca1108b25cf15f5a209300818e22eab0848ec2f9522eaae67dbf2048d1",
+    "cid": 11504295,
+    "name": "olodaterol",
+    "reason": "is a combination of",
+    "title": "Olodaterol"
+  },
+  "417": {
+    "after": "092b9790e566d37152bf02cfda2891709b2881861cd4c6b7931b5f3ccf67c8aa",
+    "before": "631bcfca1108b25cf15f5a209300818e22eab0848ec2f9522eaae67dbf2048d1",
+    "generic": [
+      "TIOTROPIUM BROMIDE"
+    ],
+    "id": "c6659c2f-75c2-4dcb-b89a-dc506b5b1784",
+    "name": "tiotropium bromide",
+    "reason": "is a combination of",
+    "set_id": "496b38ee-45b6-4bb2-a35e-9023c3b73719",
+    "substances": [
+      "TIOTROPIUM BROMIDE MONOHYDRATE"
+    ]
+  },
+  "418": {
+    "after": "082a8d0d3f982c7b5239e7d518eeaaf05b067c2d946e6ca174b49e1ba69f72c5",
+    "before": "74750f59ffbc3de7ba051a475748d27f66c09cc6cf316b0065337d0914512797",
+    "generic": [
+      "ACLIDINIUM BROMIDE"
+    ],
+    "id": "86a2e74d-bbf7-4de6-af00-3d23ee80630a",
+    "name": "aclidinium bromide",
+    "reason": "is a combination of",
+    "set_id": "6f92cceb-a63f-4470-99b6-56179d98f10f",
+    "substances": [
+      "ACLIDINIUM BROMIDE"
+    ]
+  },
+  "419": {
+    "after": "b41a2ca538e9dd4d2838f94a37bdbb593f24b00d46f2b2d99ce1b0af2ef1ca71",
+    "before": "f86553c7bb3796bf75538b1254b457f33bfd66f6fd629e8c02a5613291d93852",
+    "cid": 11519069,
+    "name": "umeclidinium bromide",
+    "reason": "is a combination of",
+    "title": "Umeclidinium Bromide"
+  },
+  "4261": {
+    "after": "0ce00e8bfad8c2d2ce1b77efdf1bf59f488d3df3f40350df97e735de74c38148",
+    "before": "0ace3a592325f4a2ae1e49fb5b79a2a566361adffbda7e13f15fe4f163b2b03e",
+    "cid": 2758,
+    "name": "eucalyptol",
+    "reason": "reviewed pairing",
+    "title": "1,8-Cineole"
+  },
+  "431": {
+    "after": "4fb6bca521ac52d8782239d4b6d446a290e0a3d16348adffd954f93f500afdbb",
+    "before": "2ace60fbd9a57abecb72f358071d1b94b58697b5afc55dc1ba43beae40066754",
+    "generic": [
+      "FLUTICASONE PROPIONATE"
+    ],
+    "id": "fb05bfe4-e8d9-4abb-afe1-d651eaa4eefd",
+    "name": "fluticasone propionate",
+    "reason": "is a combination of",
+    "set_id": "038e6c40-9421-40ef-874b-8f4d7110a74a",
+    "substances": [
+      "FLUTICASONE PROPIONATE"
+    ]
+  },
+  "4316": {
+    "after": "0e8b34118f879d7f33d5d70281a4e8be1ec0d1fc7603e7037d2473b933c474be",
+    "before": "118e548039c0d0c941b4e99c1ecb153ed01821a4b0a0a56c6d6c63279ad00dc9",
+    "generic": [
+      "DARATUMUMAB"
+    ],
+    "id": "fe82b5b1-523f-4973-88b2-881840691fff",
+    "name": "daratumumab",
+    "reason": "is a combination of",
+    "set_id": "a4d0efe9-5e54-467e-9eb4-56fa7d53b60b",
+    "substances": [
+      "DARATUMUMAB"
+    ]
+  },
+  "454": {
+    "after": "ea16400abbd072da219ecef41af4723c458c68b091f018de98ddb9fb415640fc",
+    "before": "2bc2d581e8044316c41914c21721d204767735607928af39d15b25ce9f6fd1b0",
+    "generic": [
+      "BROMPHENIRAMINE MALEATE"
+    ],
+    "id": "7496b83a-c499-46ff-8e48-bd1fe1ddf876",
+    "name": "brompheniramine maleate",
+    "reason": "reviewed pairing",
+    "set_id": "004e104b-d6ff-48d5-8685-cd1bff45399a",
+    "substances": [
+      "BROMPHENIRAMINE MALEATE"
+    ]
+  },
+  "4621": {
+    "after": "8bb9d56eb4660fc30e46c2dbfacb2378e647dfb29f183923ae9e227abff9a690",
+    "before": "74c8f2bd6da32d796bc7d36e1e70b3d12b834eda4f6db5eb1ec91879e70cfbb0",
+    "generic": [
+      "ASCORBIC ACID"
+    ],
+    "id": "d6fd1a37-70e1-477a-afc9-4977a54c7b75",
+    "name": "ascorbic",
+    "reason": "reviewed pairing",
+    "set_id": "1606e29f-0e80-4069-b688-daab9cbff20a",
+    "substances": [
+      "ASCORBIC ACID"
+    ]
+  },
+  "4721": {
+    "after": "7d4a59ba84da2d92e5ced3bf19f18452f1eff8c988d45ab5f0bbe017bc97a7e3",
+    "before": "3e39048de63b0b29d478c94115fbd39d3dd92d2318f4fefc23a1a36c7073ffaa",
+    "cid": 6646,
+    "name": "homatropine methylbromide",
+    "reason": "is a combination of",
+    "title": "Homatropine Methylbromide"
+  },
+  "4727": {
+    "after": "c8f37fe38e58505abfeea2615fbe90b843cccebd70091c82d5329d517ec8dc55",
+    "before": "fd799be588817a83ebf7adbbfabc619dd2b711a6c407e46b81a89a0b86bc34f8",
+    "cid": 9811834,
+    "name": "sacubitril",
+    "reason": "is a combination of",
+    "title": "Sacubitril"
+  },
+  "48": {
+    "after": "1a36d70c43388ffe1b4827eb425b52fa46d799c7db5fa6e67b0095be4f39eb6c",
+    "before": "4c66a52a361736bc974f414d1e2ff8c5d777ab952ce363b0698b6cbdd638a93b",
+    "generic": [
+      "MISOPROSTOL"
+    ],
+    "id": "b702aa1b-6c21-e44f-e053-2995a90a16f2",
+    "name": "misoprostol",
+    "reason": "are a combination of",
+    "set_id": "14f73ae3-7d8d-4d10-b668-8bd5adf8032c",
+    "substances": [
+      "MISOPROSTOL"
+    ]
+  },
+  "487": {
+    "after": "6a39e07d2d5cabaa0557d1fd07a3396522e43fe86d9581f9fce76d6a6acd9c7d",
+    "before": "0b9e190bc3f8383b5a0bcc89ac1bd72d0284548e8afe0fbcca4f515b69af9c72",
+    "generic": [
+      "MENTHOL"
+    ],
+    "id": "61c3ee79-087c-1690-e063-6394a90a4632",
+    "name": "menthol",
+    "reason": "reviewed pairing",
+    "set_id": "0028be18-5162-ff51-e063-6294a90ae517",
+    "substances": [
+      "MENTHOL"
+    ]
+  },
+  "489": {
+    "after": "596b5c80875de95ffde1b3c4e1189ff99d53a07cd853cb1aaa6df4deb7e37898",
+    "before": "2bc2d581e8044316c41914c21721d204767735607928af39d15b25ce9f6fd1b0",
+    "generic": [
+      "DEXTROMETHORPHAN HYDROBROMIDE"
+    ],
+    "id": "582c85e6-2982-ef3b-e063-6394a90a383a",
+    "name": "dextromethorphan hydrobromide",
+    "reason": "reviewed pairing",
+    "set_id": "0d99237c-0b52-0af6-e063-6394a90aba14",
+    "substances": [
+      "DEXTROMETHORPHAN HYDROBROMIDE"
+    ]
+  },
+  "5": {
+    "after": "baa9c7eee319c24d70b5d917b56d69e9088c520752287d27c2ec818c2cf50b35",
+    "before": "7269a48fe6e8e49b3ebc4bd4647a5db3079de57158f26f346e52f5b7f1062e6d",
+    "generic": [
+      "MAGNESIUM CARBONATE"
+    ],
+    "id": "0c92d0b3-1768-de2d-e063-6394a90a34d1",
+    "name": "magnesium carbonate",
+    "reason": "reviewed pairing",
+    "set_id": "163bceeb-ca74-413e-88b9-5c7bc9bbeb0d",
+    "substances": [
+      "MAGNESIUM CARBONATE"
+    ]
+  },
+  "5117": {
+    "after": "e644b7bcdd67d6b26aacc4751e4a90deef2a9f44dbf77d7c9a1347af089ba27a",
+    "before": "cada720470575343d6c28a68da7f7261c662e105cd41461da62661000bf807f4",
+    "mesh": "https://id.nlm.nih.gov/mesh/D008536",
+    "name": "meglumine salt",
+    "reason": "reviewed pairing"
+  },
+  "5139": {
+    "after": "0e6dfa71250433666b8456b6b93270b691092606595c3824c58f7f254cd47616",
+    "before": "77571fdba05aa2f1218ce4161ea9e5954d42851f9c4369c73b5b80e556f74341",
+    "cid": 67505836,
+    "name": "ledipasvir",
+    "reason": "is a fixed-dose combination of",
+    "title": "Ledipasvir"
+  },
+  "5199": {
+    "after": "7bafcece7d765e7bc69a44114fc2e788fbb802d86349d0cf2f1a8b50ab790460",
+    "before": "3e627539fd5f9c1a2a15c6e70e549bcb78b85f067abc486e8a08b38911af645b",
+    "cid": 23672301,
+    "name": "sodium gluconate",
+    "reason": "reviewed pairing",
+    "title": "Sodium Gluconate"
+  },
+  "52": {
+    "before": "b3d742d59ca79276916dcf57b5ee79fce440638f6463a6bb57ff086667187bfe",
+    "generic": [
+      "OMEPRAZOLE"
+    ],
+    "id": "56d11df3-a35b-e577-e063-6394a90a9464",
+    "name": "omeprazole",
+    "reason": null,
+    "set_id": "0344268f-d8e6-48d5-b1e1-f750ed1d8a52",
+    "substances": [
+      "OMEPRAZOLE"
+    ]
+  },
+  "521": {
+    "after": "96caa49ab0c5305dc0ea6f5959e52dbb8cd3accfaf9548170e96e93f6ccd0003",
+    "before": "2bc2d581e8044316c41914c21721d204767735607928af39d15b25ce9f6fd1b0",
+    "generic": [
+      "PSEUDOEPHEDRINE HYDROCHLORIDE"
+    ],
+    "id": "5d61219b-fdb5-2423-e063-6394a90a2130",
+    "name": "pseudoephedrine hydrochloride",
+    "reason": "reviewed pairing",
+    "set_id": "00a8327b-41f0-4498-ad13-331256b539f9",
+    "substances": [
+      "PSEUDOEPHEDRINE HYDROCHLORIDE"
+    ]
+  },
+  "5249": {
+    "after": "946238e28cf853378f3378b6c26dc973c5c541565df98a4606d962b04e5a101a",
+    "before": "352c1f3a1f39a1900d25cec6a06032d95c949a29af0a4c987c08e2fdfa9054a8",
+    "mesh": "https://id.nlm.nih.gov/mesh/D029796",
+    "name": "blueberry",
+    "reason": "a multivitamin"
+  },
+  "536": {
+    "after": "075ed9a6ac989f48be4c52ed4bad7a27a61e8c9c1717af895f024facbc0c4b97",
+    "before": "7e7fd79bdd29c9a6e3546c242f60347659ef0a518a46a46c7d3f8077b8a31672",
+    "cid": 253877,
+    "name": "potassium bromide",
+    "reason": "reviewed pairing",
+    "title": "Potassium Bromide"
+  },
+  "544": {
+    "after": "49abd1089ae12500627cdc51cca355eab7bb9fd3350e9fd51251e54e696c7c68",
+    "before": "f1d5ffcdee220beb204364927f1771bcc6489c0c8af865a4b1f06b7836e1f45c",
+    "generic": [
+      "CHLORDIAZEPOXIDE HYDROCHLORIDE"
+    ],
+    "id": "5c2c4921-f77f-e38d-e063-6294a90aac60",
+    "name": "chlordiazepoxide hydrochloride",
+    "reason": "reviewed pairing",
+    "set_id": "1eb5eb7a-8c5f-43a3-9b9f-6321cdb6f6c7",
+    "substances": [
+      "CHLORDIAZEPOXIDE HYDROCHLORIDE"
+    ]
+  },
+  "5471": {
+    "after": "fd1086b858d9268b0e42b8f49c461c30b8d40037988dc48d0a2f3ea3cd27e3b5",
+    "before": "85fcd0c8619286e2cc83c0735ded099aa6c93972481e5a9632c874bfae30851f",
+    "mesh": "https://id.nlm.nih.gov/mesh/D017364",
+    "name": "collagenase",
+    "reason": "is a combination of"
+  },
+  "5530": {
+    "after": "bfab21778c749a1193d923a964876f8a097e0a1eab4354f86c340b6b4819b34a",
+    "before": "f2701e19442ef79ecd5b38835426d1633ea4bd0ead75b1060c428f9fbdac699c",
+    "generic": [
+      "VON WILLEBRAND FACTOR (RECOMBINANT)"
+    ],
+    "id": "211b7afb-6928-402b-bb78-b7fa6c5c96fe",
+    "name": "von willebrand factor",
+    "reason": "reviewed pairing",
+    "set_id": "53b6d198-6175-4a26-8606-dc0d2a0f12d6",
+    "substances": []
+  },
+  "5698": {
+    "after": "8f104304569a3f0e49acb95d3e06878bf6af72f6059118ab2200dea991f4b647",
+    "before": "5387d8d5813a94c5c750931fad1b2df9808440f20fab2bbe51619706dfb0ebb9",
+    "cid": 84645,
+    "descriptor": "https://id.nlm.nih.gov/mesh/D017616",
+    "name": "magnesium glycinate",
+    "reason": "a multivitamin",
+    "title": "Magnesium Glycinate"
+  },
+  "5794": {
+    "after": "287f8a9cb12bb8c3d862b00a87ea496413597c3b764bbf2449454e128052df0b",
+    "before": "57a944dcdbf7fae3191e4c50be33e7850f332acac409b4f063964a028b394912",
+    "mesh": "https://id.nlm.nih.gov/mesh/D001937",
+    "name": "kale",
+    "reason": "reviewed pairing"
+  },
+  "5870": {
+    "after": "553a657ac585cffa7fc17fe08a233ee209a90c5bfcb5f9d044534d086818825b",
+    "before": "90a3befd520710e02cb2af08612ebda70a4108d9ac0b6d79b8c7e13465863752",
+    "cid": 24436,
+    "name": "sodium sulfate",
+    "reason": "reviewed pairing",
+    "title": "Sodium Sulfate"
+  },
+  "5984": {
+    "after": "bf1d4fad2e5b9967ebcb788b7ac7c375eef4ca5dc81ddb755d7f2cd688149b47",
+    "before": "9da13c2bd06642d2ce66d7848e33c8147e5ad3adbf86089b1cd1cd5c53cb2d79",
+    "cid": 6323266,
+    "name": "tipiracil",
+    "reason": "is a combination of",
+    "title": "Tipiracil"
+  },
+  "6121": {
+    "after": "d568947dece37d195e47204ba547c51ec241bede97bbb274bdee6fd02fabb231",
+    "before": "a30d555722c106bc3042b2b7f748cf5c473eea148aa8a6df9803c1a4ae1b8e2c",
+    "cid": 14985,
+    "name": "alpha tocopherol",
+    "reason": "reviewed pairing",
+    "title": "alpha-Tocopherol"
+  },
+  "6175": {
+    "after": "c6898f9499583b3631717615cfa1ec6c9c0f262bf7658a25e791c4c7feb14691",
+    "before": "0963814902d23566ea8c35352d50dcba3ba644065343a0151799f26d0efe624d",
+    "mesh": "https://id.nlm.nih.gov/mesh/D032084",
+    "name": "orange",
+    "reason": "is a combination of"
+  },
+  "634": {
+    "after": "ae55ea0a5b1de07d4492f0b8c800b6b225dbac76306dce0b650ec28d5853fb23",
+    "before": "a4ece15a011a4d1c154b75d015f1b4b22aa78345d77763c15ae03c6e4bfd9a7e",
+    "generic": [
+      "CAFFEINE"
+    ],
+    "id": "4aaef558-2517-4e1a-b15e-2fb47859eb48",
+    "name": "caffeine",
+    "reason": "reviewed pairing",
+    "set_id": "00cc94fa-23b7-4148-87a3-669111267522",
+    "substances": [
+      "CAFFEINE"
+    ]
+  },
+  "6502": {
+    "after": "fa1cfe9a906941a44e69e52054e835262945ef54d5e957a8ab39ad8b45eae1d8",
+    "before": "5b15e78c139e381255df6e7306f4e55f35719147c790cc1f171e853dbfd87f4d",
+    "generic": [
+      "LEVOCARNITINE"
+    ],
+    "id": "2a4543d7-2fcf-548c-e063-6394a90af66e",
+    "name": "carnitine",
+    "reason": "reviewed pairing",
+    "set_id": "05ab18c1-fb01-48fa-8f05-0200bb8a5edf",
+    "substances": [
+      "LEVOCARNITINE"
+    ]
+  },
+  "6513": {
+    "after": "ce5d5097666e10e17681f077d92f21e102d053cdbea7f0471bf0ff9272aadc74",
+    "before": "3d7ae907fbabf88962c88072280b2365421b2d544c27ccc5580c8d3b62ca3d01",
+    "cid": 67683363,
+    "name": "velpatasvir",
+    "reason": "is a fixed-dose combination of",
+    "title": "Velpatasvir"
+  },
+  "6575": {
+    "after": "cd349d4f554fa55a3f9826f82aaa6b574fb0d4ff45abc4e39f332fe51dab3370",
+    "before": "aab64ba1020ec4b97ca550ed5c3401d7ec3bfaaa14257686d2547c2d8730ef71",
+    "cid": 2117,
+    "name": "dl- alpha tocopherol acetate",
+    "reason": "a multivitamin",
+    "title": "Dl-alpha-tocopherol acetate"
+  },
+  "6791": {
+    "after": "688ace54208d2472f0aea0df49b4709fbdf1ef90ec09c06fcd10a477aa329bee",
+    "before": "2aa804b0e66b90c247b175fc5b5014ebded68735e5bcb5e1feef909b49b41d86",
+    "cid": 43672,
+    "name": "piperacillin",
+    "reason": "is a combination of",
+    "title": "Piperacillin"
+  },
+  "6792": {
+    "after": "6d56a62a8861c1ac177c50fd38041f891b65072bab73ff008abdb7cba171669c",
+    "before": "2aa804b0e66b90c247b175fc5b5014ebded68735e5bcb5e1feef909b49b41d86",
+    "cid": 123630,
+    "name": "tazobactam",
+    "reason": "is a combination of",
+    "title": "Tazobactam"
+  },
+  "684": {
+    "before": "4927118ffe27504c079b4c607a936af302fd7fbfc2a45c8f8febf6923701d064",
+    "generic": [
+      "ACETAMINOPHEN"
+    ],
+    "id": "ee8e3aa2-8550-41c7-9911-0723b3fb2f87",
+    "name": "paracetamol",
+    "reason": null,
+    "set_id": "0005aafa-08f8-4990-a54d-cc097195708f",
+    "substances": [
+      "ACETAMINOPHEN"
+    ]
+  },
+  "69": {
+    "after": "6b24a84b1efa069b123f4ae83f19a95ab39590cc04d57ba44ccb5dc3d85e0a7c",
+    "before": "3e21b321e73ac638eb2b4845ae80d396bd5e4fb5644a288cee6edc36f2e44f49",
+    "generic": [
+      "BUDESONIDE"
+    ],
+    "id": "6c4112fe-354a-472f-97ba-fa86d405b7f7",
+    "name": "budesonide",
+    "reason": "reviewed pairing",
+    "set_id": "10336e42-0e9d-45c4-80bc-5149d5ec9e1c",
+    "substances": [
+      "BUDESONIDE"
+    ]
+  },
+  "7": {
+    "after": "676615fac6cf0a3f3379ff89bb675bd9d06b1da722e64757777147ab3c296786",
+    "before": "a30d555722c106bc3042b2b7f748cf5c473eea148aa8a6df9803c1a4ae1b8e2c",
+    "generic": [
+      "MAGNESIUM OXIDE"
+    ],
+    "id": "41b54dc8-16af-7ea0-e063-6394a90ad7b2",
+    "name": "magnesium oxide",
+    "reason": "reviewed pairing",
+    "set_id": "0af63651-f9d9-43b9-b6f0-4878466a82e6",
+    "substances": [
+      "MAGNESIUM OXIDE"
+    ]
+  },
+  "704": {
+    "after": "78d8d0e5134b36426d10e9e43f0fccf243b52abf54312695c5027b2a06520eb5",
+    "before": "e19f8c618a0926cdbc28d67efba6f9a56537052d447d699fd732a597754c5ed3",
+    "cid": 5284543,
+    "name": "dihydrocodeine tartrate",
+    "reason": "reviewed pairing",
+    "title": "Dihydrocodeine"
+  },
+  "709": {
+    "after": "5614d41b4d249b7dd0689f4049ecd46bda21a2297240ab9f31ab2440ba299f16",
+    "before": "441baa5c5d73835157cfc3fd81fdb6b3084fd94c5a5afa3667919a29170a9615",
+    "cid": 441278,
+    "name": "pentazocine hydrochloride",
+    "reason": "reviewed pairing",
+    "title": "Pentazocine"
+  },
+  "710": {
+    "after": "5614d41b4d249b7dd0689f4049ecd46bda21a2297240ab9f31ab2440ba299f16",
+    "before": "441baa5c5d73835157cfc3fd81fdb6b3084fd94c5a5afa3667919a29170a9615",
+    "cid": 441278,
+    "name": "pentazocine lactate",
+    "reason": "reviewed pairing",
+    "title": "Pentazocine"
+  },
+  "724": {
+    "after": "6e67f028438bd7eef57b2341c654ada1e5feef3111063f2c0f3a3a0708158d8e",
+    "before": "933087fb29b023bbc6298c5e4ccc882dca24f029489c7f73ecc1acb9555cef1c",
+    "generic": [
+      "ERGOTAMINE TARTRATE"
+    ],
+    "id": "2ef9fa55-cdc3-dc0a-e063-6394a90a0e5f",
+    "name": "ergotamine tartrate",
+    "reason": "reviewed pairing",
+    "set_id": "a9582fdb-7ddd-4f69-aa7a-66247cdb8c92",
+    "substances": [
+      "ERGOTAMINE TARTRATE"
+    ]
+  },
+  "775": {
+    "after": "3c7c569892291cb40d25694f6f01f0c1ce92c9267327d5c7147d14d59bb7eda5",
+    "before": "e5ab449ebfd3983b23ee6fa78bf410d4d0b3907cdec6280434e4e512b2349718",
+    "generic": [
+      "CARBIDOPA"
+    ],
+    "id": "65000b5a-3d2e-4228-8757-cca85e663c80",
+    "name": "carbidopa",
+    "reason": "is a combination of",
+    "set_id": "33ee4598-cbcc-45e0-a48e-dc0101e1f204",
+    "substances": [
+      "CARBIDOPA"
+    ]
+  },
+  "785": {
+    "after": "d1aff97dd3a76139f30deeae9a01645935577218fa3daaab5ea915bccf77566b",
+    "before": "4f6f58cd2ff16ebc4e7051e1b2a7c45c76cceb076ac571da00e63d6cef0c65ac",
+    "generic": [
+      "ENTACAPONE"
+    ],
+    "id": "071b5720-d208-9e0e-e063-6294a90a0513",
+    "name": "entacapone",
+    "reason": "reviewed pairing",
+    "set_id": "0bf133e4-1c17-4358-9a43-144e6bf2564f",
+    "substances": [
+      "ENTACAPONE"
+    ]
+  },
+  "79": {
+    "after": "bae2bb8169a49d7d98c275a56ec0d891cddd69033f4c04ab853e53c2384c156c",
+    "before": "6cb8e3f1cd01b8958be713e4642dd8a4958a384e3d89aa07630be5aa9f16edde",
+    "mesh": "https://id.nlm.nih.gov/mesh/D004043",
+    "name": "bran",
+    "reason": "reviewed pairing"
+  },
+  "811": {
+    "after": "35f29333efdf0e11246f0ebb9df44ad9c62aa888637e976a15bd11f0660163fa",
+    "before": "05f6841670292aeaefc4f0ef347c60a7536ec6b89614e642d75cef1c579a8620",
+    "generic": [
+      "NALTREXONE HYDROCHLORIDE"
+    ],
+    "id": "4242e317-1764-436a-aff6-338a58f1b0a2",
+    "name": "naltrexone hydrochloride",
+    "reason": "is a combination of",
+    "set_id": "00c04ff4-b6f2-466c-9ab9-813a60577db0",
+    "substances": [
+      "NALTREXONE HYDROCHLORIDE"
+    ]
+  },
+  "821": {
+    "after": "5d08ed102a32e29bc81d73071bf5f41bb99ce7eff54fa5bdf44551029dbce47e",
+    "before": "f4a59ff5237a85f02166d21707b4186641fdd515396d19b48f01022571c3e0d1",
+    "generic": [
+      "AMOXICILLIN"
+    ],
+    "id": "156fa79e-91a6-460c-8f93-af5115b9588a",
+    "name": "amoxicillin",
+    "reason": "secondary active",
+    "set_id": "00fbd46e-05fd-4f8a-9f59-a7a4d01c8e54",
+    "substances": [
+      "AMOXICILLIN"
+    ]
+  },
+  "822": {
+    "after": "3d91b2d835f32b7df0642ed6963b3a2859c9c4d9b096f7b05b71a8e1c338ebe6",
+    "before": "5e57e3b9a5526bee3f1cb52739f953cb83c4aacb849c9e6d8c17f75c82624a51",
+    "cid": 23663126,
+    "name": "amoxicillin sodium",
+    "reason": "secondary active",
+    "title": "Amoxicillin Sodium"
+  },
+  "823": {
+    "after": "a41ebfa5150313a7a2bdc6a48e38fd905dbd4c2ac66e07946ad0ed32220ee4f2",
+    "before": "01de3ec38839bc486338baed6cab13305b8a7af9b139c1383479373ca6cfc729",
+    "generic": [
+      "AMPICILLIN"
+    ],
+    "id": "0202d39a-7586-4abd-9b9f-ac935aadccf2",
+    "name": "ampicillin",
+    "reason": "reviewed pairing",
+    "set_id": "0a66c5c3-63bf-46e3-835e-26b555ab6954",
+    "substances": [
+      "AMPICILLIN TRIHYDRATE"
+    ]
+  },
+  "833": {
+    "after": "dd20e25d84839ceb5af0189afd348906f36d0f1ae10363da4b4e4735e16ba7b9",
+    "before": "431b57c017ba455065a86a2468efa9c878a8cd94578476427a688b4753a2ff11",
+    "generic": [
+      "CEFAZOLIN SODIUM"
+    ],
+    "id": "9684b8e0-7438-41d9-89e1-b217b5568360",
+    "name": "cefazolin sodium",
+    "reason": "reviewed pairing",
+    "set_id": "47a8928f-708d-418a-829b-36eded96bac0",
+    "substances": [
+      "CEFAZOLIN SODIUM"
+    ]
+  },
+  "838": {
+    "after": "181b5af70de4b0e1a794cff9604951dcbf77b2e6f5b687439bba8701b12bc6f5",
+    "before": "16ff0cc99b219ca57a94af5d807abe82cc657a20f4ee8b7bd290ba9167b9e4ea",
+    "generic": [
+      "CEFOXITIN SODIUM"
+    ],
+    "id": "0fffe10d-e5bc-4a0c-ae5b-bbf4095990ba",
+    "name": "cefoxitin sodium",
+    "reason": "reviewed pairing",
+    "set_id": "2a9d1e7b-96ee-4e6c-a1e8-47b76b924422",
+    "substances": [
+      "CEFOXITIN SODIUM"
+    ]
+  },
+  "863": {
+    "after": "84669bd3716da6d4a74eeb0f8ed41f49403ee4820a282660d3ee014f4f6f0024",
+    "before": "e76c3149852ccf885874ab946790ee58736561dda612e1a37887317d4db4d30d",
+    "generic": [
+      "NEOMYCIN SULFATE"
+    ],
+    "id": "5039ba30-65e2-d926-e063-6294a90a27d2",
+    "name": "neomycin sulfate",
+    "reason": "reviewed pairing",
+    "set_id": "461f62b9-b9ec-43f2-aee7-0895638105b8",
+    "substances": [
+      "NEOMYCIN SULFATE"
+    ]
+  },
+  "87": {
+    "after": "54ad622479b65eef79b01c44d6a9731d8e6375e8d4f14f44e76fa55ea243a685",
+    "before": "aab64ba1020ec4b97ca550ed5c3401d7ec3bfaaa14257686d2547c2d8730ef71",
+    "generic": [
+      "DOCUSATE SODIUM"
+    ],
+    "id": "e8090087-73dd-4918-b9eb-deeae979b765",
+    "name": "docusate sodium",
+    "reason": "a multivitamin",
+    "set_id": "056ec3cf-edcf-4a9a-8cfa-7cf9c4a9a138",
+    "substances": [
+      "DOCUSATE SODIUM"
+    ]
+  },
+  "875": {
+    "after": "2bdf87c2546b748b92af937ecae2dd12b83e858404e86e86df4e5dab8f6bba90",
+    "before": "5ff69ef0c75712bb61e01d7ca60678e91c77a0938418d860d923ef08ec3fd968",
+    "cid": 29566,
+    "name": "taurolidine",
+    "reason": "is a combination of",
+    "title": "Taurolidine"
+  },
+  "89": {
+    "after": "d791e455ddaf84541f1b551d0f546f6a6efc2eff8da1d93d173b367395e57e1f",
+    "before": "bcba67c69efeefb58421f4743cb467a1496951f671c98d77621bb4696e86274e",
+    "generic": [
+      "GLYCERIN"
+    ],
+    "id": "5bc358cb-c2f9-49c7-a1db-5bec3e65ef5c",
+    "name": "glycerol",
+    "reason": "reviewed pairing",
+    "set_id": "00071697-4ac6-4962-8eee-388b8b52bd40",
+    "substances": [
+      "GLYCERIN"
+    ]
+  },
+  "897": {
+    "after": "de2cffda443c3d975235214b6d7079776b1e157333bb90ff07034f8d0890dce6",
+    "before": "53da33cec2b6f30e5e8761e5280e755b35af99808efe4c618289543cebf37009",
+    "generic": [
+      "TRIMETHOPRIM"
+    ],
+    "id": "6a57562b-424f-40ef-9b86-fa0e66c1c344",
+    "name": "trimethoprim",
+    "reason": "reviewed pairing",
+    "set_id": "249e938d-f181-47c4-a082-372d65462f33",
+    "substances": [
+      "TRIMETHOPRIM"
+    ]
+  },
+  "905": {
+    "after": "22dc6356a16cc54fc3ee566e74672886e2447085bb2046049dfb5a7a1fc627fb",
+    "before": "335b244682dc5fba54b9193a16e162889d9534e1385a4c8033a893a57f16b899",
+    "generic": [
+      "RIFABUTIN"
+    ],
+    "id": "5a6f9607-503d-bcb7-e063-6394a90a67c6",
+    "name": "rifabutin",
+    "reason": "reviewed pairing",
+    "set_id": "25a60937-cbbe-4a50-994f-2ce15203f589",
+    "substances": [
+      "RIFABUTIN"
+    ]
+  },
+  "91": {
+    "after": "601b8495b30b0b3dd8945aad4c73bbae7a1430e484969d89b63ca69618e01380",
+    "before": "52e858c99c56504bc99261b721ee7ddf12d84ca00d8367c737d4bfbbc8f08524",
+    "cid": 68654,
+    "name": "sodium picosulfate",
+    "reason": "is a combination of",
+    "title": "Sodium Picosulfate"
+  },
+  "948": {
+    "after": "7858cc5ca312c17e150a4e74eeb8926de2b09686434167d3f1f2c58cff9e14ff",
+    "before": "8d316cb37d5511d435b74af4316ce7a27ba125627eba83334d4c7f24ee753da6",
+    "generic": [
+      "DOLUTEGRAVIR SODIUM"
+    ],
+    "id": "526982bc-f7b7-0c37-e063-6394a90a6d6f",
+    "name": "dolutegravir",
+    "reason": "are a combination of",
+    "set_id": "485bc9db-8665-9f5a-e063-6394a90a7921",
+    "substances": [
+      "DOLUTEGRAVIR SODIUM"
+    ]
+  },
+  "949": {
+    "after": "2b9668889442761aba3bc722ded360a12c67a077eb1d0f340a094435cea575ab",
+    "before": "4e0ac625dc9e0630a32845ad2420b3964a91a71664782489294e4d96b5d6adcd",
+    "generic": [
+      "COBICISTAT"
+    ],
+    "id": "169d8571-3b28-4b3b-8def-18316f1297f3",
+    "name": "cobicistat",
+    "reason": "is a two-drug combination of",
+    "set_id": "3784c35c-e87f-410c-900b-8fd6313c6010",
+    "substances": [
+      "COBICISTAT"
+    ]
+  },
+  "950": {
+    "after": "fab505a44023219307ab93542e1a14b9dd543939441f56f9612f17dfda87f617",
+    "before": "feba6b9cad288d224a9e84a412f056d8b788fc1030718f1464be42ae4935937a",
+    "cid": 5277135,
+    "name": "elvitegravir",
+    "reason": "fixed dose combination",
+    "title": "Elvitegravir"
+  },
+  "958": {
+    "after": "a091235fd3681c0e98b83addf3df70c041afffa8e659cc5a0070be2b2efa4f82",
+    "before": "a991cd749d5bec8aa739cb5ce1da6dccf7557ace279fc32fe179180cd5e842a8",
+    "generic": [
+      "DORAVIRINE"
+    ],
+    "id": "213c6c93-b2a7-43c1-a380-c3799a9343b0",
+    "name": "doravirine",
+    "reason": "is a two-drug combination of",
+    "set_id": "76ce1f00-28c0-4314-bd2c-d473fe3d0970",
+    "substances": [
+      "DORAVIRINE"
+    ]
+  },
+  "979": {
+    "after": "009940c34559ffdabbf859b1aa6c63c638962e61f79ccfce6d23e97724a28db1",
+    "before": "ed8819e719829f49e40ffe706d148c6037ecf20d3f3e886a1ea22812aa54a8a9",
+    "generic": [
+      "EMTRICITABINE"
+    ],
+    "id": "f4575438-cafb-44c7-b35a-25e87792a85f",
+    "name": "emtricitabine",
+    "reason": "reviewed pairing",
+    "set_id": "a229c922-58eb-4795-9219-6cebb1779e35",
+    "substances": [
+      "EMTRICITABINE"
+    ]
+  },
+  "983": {
+    "after": "80f82a0b1e6092b6767a13d227f4a4a6650b209ac3f56c08c3318de016b59492",
+    "before": "615f9564f74e6781e6d0202794179840d7fa13f2a111f4935703984f4c6e7eab",
+    "generic": [
+      "LAMIVUDINE"
+    ],
+    "id": "9e19f010-5f8a-4582-8d49-c385698d9996",
+    "name": "lamivudine",
+    "reason": "reviewed pairing",
+    "set_id": "1be30bcc-2d9f-4afc-8f09-adc840b3f2d9",
+    "substances": [
+      "LAMIVUDINE"
+    ]
+  },
+  "987": {
+    "after": "d9a6fe57382ecd642e01215d7a2aa6e52a057273e86baadd4bd7079ea5b69480",
+    "before": "9f0b01bf1ba0f920b21782ce1481b842842ce1bb331d33e09211d05e818c4c8a",
+    "generic": [
+      "RITONAVIR"
+    ],
+    "id": "35e7d4f2-b970-4126-8919-0c57d01e1e7b",
+    "name": "ritonavir",
+    "reason": "reviewed pairing",
+    "set_id": "11f757f1-cf48-47a8-925e-918359cbd2d4",
+    "substances": [
+      "RITONAVIR"
+    ]
+  },
+  "989": {
+    "after": "14ad3c174e4b94a11fbcdfc079ad7f74042002a9d6b5d2dad26f642dcc5dd05a",
+    "before": "615f9564f74e6781e6d0202794179840d7fa13f2a111f4935703984f4c6e7eab",
+    "generic": [
+      "ZIDOVUDINE"
+    ],
+    "id": "48c0ccac-2fe3-0fe2-e063-6294a90a2a9c",
+    "name": "zidovudine",
+    "reason": "reviewed pairing",
+    "set_id": "437f55b2-f6d9-0065-e063-6294a90ab929",
+    "substances": [
+      "ZIDOVUDINE"
+    ]
+  }
+}

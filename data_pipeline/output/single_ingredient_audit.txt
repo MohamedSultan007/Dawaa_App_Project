@@ -1,0 +1,36 @@
+metformin hydrochloride 011de1a5-1ac0-4831-9e8d-26ec79ba2205
+summary
+Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.
+what_it_is_for
+1. Metformin hydrochloride tablets are a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.
+how_to_take
+1. Adult Dosage for metformin hydrochloride tablets: Starting dose: 500 mg orally twice a day or 850 mg once a day, with meals.
+2. Increase the dose in increments of 500 mg weekly or 850 mg every 2 weeks, up to a maximum dose of 2550 mg per day, given in divided doses.
+3. Doses above 2000 mg may be better tolerated given 3 times a day with meals.
+4. Pediatric Dosage for metformin hydrochloride tablets: Starting dose: 500 mg orally twice a day, with meals.
+5. Increase dosage in increments of 500 mg weekly up to a maximum of 2000 mg per day, given in divided doses twice daily.
+6. Prior to initiation, assess renal function with estimated glomerular filtration rate (eGFR).
+keywords_json
+{"what_it_is_for": ["Biguanide", "Blood Sugar Control", "Type 2 Diabetes"], "how_to_take": ["500 mg Twice Daily", "Or 850 mg Once Daily", "With Food", "Renal Function", "Hepatic Function"], "who_can_cannot_take": ["Severe Renal Failure", "Known Allergy", "Acidosis / DKA"], "pregnancy_breastfeeding": ["Limited Human Data"], "common_side_effects": ["Hypoglycemia", "Diarrhea", "Nausea", "Vomiting", "Bloating / Gas"], "serious_side_effects": ["Lactic Acidosis", "Heart Failure"], "interactions": ["Antidiabetics", "Acidosis / OCT2 Drugs", "Alcohol", "Diuretics", "Corticosteroids"], "food_alcohol": ["Take With Food"], "overdose": ["Hemodialysis"]}
+amoxicillin 00fbd46e-05fd-4f8a-9f59-a7a4d01c8e54
+summary
+Amoxicillin tablets are a penicillin-class antibacterial indicated for treatment of infections due to susceptible strains of designated microorganisms.
+what_it_is_for
+1. Amoxicillin tablets are a penicillin-class antibacterial indicated for treatment of infections due to susceptible strains of designated microorganisms.
+2. Upper Respiratory Tract Infections of the Ear, Nose, and Throat.
+3. Infections of the Genitourinary Tract.
+4. Infections of the Skin and Skin Structure.
+5. Infections of the Lower Respiratory Tract.
+how_to_take
+1. In Adults, 750 to 1750 mg/day in divided doses every 8 to 12 hours.
+2. In Pediatric Patients over 3 Months of Age, 20 to 45 mg/kg/day in divided doses every 8 to 12 hours.
+3. Refer to full prescribing information for specific dosing regimens.
+4. The upper dose for neonates and infants aged 3 months or younger is 30 mg/kg/day divided every 12 hours.
+5. Dosing for H. pylori Infection (in Adults): Triple therapy: 1 gram amoxicillin, 500 mg clarithromycin, and 30 mg lansoprazole, all given twice daily (every 12 hours) for 14 days.
+6. Dual therapy: 1 gram amoxicillin and 30 mg lansoprazole, each given three times daily (every 8 hours) for 14 days.
+keywords_json
+{"what_it_is_for": ["Penicillin", "Bacterial Infections", "URTI / Throat", "Pneumonia / LRTI", "H. pylori"], "how_to_take": ["750-1750 mg/day", "Every 8-12 hrs", "Renal Function", "Pediatric Dose"], "who_can_cannot_take": ["Known Allergy"], "pregnancy_breastfeeding": ["Passes in Breast Milk"], "common_side_effects": ["Diarrhea", "Skin Rash", "Vomiting", "Nausea", "Headache"], "serious_side_effects": ["Anaphylaxis", "Severe Skin Reaction", "C. diff Diarrhea"], "interactions": ["Anticoagulants", "Probenecid / Allopurinol", "Oral Contraceptives", "Macrolides"], "overdose": ["Supportive Care", "Hemodialysis"]}
+Fixed 202 single-ingredient records. All 12 priority drugs checked.
+set_id 119
+cid 66
+mesh 17
