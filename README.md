@@ -45,7 +45,7 @@ Dawaa provides fast, structured access to drug monographs completely offline—r
 
 ### Run Locally
 ```bash
-git clone [https://github.com/MohamedSultan007/dawaa.git](https://github.com/MohamedSultan007/dawaa.git)
+git clone [https://github.com/MohamedSultan007/Dawaa_App_Progect.git](https://github.com/MohamedSultan007/Dawaa_App_Progect.git)
 cd dawaa
 flutter pub get
 flutter run
@@ -67,7 +67,7 @@ flutter build apk --release
 
 ## Download
 
-Get the latest signed Android APK directly from the [Releases](https://github.com/MohamedSultan007/dawaa/releases) page.
+Get the latest signed Android APK directly from the [Releases](https://github.com/MohamedSultan007/Dawaa_App_Progect/releases) page.
 
 ---
 
