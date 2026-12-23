@@ -43,8 +43,13 @@ extension on MonographSectionType {
 }
 
 class MonographView extends StatefulWidget {
-  const MonographView({super.key, required this.monograph});
+  const MonographView({
+    super.key,
+    required this.monograph,
+    this.showProductDosingNote = false,
+  });
   final ClinicalMonograph monograph;
+  final bool showProductDosingNote;
   @override
   State<MonographView> createState() => _MonographViewState();
 }
@@ -195,6 +200,9 @@ class _MonographViewState extends State<MonographView> {
               section: entry.key,
               keywords: entry.value.keywords,
               points: entry.value.points,
+              showProductDosingNote:
+                  widget.showProductDosingNote &&
+                  entry.key == _Section.dosage,
               expanded: _open.contains(entry.key),
               onTap: () => setState(() {
                 if (!_open.remove(entry.key)) _open.add(entry.key);
@@ -250,6 +258,7 @@ class _ReadingCard extends StatelessWidget {
     this.section,
     this.anchor,
     this.keywords = const [],
+    this.showProductDosingNote = false,
     this.expanded = true,
     this.onTap,
   });
@@ -258,6 +267,7 @@ class _ReadingCard extends StatelessWidget {
   final _Section? section;
   final String? summary;
   final List<String> points;
+  final bool showProductDosingNote;
   final bool expanded;
   final VoidCallback? onTap;
 
@@ -328,8 +338,52 @@ class _ReadingCard extends StatelessWidget {
                               color: c.secondaryText,
                             ),
                           ),
-                        ] else
-                          _ClinicalPoints(points: points, warning: warning),
+                        ] else ...[
+                          if (showProductDosingNote) ...[
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 10),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: c.subtle,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: c.skyBorder),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    Icons.info_outline,
+                                    size: 16,
+                                    color: c.interactive,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      "Ingredient-level dosing (US FDA / NIH). Calculate units strictly according to this product's exact strength and route.",
+                                      style: type.labelSmall?.copyWith(
+                                        fontSize: 12,
+                                        height: 1.35,
+                                        color: c.secondaryText,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          _ClinicalPoints(
+                            points: points,
+                            warning: warning,
+                            allowFold:
+                                section != _Section.dosage &&
+                                section != _Section.contraindications &&
+                                section != _Section.warnings &&
+                                section != _Section.overdose,
+                          ),
+                        ],
                       ],
                     ),
                   )
@@ -415,10 +469,23 @@ class _ReadingHeader extends StatelessWidget {
   }
 }
 
-class _ClinicalPoints extends StatelessWidget {
-  const _ClinicalPoints({required this.points, required this.warning});
+class _ClinicalPoints extends StatefulWidget {
+  const _ClinicalPoints({
+    required this.points,
+    required this.warning,
+    this.allowFold = false,
+  });
   final List<String> points;
   final bool warning;
+  final bool allowFold;
+
+  @override
+  State<_ClinicalPoints> createState() => _ClinicalPointsState();
+}
+
+class _ClinicalPointsState extends State<_ClinicalPoints> {
+  static const _foldThreshold = 6;
+  bool _showAll = false;
 
   @override
   Widget build(BuildContext context) {
@@ -427,11 +494,16 @@ class _ClinicalPoints extends StatelessWidget {
     final style = theme.bodyMedium?.copyWith(
       fontSize: 14,
       height: 1.48,
-      color: warning ? colors.warningBody : colors.text,
+      color: widget.warning ? colors.warningBody : colors.text,
     );
+    final canFold = widget.allowFold && widget.points.length > _foldThreshold;
+    final visible = canFold && !_showAll
+        ? widget.points.take(_foldThreshold).toList(growable: false)
+        : widget.points;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (index, point) in points.indexed)
+        for (final (index, point) in visible.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Row(
@@ -443,7 +515,7 @@ class _ClinicalPoints extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
-                    color: warning
+                    color: widget.warning
                         ? colors.warningBorder.withValues(alpha: .32)
                         : colors.selected,
                   ),
@@ -453,7 +525,7 @@ class _ClinicalPoints extends StatelessWidget {
                       '${index + 1}',
                       style: theme.labelSmall?.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: warning
+                        color: widget.warning
                             ? colors.warning.foreground
                             : colors.secondaryAccent,
                       ),
@@ -463,6 +535,14 @@ class _ClinicalPoints extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(child: Text(point, style: style)),
               ],
+            ),
+          ),
+        if (canFold)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () => setState(() => _showAll = !_showAll),
+              child: Text(_showAll ? 'Show less' : 'Show full section'),
             ),
           ),
       ],
@@ -479,11 +559,38 @@ class MonographKeywordBadge extends StatelessWidget {
   final String label;
   final bool warning;
 
+  static const _cautionLabels = {
+    'Pediatric Caution',
+    'Elderly Caution',
+    'Avoid in Pregnancy',
+    'Avoid Breastfeeding',
+    'Caution in Lactation',
+    'Fetal / Teratogenic Risk',
+    'Fetal Harm',
+    'Teratogenic Risk',
+    '3rd Trimester Risk',
+    'Pregnancy Contraindicated',
+    'Severe Renal Failure',
+    'Severe Renal Impairment',
+    'Severe Liver Disease',
+    'Avoid With MAOIs',
+    'Avoid Post-CABG',
+    'Active Bleeding',
+    'Hepatotoxicity',
+    'Liver Injury',
+    'Boxed Warning',
+    'Avoid Alcohol',
+    'Avoid Grapefruit',
+    'Avoid Dairy',
+    'Avoid Dairy / Calcium',
+  };
+
   @override
   Widget build(BuildContext context) {
     final c = DawaaColors.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final (fill, border, ink) = switch ((warning, dark)) {
+    final caution = warning || _cautionLabels.contains(label);
+    final (fill, border, ink) = switch ((caution, dark)) {
       (false, false) => (
         c.selected,
         const Color(0xFFBAE6FD),

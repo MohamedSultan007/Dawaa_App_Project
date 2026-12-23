@@ -75,11 +75,11 @@ class DatabaseService {
 
   Future<Database> _openBundled(void Function()? onExtracting) async {
     final directory = await getDatabasesPath();
-    for (final version in [1, 2, 3, 4]) {
+    for (final version in [1, 2, 3, 4, 5, 6]) {
       final old = File(path.join(directory, 'dawaa_en_v$version.db'));
       if (await old.exists()) await old.delete();
     }
-    final file = File(path.join(directory, 'dawaa_en_v5.db'));
+    final file = File(path.join(directory, 'dawaa_en_v7.db'));
     if (await file.exists() && await file.length() > 10 * 1024 * 1024) {
       try {
         return await _openReadOnly(file.path);

@@ -203,4 +203,33 @@ void main() {
     );
     expect(extract(Section.dosage, 'Max 4 g/day'), isEmpty);
   });
+
+  test('Pediatric Dose badge rejects 12+ and prohibition wording', () {
+    final adult12 = extract(
+      Section.dosage,
+      'Adults and children 12 years and over: 500 mg every 6 hours.',
+    );
+    expect(adult12, contains('Adults & 12+'));
+    expect(adult12, isNot(contains('Pediatric Dose')));
+
+    final prohibit1 = extract(
+      Section.dosage,
+      'Do not use in children under 12 years.',
+    );
+    expect(prohibit1, contains('Pediatric Caution'));
+    expect(prohibit1, isNot(contains('Pediatric Dose')));
+
+    final prohibit2 = extract(
+      Section.dosage,
+      'Not recommended in pediatric patients.',
+    );
+    expect(prohibit2, contains('Pediatric Caution'));
+    expect(prohibit2, isNot(contains('Pediatric Dose')));
+
+    final genuine = extract(
+      Section.dosage,
+      'In pediatric patients aged 2 to 11 years: 10 mg/kg/day.',
+    );
+    expect(genuine, contains('Pediatric Dose'));
+  });
 }

@@ -461,6 +461,17 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining('Neurology & Psychiatry'), findsNothing);
+      expect(
+        find.text(
+          "Ingredient-level dosing (US FDA / NIH). Calculate units strictly according to this product's exact strength and route.",
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('4,000 mg (4 g)'), findsWidgets);
+      expect(find.textContaining('10 tablets'), findsNothing);
+      expect(find.textContaining('2 tablets'), findsNothing);
+      expect(find.text('Adults & 12+'), findsOneWidget);
+      expect(find.text('Pediatric Dose'), findsNothing);
       await tap(tester, find.textContaining('Equivalents ('));
       expect(
         tester
@@ -686,6 +697,28 @@ void main() {
     },
   );
 
+  testWidgets(
+    'Pediatric Caution badge uses amber caution fill inside Dosage',
+    (tester) async {
+      final notes = ClinicalMonograph.fromMap({
+        'ingredient_id': -99,
+        'ingredient_name': 'CautionTest',
+        'how_to_take': 'Do not use in children under 12 years.',
+      });
+      await show(
+        tester,
+        Scaffold(body: SingleChildScrollView(child: MonographView(monograph: notes))),
+      );
+      final tag = find.text('Pediatric Caution');
+      expect(tag, findsOneWidget);
+      expect(find.text('Pediatric Dose'), findsNothing);
+      final box = tester.widget<DecoratedBox>(
+        find.ancestor(of: tag, matching: find.byType(DecoratedBox)).first,
+      );
+      expect((box.decoration as BoxDecoration).color, const Color(0xFFFEF3C7));
+    },
+  );
+
   testWidgets('Combination selector switches the clinical record', (
     tester,
   ) async {
@@ -697,6 +730,13 @@ void main() {
     );
     final selector = find.byType(ChoiceChip);
     expect(selector, findsNWidgets(2));
+    expect(
+      find.text(
+        'Combination product — review dosing, contraindications, and interactions for all active ingredients.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Showing monograph for: '), findsOneWidget);
     final notes = find.byType(MonographView);
     final first = tester.widget<MonographView>(notes).monograph.ingredientId;
     await tap(tester, selector.last);

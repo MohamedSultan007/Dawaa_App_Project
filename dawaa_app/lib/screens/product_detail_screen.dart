@@ -439,6 +439,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
+  static const _nonSystemicRoutes = {
+    'Topical',
+    'Ophthalmic (Eye)',
+    'Otic (Ear)',
+    'Nasal',
+    'Inhalation',
+    'Medicated Soap',
+  };
+  static final _systemicDosing = RegExp(
+    r'\b(?:oral|orally|tablet|tablets|capsule|capsules|by mouth|intravenous|iv|im|subcutaneous)\b',
+    caseSensitive: false,
+  );
+
   Widget _clinical(ProductDetailData data) {
     final notes = data.monographs.where((m) => m.hasAnyContent).toList();
     final p = data.product;
@@ -450,9 +463,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         manufacturer: p.manufacturer,
       );
     }
+    final activeNote = notes[_selected];
+    final isCombo = data.ingredients.length > 1;
+    final routeMismatch =
+        _nonSystemicRoutes.contains(p.route) &&
+        _systemicDosing.hasMatch(activeNote.howToTake ?? '');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (isCombo) ...[
+          const _ClinicalCautionBanner(
+            'Combination product — review dosing, contraindications, and interactions for all active ingredients.',
+          ),
+          const SizedBox(height: 8),
+        ],
         if (notes.length > 1)
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -466,7 +490,21 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               onSelect: (i) => setState(() => _selected = i),
             ),
           ),
-        MonographView(monograph: notes[_selected]),
+        if (isCombo)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 2),
+            child: Text(
+              'Showing monograph for: ${activeNote.ingredientName}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        if (routeMismatch) ...[
+          const SizedBox(height: 8),
+          const _ClinicalCautionBanner(
+            'Topical / local formulation — systemic dosing below may not apply. Verify route-specific dosing on product labeling.',
+          ),
+        ],
+        MonographView(monograph: activeNote, showProductDosingNote: true),
       ],
     );
   }
@@ -474,6 +512,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
 class _AlternativesCautionBanner extends StatelessWidget {
   const _AlternativesCautionBanner();
+
+  @override
+  Widget build(BuildContext context) => const _ClinicalCautionBanner(
+    'Therapeutic alternatives share a drug class, not identical safety profiles. Verify age limits, contraindications, and interactions before switching.',
+  );
+}
+
+class _ClinicalCautionBanner extends StatelessWidget {
+  const _ClinicalCautionBanner(this.message);
+  final String message;
 
   @override
   Widget build(BuildContext context) {
@@ -497,7 +545,7 @@ class _AlternativesCautionBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Therapeutic alternatives share a drug class, not identical safety profiles. Verify age limits, contraindications, and interactions before switching.',
+              message,
               style: type.bodySmall?.copyWith(
                 color: colors.warningBody,
                 height: 1.42,

@@ -160,7 +160,6 @@ const _terms = {
     'Topical',
     'Renal Adjustment',
     'Hepatic Adjustment',
-    'Pediatric Dose',
     'Elderly Caution',
     'Taper Gradually',
   ],
@@ -523,8 +522,6 @@ const _aliases = {
     'orally': 'Oral',
     'intravenous': 'IV',
     'intramuscular': 'IM',
-    'pediatric dosage': 'Pediatric Dose',
-    'pediatric starting dose': 'Pediatric Dose',
     'renal impairment': 'Renal Impairment',
     'hepatic impairment': 'Hepatic Impairment',
     'tapering': 'Tapering',
@@ -646,6 +643,32 @@ abstract final class MonographKeywordExtractor {
   static final _negative = RegExp(
     r'\b(?:no|not|never|without|unlikely|absence of|avoid|neither|denies|lack of|no evidence of)\b(?: [a-z-]+){0,4} $',
   );
+  static final _sentenceSplit = RegExp(r'(?<=[.!?])\s+|\n+');
+  static final _adult12 = RegExp(
+    r'\b(?:adults?\s+and\s+(?:children|adolescents?|pediatric\s+patients?)\s+(?:aged\s+)?(?:12|ten|\d{2})\s+years?(?:\s+of\s+age)?\s+and\s+(?:over|older)|'
+    r'(?:children|patients|adolescents?)\s+(?:aged\s+)?12\s+years?(?:\s+of\s+age)?\s+and\s+(?:over|older)|'
+    r'aged?\s+12\s+years?\s+and\s+(?:over|older))\b',
+    caseSensitive: false,
+  );
+  static final _pedProhibit = RegExp(
+    r'\b(?:do\s+not\s+use\s+in\s+(?:children|pediatric)|'
+    r'not\s+(?:recommended|established|approved|indicated|studied|safe)\s+(?:in|for)\s+(?:children|pediatric)|'
+    r'contraindicated\s+(?:in|for)\s+(?:all\s+)?(?:children|pediatric)|'
+    r'children\s+(?:under|younger\s+than|less\s+than)\s+\d+\s+(?:years?|months?)\s*[:,\-]?\s*(?:ask|consult|do\s+not|contraindicated|avoid|not)|'
+    r'under\s+\d+\s+years?\s*[:,\-]?\s*(?:ask|consult|do\s+not))\b',
+    caseSensitive: false,
+  );
+  static final _pedGenuineUnder12 = RegExp(
+    r'\b(?:'
+    r'mg/kg(?:/day|/dose)?|'
+    r'mcg/kg(?:/day|/dose)?|'
+    r'neonat(?:e|es|al)|'
+    r'infants?(?!\s+formula)|'
+    r'(?:children|pediatric\s+patients?)\s+(?:aged\s+)?(?:\d+\s*(?:to|-)\s*(?:under\s+)?(?:1[01]|[1-9])\s*(?:years?|months?)|(?:[1-9]|1[01])\s+years?\s+(?:and\s+older|of\s+age|to\s+\d+)|over\s+\d+\s+months?)|'
+    r'polyarticular\s+juvenile'
+    r')\b',
+    caseSensitive: false,
+  );
   static List<String> forSection(
     ClinicalMonograph monograph,
     MonographSectionType section,
@@ -740,6 +763,34 @@ abstract final class MonographKeywordExtractor {
         final priority = a.$1.compareTo(b.$1);
         return priority == 0 ? a.$2.compareTo(b.$2) : priority;
       });
-    return List.unmodifiable(ordered.take(5).map((item) => item.$3));
+    final labels = ordered.take(5).map((item) => item.$3).toList();
+    if (section == _Section.dosage) {
+      var hasAdult12 = false;
+      var hasPedCaution = false;
+      var hasGenuinePed = false;
+      for (final sentence in raw.split(_sentenceSplit)) {
+        final s = sentence.trim();
+        if (s.isEmpty) continue;
+        final prohibit = _pedProhibit.hasMatch(s);
+        final adult12 = _adult12.hasMatch(s);
+        if (adult12) hasAdult12 = true;
+        if (prohibit) hasPedCaution = true;
+        if (_pedGenuineUnder12.hasMatch(s) && !prohibit && !adult12) {
+          hasGenuinePed = true;
+        }
+      }
+      void appendUnique(String tag) {
+        if (!labels.contains(tag) && labels.length < 5) labels.add(tag);
+      }
+      if (hasGenuinePed) {
+        appendUnique('Pediatric Dose');
+      } else if (hasAdult12) {
+        appendUnique('Adults & 12+');
+      }
+      if (hasPedCaution) {
+        appendUnique('Pediatric Caution');
+      }
+    }
+    return List.unmodifiable(labels);
   }
 }

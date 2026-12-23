@@ -53,13 +53,13 @@ void main() {
       try {
         await databaseFactory.setDatabasesPath(directory.path);
         final legacy = [
-          for (final version in [1, 2, 3, 4])
+          for (final version in [1, 2, 3, 4, 5, 6])
             File('${directory.path}/dawaa_en_v$version.db'),
         ];
         for (final old in legacy) {
           await old.writeAsString('old');
         }
-        final file = File('${directory.path}/dawaa_en_v5.db');
+        final file = File('${directory.path}/dawaa_en_v7.db');
         for (var attempt = 0; attempt < 2; attempt++) {
           if (attempt == 1) await file.writeAsString('truncated');
           var extracting = false;
@@ -672,6 +672,83 @@ void main() {
     );
 
     test(
+      'Clinical safety remediations hold across monographs and products',
+      () async {
+        final paracetamol = (await reference.query(
+          'monographs',
+          where: 'ingredient_id = ?',
+          whereArgs: [684],
+        )).single;
+        final pDose = paracetamol['how_to_take'] as String;
+        final pWarn = paracetamol['serious_side_effects'] as String;
+        expect(pDose, contains('4,000 mg'));
+        expect(pDose, contains('4 g'));
+        expect(pDose.toLowerCase(), isNot(contains('10 tablets')));
+        expect(pDose.toLowerCase(), isNot(contains('2 tablets')));
+        expect(pWarn.toLowerCase(), isNot(contains('10 tablets')));
+        expect(pWarn.toLowerCase(), isNot(contains('5 tablets')));
+        expect(paracetamol['keywords_json'] as String, contains('Adults & 12+'));
+        expect(
+          paracetamol['keywords_json'] as String,
+          isNot(contains('Pediatric Dose')),
+        );
+
+        final mtx = (await reference.query(
+          'monographs',
+          columns: ['how_to_take'],
+          where: 'ingredient_id = ?',
+          whereArgs: [1354],
+        )).single['how_to_take'] as String;
+        expect(mtx, contains('ONCE WEEKLY'));
+
+        for (final id in [762, 598]) {
+          final preg = (await reference.query(
+            'monographs',
+            columns: ['pregnancy_breastfeeding'],
+            where: 'ingredient_id = ?',
+            whereArgs: [id],
+          )).single['pregnancy_breastfeeding'] as String;
+          expect(preg.toLowerCase(), contains('teratogenicity'));
+        }
+
+        final aspirinContra = (await reference.query(
+          'monographs',
+          columns: ['who_can_cannot_take'],
+          where: 'ingredient_id = ?',
+          whereArgs: [348],
+        )).single['who_can_cannot_take'] as String;
+        expect(aspirinContra, contains("Reye's syndrome"));
+        expect(aspirinContra, contains('under 16 years'));
+
+        final truncated = await reference.rawQuery('''
+          SELECT COUNT(*) AS cnt FROM monographs
+          WHERE how_to_take LIKE '%...%' OR how_to_take LIKE '%\u2026%'
+             OR who_can_cannot_take LIKE '%...%' OR who_can_cannot_take LIKE '%\u2026%'
+             OR serious_side_effects LIKE '%...%' OR serious_side_effects LIKE '%\u2026%'
+             OR pregnancy_breastfeeding LIKE '%...%' OR pregnancy_breastfeeding LIKE '%\u2026%'
+             OR interactions LIKE '%...%' OR interactions LIKE '%\u2026%'
+             OR overdose LIKE '%...%' OR overdose LIKE '%\u2026%'
+        ''');
+        expect(truncated.single['cnt'], 0);
+
+        final dirtyNames = await reference.rawQuery('''
+          SELECT COUNT(*) AS cnt FROM products
+          WHERE UPPER(trade_name) LIKE '%N/A YET%'
+             OR UPPER(trade_name) LIKE '%(N/A)%'
+        ''');
+        expect(dirtyNames.single['cnt'], 0);
+
+        final nefopam = (await reference.query(
+          'products',
+          columns: ['trade_name'],
+          where: 'id = ?',
+          whereArgs: [44113],
+        )).single['trade_name'] as String;
+        expect(nefopam, 'NEFOPAM 20MG/ML 3 AMPS.');
+      },
+    );
+
+    test(
       'Autocomplete suggestions normalize names, deduplicate variants, and honor mode and market filters',
       () async {
         expect(await service.getSearchSuggestions('   '), isEmpty);
@@ -730,6 +807,76 @@ void main() {
         expect(ingredients.first.text, 'Paracetamol');
         expect(ingredients.every((s) => s.isIngredient), isTrue);
         expect(ingredients.every((s) => s.subtitle == null && s.market == null), isTrue);
+      },
+    );
+
+    test(
+      'Dropped-initial and mispaired FDA label remediations are verified',
+      () async {
+        final fields = [
+          'summary',
+          'what_it_is_for',
+          'how_to_take',
+          'missed_dose',
+          'overdose',
+          'common_side_effects',
+          'serious_side_effects',
+          'who_can_cannot_take',
+          'pregnancy_breastfeeding',
+          'interactions',
+          'food_alcohol',
+        ];
+        final allRows = await reference.rawQuery(
+          'SELECT ingredient_id, ${fields.join(', ')} FROM monographs',
+        );
+        final byId = {
+          for (final row in allRows)
+            row['ingredient_id'] as int: {
+              for (final f in fields) f: (row[f] as String?) ?? '',
+            },
+        };
+
+        // Zero missing-N "Ever share" anywhere across all monographs.
+        final missingN = RegExp(r'(?<![Nn])ever\s+share', caseSensitive: false);
+        for (final entry in byId.entries) {
+          final joined = entry.value.values.join('\n');
+          expect(
+            missingN.hasMatch(joined),
+            isFalse,
+            reason: 'Ingredient ${entry.key} contains missing-N ever share',
+          );
+        }
+
+        // Insulin glargine (1068) and Lispro (1057) explicitly read Never share.
+        expect(byId[1068]!['serious_side_effects'], contains('Never share'));
+        expect(byId[1068]!['serious_side_effects'], isNot(contains('Ever share')));
+        expect(byId[1057]!['serious_side_effects'], contains('Never share'));
+
+        // Mispaired / wrong-formulation label fixes.
+        expect(
+          byId[2020]!.values.join('\n').toLowerCase(),
+          isNot(contains('pump actuations')),
+        );
+        expect(
+          byId[1061]!.values.join('\n').toUpperCase(),
+          isNot(contains('AFREZZA')),
+        );
+        expect(
+          byId[762]!.values.join('\n').toLowerCase(),
+          isNot(contains('intravenous use only')),
+        );
+        expect(
+          byId[488]!.values.join('\n').toLowerCase(),
+          isNot(contains('butalbital')),
+        );
+        expect(
+          byId[679]!.values.join('\n').toLowerCase(),
+          isNot(contains('butalbital')),
+        );
+        expect(
+          byId[1559]!.values.join('\n').toLowerCase(),
+          isNot(contains('pellets')),
+        );
       },
     );
 
