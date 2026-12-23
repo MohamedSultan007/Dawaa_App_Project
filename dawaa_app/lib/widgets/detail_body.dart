@@ -130,11 +130,20 @@ class BnfLink extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: Text([?chapter, name].join(' > '))),
+          Expanded(child: Text(_breadcrumbText())),
           const Icon(Icons.chevron_right_outlined, size: 20),
         ],
       ),
     );
+  }
+
+  String _breadcrumbText() {
+    final subsection = bnfSubsectionLabelFor(code);
+    if (subsection != null) {
+      final lead = chapter != null ? '$chapter · $subsection' : subsection;
+      return '$lead > $name';
+    }
+    return [?chapter, name].join(' > ');
   }
 }
 

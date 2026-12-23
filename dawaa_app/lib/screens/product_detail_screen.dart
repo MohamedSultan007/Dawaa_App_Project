@@ -160,13 +160,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         market != 'UK' &&
         base.any((p) => p.isEgypt && (p.priceEgp ?? 0) > 0);
     base.sort(
-      (a, b) => _compareClinical(
-        data.product,
-        a,
-        b,
-        lowestPrice: usePriceSort,
-        matchStrength: false,
-      ),
+      (a, b) => usePriceSort
+          ? _compareByPrice(a, b)
+          : DatabaseService.compareAlternative(data.product, a, b),
     );
     return base;
   }
@@ -236,7 +232,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       'Market: ${p.market}',
       if (p.isEgypt && price != null && price > 0)
         'Price: EGP ${price.toStringAsFixed(2)}',
-      'BNF Classification: ${[p.chapterName, p.sectionName, p.paragraphName].whereType<String>().join(' > ')}',
+      'BNF Classification: ${[p.chapterName, p.sectionName, p.paragraphName].whereType<String>().join(' > ')}${p.bnfSubsectionLabel != null ? ' (${p.bnfSubsectionLabel})' : ''}',
     ].join('\n');
     try {
       await Clipboard.setData(ClipboardData(text: summary));

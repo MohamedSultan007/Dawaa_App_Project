@@ -75,11 +75,11 @@ class DatabaseService {
 
   Future<Database> _openBundled(void Function()? onExtracting) async {
     final directory = await getDatabasesPath();
-    for (final version in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+    for (final version in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
       final old = File(path.join(directory, 'dawaa_en_v$version.db'));
       if (await old.exists()) await old.delete();
     }
-    final file = File(path.join(directory, 'dawaa_en_v11.db'));
+    final file = File(path.join(directory, 'dawaa_en_v12.db'));
     if (await file.exists() && await file.length() > 10 * 1024 * 1024) {
       try {
         return await _openReadOnly(file.path);
@@ -840,12 +840,75 @@ class DatabaseService {
     return rows;
   }
 
+  static final _dhpCcbPattern = RegExp(
+    r'\b(?:amlodipine|levamlodipine|nifedipine|felodipine|lercanidipine|'
+    r'lacidipine|nicardipine|nimodipine|nisoldipine|isradipine|'
+    r'clevidipine|barnidipine|benidipine|cilnidipine|nitrendipine|'
+    r'manidipine|azelnidipine)\b',
+    caseSensitive: false,
+  );
+  static final _nonDhpCcbPattern = RegExp(
+    r'\b(?:verapamil|diltiazem|gallopamil)\b',
+    caseSensitive: false,
+  );
+
+  static String _activeText(ProductItem p) =>
+      (p.scientificName?.trim().isNotEmpty ?? false)
+      ? p.scientificName!
+      : p.tradeName;
+
+  static bool isDihydropyridineCcb(ProductItem p) {
+    if (p.bnfParagraphCode != '020602') return false;
+    final text = _activeText(p);
+    return _dhpCcbPattern.hasMatch(text) && !_nonDhpCcbPattern.hasMatch(text);
+  }
+
+  static int _ccbSubclassRank(ProductItem p) {
+    final text = _activeText(p);
+    if (_dhpCcbPattern.hasMatch(text) && !_nonDhpCcbPattern.hasMatch(text)) {
+      return 0;
+    }
+    if (_nonDhpCcbPattern.hasMatch(text)) return 1;
+    return 2;
+  }
+
+  static int compareAlternative(
+    ProductItem target,
+    ProductItem a,
+    ProductItem b,
+  ) {
+    final routeA = a.route == target.route ? 0 : 1;
+    final routeB = b.route == target.route ? 0 : 1;
+    if (routeA != routeB) return routeA.compareTo(routeB);
+    if (isDihydropyridineCcb(target)) {
+      final subA = _ccbSubclassRank(a);
+      final subB = _ccbSubclassRank(b);
+      if (subA != subB) return subA.compareTo(subB);
+      final targetStrength = _strengthKey(target.tradeName);
+      if (targetStrength != null) {
+        final strA = _strengthKey(a.tradeName) == targetStrength ? 0 : 1;
+        final strB = _strengthKey(b.tradeName) == targetStrength ? 0 : 1;
+        if (strA != strB) return strA.compareTo(strB);
+      }
+    }
+    final pop = b.popularityScore.compareTo(a.popularityScore);
+    if (pop != 0) return pop;
+    final priceA = a.priceEgp ?? double.infinity;
+    final priceB = b.priceEgp ?? double.infinity;
+    final price = priceA.compareTo(priceB);
+    if (price != 0) return price;
+    final name = a.tradeName.compareTo(b.tradeName);
+    return name != 0 ? name : a.id.compareTo(b.id);
+  }
+
   Future<List<ProductItem>> _alternativesByMarket(
     ProductItem target,
     String market,
     int limit,
-  ) => _productRows(
-    '''
+  ) async {
+    final rankDhp = isDihydropyridineCcb(target);
+    final rows = await _productRows(
+      '''
       $_products
       WHERE p.bnf_paragraph_code = ? AND p.id <> ?
         AND p.market = ?
@@ -859,8 +922,23 @@ class DatabaseService {
       ORDER BY CASE WHEN p.route = ? THEN 0 ELSE 1 END ASC, $_brandOrder
       LIMIT ?
     ''',
-    [target.bnfParagraphCode, target.id, market, target.id, target.route, limit],
-  );
+      [
+        target.bnfParagraphCode,
+        target.id,
+        market,
+        target.id,
+        target.route,
+        rankDhp ? -1 : limit,
+      ],
+    );
+    if (rankDhp) {
+      rows.sort((a, b) => compareAlternative(target, a, b));
+      if (limit >= 0 && rows.length > limit) {
+        return rows.take(limit).toList();
+      }
+    }
+    return rows;
+  }
 
   Future<ProductDetailData?> getProductDetail(
     int productId, {

@@ -147,8 +147,16 @@ class ProductItem {
   final String? sectionName;
   final String? paragraphName;
 
+  String? get bnfSubsectionLabel => bnfSubsectionLabelFor(bnfParagraphCode);
+  String get bnfLabel => bnfSubsectionLabel ?? 'BNF $bnfChapterCode';
+
   bool get isEgypt => market == 'EG';
 }
+
+String? bnfSubsectionLabelFor(String paragraphCode) => switch (paragraphCode) {
+  '040701' || '040702' => 'BNF 4.7',
+  _ => null,
+};
 
 @immutable
 class IngredientItem {

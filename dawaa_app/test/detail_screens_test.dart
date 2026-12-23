@@ -457,10 +457,22 @@ void main() {
         dark: true,
       );
       expect(
-        find.textContaining('Pain & Anti-Inflammatories'),
+        find.textContaining('Pain & Anti-Inflammatories · BNF 4.7'),
         findsOneWidget,
       );
+      expect(find.textContaining('BNF 10'), findsNothing);
       expect(find.textContaining('Neurology & Psychiatry'), findsNothing);
+      await show(
+        tester,
+        Scaffold(body: ProductCard(product: cetal)),
+      );
+      expect(find.text('BNF 4.7'), findsOneWidget);
+      expect(find.text('BNF 10'), findsNothing);
+      await show(
+        tester,
+        ProductDetailScreen(productId: cetal.id, settings: settings),
+        dark: true,
+      );
       expect(
         find.text(
           "Ingredient-level dosing (US FDA / NIH). Calculate units strictly according to this product's exact strength and route.",

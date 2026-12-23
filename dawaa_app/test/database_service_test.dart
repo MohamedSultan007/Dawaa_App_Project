@@ -53,13 +53,13 @@ void main() {
       try {
         await databaseFactory.setDatabasesPath(directory.path);
         final legacy = [
-          for (final version in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+          for (final version in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
             File('${directory.path}/dawaa_en_v$version.db'),
         ];
         for (final old in legacy) {
           await old.writeAsString('old');
         }
-        final file = File('${directory.path}/dawaa_en_v11.db');
+        final file = File('${directory.path}/dawaa_en_v12.db');
         for (var attempt = 0; attempt < 2; attempt++) {
           if (attempt == 1) await file.writeAsString('truncated');
           var extracting = false;
@@ -627,6 +627,8 @@ void main() {
         expect(cetal.bnfChapterCode, '10');
         expect(cetal.bnfSectionCode, '1004');
         expect(cetal.bnfParagraphCode, '040701');
+        expect(cetal.bnfLabel, 'BNF 4.7');
+        expect(cetal.bnfLabel, isNot('BNF 10'));
         expect(cetal.chapterName, 'Pain & Anti-Inflammatories');
         expect(cetal.chapterName, isNot('Neurology & Psychiatry'));
 
@@ -908,11 +910,46 @@ void main() {
           expect(eq.tradeName.toUpperCase(), isNot(contains('CONCOR AMLO')));
           expect(eq.tradeName.toUpperCase(), isNot(contains('ALKAPRESS PLUS')));
         }
-        // AMLODIPINE 10MG EG alternatives: genuine CCBs only (no Cibadrex, Vastarel, or Vastor).
+        // AMLODIPINE 10MG EG alternatives: dihydropyridines (same route/strength) before Verapamil/Diltiazem.
+        final amloDefault = (await service.getProductDetail(30013))!;
+        final amloDefaultEgAlts = amloDefault.therapeuticAlternatives
+            .where((a) => a.isEgypt)
+            .toList();
+        expect(amloDefaultEgAlts, isNotEmpty);
+        expect(
+          DatabaseService.isDihydropyridineCcb(amloDefaultEgAlts.first),
+          isTrue,
+        );
+        expect(
+          amloDefaultEgAlts.first.tradeName.toUpperCase(),
+          contains('10'),
+        );
+        expect(
+          amloDefaultEgAlts.first.tradeName.toUpperCase(),
+          isNot(contains('VERAPAMIL')),
+        );
+        expect(
+          amloDefaultEgAlts.first.tradeName.toUpperCase(),
+          isNot(contains('DILTIAZEM')),
+        );
+
         final amloEgAlts = amlo.therapeuticAlternatives
             .where((a) => a.isEgypt)
             .toList();
         expect(amloEgAlts, isNotEmpty);
+        final firstNonDhpIdx = amloEgAlts.indexWhere((a) {
+          final sci = (a.scientificName ?? '').toUpperCase();
+          return sci.contains('VERAPAMIL') || sci.contains('DILTIAZEM');
+        });
+        expect(firstNonDhpIdx, greaterThan(0));
+        final sameRouteDhpAfter = amloEgAlts
+            .skip(firstNonDhpIdx)
+            .any(
+              (a) =>
+                  a.route == amlo.product.route &&
+                  DatabaseService.isDihydropyridineCcb(a),
+            );
+        expect(sameRouteDhpAfter, isFalse);
         for (final alt in amloEgAlts) {
           expect(alt.bnfParagraphCode, '020602');
           final up = alt.tradeName.toUpperCase();

@@ -29,7 +29,7 @@ class ProductCard extends StatelessWidget {
         RouteChip(product.route!),
       if (product.isEgypt && (product.priceEgp ?? 0) > 0)
         PricePill(product.priceEgp!),
-      if (!compact) ClinicalPill('BNF ${product.bnfChapterCode}'),
+      if (!compact) ClinicalPill(product.bnfLabel),
     ],
   );
 }
