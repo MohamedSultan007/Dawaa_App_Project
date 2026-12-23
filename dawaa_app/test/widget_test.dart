@@ -3,11 +3,11 @@ import 'dart:ui' as ui;
 import 'package:dawaa_app/data/database_service.dart';
 import 'package:dawaa_app/main.dart';
 import 'package:dawaa_app/screens/splash_screen.dart';
-import 'package:dawaa_app/widgets/brand_mark.dart';
 import 'package:dawaa_app/screens/app_shell.dart';
 import 'package:dawaa_app/screens/onboarding_screen.dart';
 import 'package:dawaa_app/screens/search_screen.dart';
 import 'package:dawaa_app/widgets/dawaa_pressable.dart';
+import 'package:dawaa_app/widgets/market_badge.dart';
 import 'package:dawaa_app/widgets/product_card.dart';
 import 'package:dawaa_app/widgets/ingredient_card.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -66,6 +66,10 @@ void main() {
       addTearDown(settings.dispose);
       await tester.pumpWidget(DawaaApp(settings: settings));
       expect(find.byType(SplashScreen), findsOneWidget);
+      expect(
+        tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+        const Color(0xFF20B5F3),
+      );
       expect(find.text('Loading clinical reference...'), findsOneWidget);
       final spinner = tester.widget<CircularProgressIndicator>(
         find.byType(CircularProgressIndicator),
@@ -73,11 +77,24 @@ void main() {
       expect(spinner.strokeWidth, 3);
       expect(spinner.strokeCap, StrokeCap.round);
       expect(spinner.value, isNull);
-      expect(tester.widget<BrandMark>(find.byType(BrandMark)).radius, 24);
       final image = tester.widget<Image>(find.byType(Image));
       expect(
-        (image.image as ResizeImage).imageProvider,
-        const AssetImage('assets/images/dawaa_logo.png'),
+        image.image,
+        const AssetImage('assets/images/splash_logo_transparent.png'),
+      );
+      expect(
+        find.ancestor(
+          of: find.byType(Image),
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is DecoratedBox &&
+                w.decoration is BoxDecoration &&
+                (((w.decoration as BoxDecoration).border != null) ||
+                    ((w.decoration as BoxDecoration).boxShadow?.isNotEmpty ??
+                        false)),
+          ),
+        ),
+        findsNothing,
       );
       await tester.pump(const Duration(milliseconds: 949));
       expect(find.byType(OnboardingScreen), findsNothing);
@@ -191,6 +208,107 @@ void main() {
       await settings.setThemeMode(ThemeMode.dark);
       await tester.pump(const Duration(milliseconds: 250));
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Home header uses updated alternatives wording', (tester) async {
+    await launch(tester);
+    expect(
+      find.text(
+        'Your fast clinical guide to active ingredients, brands, and alternatives.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining(RegExp(r'safe\s+alt', caseSensitive: false)), findsNothing);
+  });
+
+  testWidgets(
+    'Live autocomplete renders clean single-line deduplicated names and saves full selection',
+    (tester) async {
+      final settings = await launch(tester);
+      final field = find.byType(TextField);
+      await tester.enterText(field, 'pan');
+      await tester.pump(const Duration(milliseconds: 140));
+      await tester.pumpAndSettle();
+
+      final insertButtons = find.byTooltip('Insert suggestion');
+      expect(insertButtons, findsNWidgets(6));
+      expect(settings.recentSearches, isEmpty);
+
+      final dropdown = find
+          .ancestor(
+            of: insertButtons.first,
+            matching: find.byType(TextFieldTapRegion),
+          )
+          .first;
+      expect(
+        find.descendant(of: dropdown, matching: find.byType(MarketBadge)),
+        findsNothing,
+      );
+      // Single-line only: each suggestion row holds exactly 1 Text widget.
+      expect(
+        find.descendant(of: dropdown, matching: find.byType(Text)),
+        findsNWidgets(6),
+      );
+      expect(
+        find.descendant(of: dropdown, matching: find.text('Panadol Extra')),
+        findsOneWidget,
+      );
+
+      // Tapping insert-arrow fills text without saving a partial search.
+      await tester.tap(insertButtons.first);
+      await tester.pumpAndSettle();
+      final inserted = tester.widget<TextField>(field).controller!.text;
+      expect(inserted.toLowerCase(), startsWith('pan'));
+      expect(settings.recentSearches, isEmpty);
+
+      // Switch to Ingredients mode and select Paracetamol from suggestions.
+      await tester.enterText(field, 'parac');
+      await tester.pump(const Duration(milliseconds: 140));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ingredients'));
+      await tester.pumpAndSettle();
+      final paracetamolOption = find.byTooltip('Insert suggestion').first;
+      expect(paracetamolOption, findsOneWidget);
+      final suggestionRow = find
+          .ancestor(of: paracetamolOption, matching: find.byType(InkWell))
+          .first;
+      await tester.tap(suggestionRow);
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<TextField>(field).controller!.text, 'Paracetamol');
+      expect(settings.recentSearches, ['Paracetamol']);
+      expect(find.byTooltip('Insert suggestion'), findsNothing);
+
+      // Clearing dismisses any suggestions cleanly and reveals Recent Searches.
+      await tester.enterText(field, 'amlo');
+      await tester.pump(const Duration(milliseconds: 140));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Insert suggestion'), findsWidgets);
+      await tester.tap(find.byTooltip('Clear search'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Insert suggestion'), findsNothing);
+      expect(find.text('Recent Searches'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Default theme is Light Mode even under dark platform brightness and toggling persists Dark Mode',
+    (tester) async {
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      final settings = await launch(tester);
+      expect(settings.themeMode, ThemeMode.light);
+      final context = tester.element(find.byType(SearchScreen));
+      expect(Theme.of(context).brightness, Brightness.light);
+      await tester.tap(find.byTooltip('Switch to dark mode'));
+      await tester.pumpAndSettle();
+      expect(settings.themeMode, ThemeMode.dark);
+      expect(Theme.of(context).brightness, Brightness.dark);
+      expect(
+        (await SharedPreferences.getInstance()).getString('themeMode'),
+        'dark',
+      );
     },
   );
 
@@ -376,7 +494,11 @@ void main() {
     },
   );
 
-  for (final asset in ['doctor_hero.jpg', 'dawaa_logo.png']) {
+  for (final asset in [
+    'doctor_hero.jpg',
+    'dawaa_logo.png',
+    'splash_logo_transparent.png',
+  ]) {
     test('Flutter decodes the bundled $asset image', () async {
       final data = await rootBundle.load('assets/images/$asset');
       final signature = asset.endsWith('.png')

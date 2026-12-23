@@ -25,18 +25,111 @@ class ProductDetailScreen extends StatefulWidget {
 }
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  static const _detailMarketLabels = {
+    'EG': 'Egypt (EG)',
+    'UK': 'UK',
+    'ALL': 'All',
+  };
+
   late Future<ProductDetailData?> _detail = _load();
   int _selected = 0;
   int _request = 0;
+  String? _eqMarket;
+  String? _altMarket;
+  bool _eqLowestPrice = false;
+  bool _altLowestPrice = false;
 
   @override
   void didUpdateWidget(ProductDetailScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.productId != widget.productId) {
       _selected = 0;
+      _eqMarket = null;
+      _altMarket = null;
+      _eqLowestPrice = false;
+      _altLowestPrice = false;
       _detail = _load();
     }
   }
+
+  static String _defaultMarketFor(ProductItem product) =>
+      product.market == 'UK' ? 'UK' : 'EG';
+
+  static int _compareByCommon(ProductItem a, ProductItem b) {
+    final pop = b.popularityScore.compareTo(a.popularityScore);
+    if (pop != 0) return pop;
+    final priceA = a.priceEgp ?? double.infinity;
+    final priceB = b.priceEgp ?? double.infinity;
+    final price = priceA.compareTo(priceB);
+    if (price != 0) return price;
+    final name = a.tradeName.compareTo(b.tradeName);
+    if (name != 0) return name;
+    return a.id.compareTo(b.id);
+  }
+
+  static int _compareByPrice(ProductItem a, ProductItem b) {
+    final priceA = a.priceEgp ?? double.infinity;
+    final priceB = b.priceEgp ?? double.infinity;
+    final price = priceA.compareTo(priceB);
+    if (price != 0) return price;
+    final pop = b.popularityScore.compareTo(a.popularityScore);
+    if (pop != 0) return pop;
+    final name = a.tradeName.compareTo(b.tradeName);
+    if (name != 0) return name;
+    return a.id.compareTo(b.id);
+  }
+
+  static List<ProductItem> _filterEquivalents(
+    ProductDetailData data,
+    String market,
+    bool lowestPrice,
+  ) {
+    final base = switch (market) {
+      'EG' => [...data.egEquivalents],
+      'UK' => [...data.ukEquivalents],
+      _ => [...data.egEquivalents, ...data.ukEquivalents],
+    };
+    final usePriceSort =
+        lowestPrice &&
+        market != 'UK' &&
+        base.any((p) => p.isEgypt && (p.priceEgp ?? 0) > 0);
+    base.sort(usePriceSort ? _compareByPrice : _compareByCommon);
+    return base;
+  }
+
+  static List<ProductItem> _filterAlternatives(
+    ProductDetailData data,
+    String market,
+    bool lowestPrice,
+  ) {
+    final base = switch (market) {
+      'EG' => data.therapeuticAlternatives.where((p) => p.isEgypt).toList(),
+      'UK' => data.therapeuticAlternatives.where((p) => !p.isEgypt).toList(),
+      _ => [...data.therapeuticAlternatives],
+    };
+    final usePriceSort =
+        lowestPrice &&
+        market != 'UK' &&
+        base.any((p) => p.isEgypt && (p.priceEgp ?? 0) > 0);
+    base.sort(usePriceSort ? _compareByPrice : _compareByCommon);
+    return base;
+  }
+
+  static String _countLabel(int count, String market, String noun) {
+    final plural = count == 1 ? noun : '${noun}s';
+    return switch (market) {
+      'EG' => '$count Egyptian $plural',
+      'UK' => '$count UK $plural',
+      _ => '$count $plural',
+    };
+  }
+
+  static String _emptyLabel(String market, String pluralNoun) =>
+      switch (market) {
+        'EG' => 'No Egyptian market $pluralNoun found.',
+        'UK' => 'No UK market $pluralNoun found.',
+        _ => 'No $pluralNoun found.',
+      };
 
   Future<ProductDetailData?> _load() async {
     final request = ++_request;
@@ -150,62 +243,122 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   );
 
   Widget _body(ProductDetailData data) {
-    final eg = data.egEquivalents;
-    final uk = data.ukEquivalents;
-    final alternatives = data.therapeuticAlternatives;
+    final defaultMarket = _defaultMarketFor(data.product);
+    final eqMarket = _eqMarket ?? defaultMarket;
+    final altMarket = _altMarket ?? defaultMarket;
+    final eqItems = _filterEquivalents(data, eqMarket, _eqLowestPrice);
+    final altItems = _filterAlternatives(data, altMarket, _altLowestPrice);
+    final eqHasPrices =
+        eqMarket != 'UK' &&
+        eqItems.any((p) => p.isEgypt && (p.priceEgp ?? 0) > 0);
+    final altHasPrices =
+        altMarket != 'UK' &&
+        altItems.any((p) => p.isEgypt && (p.priceEgp ?? 0) > 0);
     final type = Theme.of(context).textTheme;
     return DetailBody(
       header: _header(data),
       tabs: [
         'Clinical Info',
-        'Equivalents (${eg.length + uk.length})',
-        'Alternatives (${alternatives.length})',
+        'Equivalents (${eqItems.length})',
+        'Alternatives (${altItems.length})',
       ],
       content: (index) {
         if (index == 0) return [SliverToBoxAdapter(child: _clinical(data))];
         if (index == 1) {
-          if (eg.isEmpty && uk.isEmpty) {
-            return [
-              RelatedProducts(
-                items: eg,
-                settings: widget.settings,
-                emptyMessage: 'No equivalents found.',
-              ),
-            ];
-          }
           return [
-            for (final (name, items) in [('Egyptian', eg), ('UK', uk)]) ...[
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: Text(
-                    '$name Market Equivalents (${items.length})',
-                    style: type.titleMedium,
-                  ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 4, bottom: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    DawaaSegmentedControl(
+                      chips: true,
+                      labels: _detailMarketLabels,
+                      selected: eqMarket,
+                      onSelect: (market) => setState(() {
+                        _eqMarket = market;
+                        if (market == 'UK') _eqLowestPrice = false;
+                      }),
+                    ),
+                    if (eqHasPrices) ...[
+                      const SizedBox(height: 8),
+                      DawaaSegmentedControl(
+                        chips: true,
+                        labels: const {
+                          false: 'Most Common',
+                          true: 'Lowest Price',
+                        },
+                        selected: _eqLowestPrice,
+                        onSelect: (price) =>
+                            setState(() => _eqLowestPrice = price),
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    Text(
+                      _countLabel(eqItems.length, eqMarket, 'equivalent'),
+                      style: type.bodySmall,
+                    ),
+                  ],
                 ),
               ),
-              RelatedProducts(
-                items: items,
-                settings: widget.settings,
-                emptyMessage: 'No equivalents in this market.',
-              ),
-            ],
+            ),
+            RelatedProducts(
+              items: eqItems,
+              settings: widget.settings,
+              emptyMessage: _emptyLabel(eqMarket, 'equivalents'),
+            ),
           ];
         }
         return [
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text(
-                'Different active ingredients within the same therapeutic group.',
-                style: type.bodySmall,
+              padding: const EdgeInsets.only(top: 4, bottom: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const _AlternativesCautionBanner(),
+                  const SizedBox(height: 8),
+                  DawaaSegmentedControl(
+                    chips: true,
+                    labels: _detailMarketLabels,
+                    selected: altMarket,
+                    onSelect: (market) => setState(() {
+                      _altMarket = market;
+                      if (market == 'UK') _altLowestPrice = false;
+                    }),
+                  ),
+                  if (altHasPrices) ...[
+                    const SizedBox(height: 8),
+                    DawaaSegmentedControl(
+                      chips: true,
+                      labels: const {
+                        false: 'Most Common',
+                        true: 'Lowest Price',
+                      },
+                      selected: _altLowestPrice,
+                      onSelect: (price) =>
+                          setState(() => _altLowestPrice = price),
+                    ),
+                  ],
+                  const SizedBox(height: 10),
+                  Text(
+                    'Different active ingredients within the same therapeutic group.',
+                    style: type.bodySmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _countLabel(altItems.length, altMarket, 'alternative'),
+                    style: type.bodySmall,
+                  ),
+                ],
               ),
             ),
           ),
           RelatedProducts(
-            items: alternatives,
+            items: altItems,
             settings: widget.settings,
-            emptyMessage: 'No alternatives found.',
+            emptyMessage: _emptyLabel(altMarket, 'alternatives'),
           ),
         ];
       },
@@ -315,6 +468,44 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           ),
         MonographView(monograph: notes[_selected]),
       ],
+    );
+  }
+}
+
+class _AlternativesCautionBanner extends StatelessWidget {
+  const _AlternativesCautionBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = DawaaColors.of(context);
+    final type = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: colors.warning.background,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.warningBorder),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.warning_amber_outlined,
+            size: 20,
+            color: colors.warning.foreground,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Therapeutic alternatives share a drug class, not identical safety profiles. Verify age limits, contraindications, and interactions before switching.',
+              style: type.bodySmall?.copyWith(
+                color: colors.warningBody,
+                height: 1.42,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

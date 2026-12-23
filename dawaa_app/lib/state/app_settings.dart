@@ -6,7 +6,8 @@ class AppSettings extends ChangeNotifier {
     : _themeMode = switch (_preferences.getString('themeMode')) {
         'light' => ThemeMode.light,
         'dark' => ThemeMode.dark,
-        _ => ThemeMode.system,
+        'system' => ThemeMode.system,
+        _ => ThemeMode.light,
       },
       _textScale = _preferences.getDouble('textScale') ?? 1.0,
       _defaultMarket = _preferences.getString('defaultMarket') ?? 'EG',

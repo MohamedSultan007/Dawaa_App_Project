@@ -53,13 +53,13 @@ void main() {
       try {
         await databaseFactory.setDatabasesPath(directory.path);
         final legacy = [
-          for (final version in [1, 2, 3])
+          for (final version in [1, 2, 3, 4])
             File('${directory.path}/dawaa_en_v$version.db'),
         ];
         for (final old in legacy) {
           await old.writeAsString('old');
         }
-        final file = File('${directory.path}/dawaa_en_v4.db');
+        final file = File('${directory.path}/dawaa_en_v5.db');
         for (var attempt = 0; attempt < 2; attempt++) {
           if (attempt == 1) await file.writeAsString('truncated');
           var extracting = false;
@@ -621,6 +621,117 @@ void main() {
       expect(await service.getProductDetail(-1), isNull);
       expect(await service.getIngredientDetail(-1), isNull);
     });
+
+    test(
+      'BNF 04.07 analgesics resolve under Pain & Anti-Inflammatories consistently',
+      () async {
+        final cetal = (await service.searchProducts('CETAL 500 MG')).firstWhere(
+          (p) => p.tradeName == 'CETAL 500 MG 20 TABS.',
+        );
+        expect(cetal.bnfChapterCode, '10');
+        expect(cetal.bnfSectionCode, '1004');
+        expect(cetal.bnfParagraphCode, '040701');
+        expect(cetal.chapterName, 'Pain & Anti-Inflammatories');
+        expect(cetal.chapterName, isNot('Neurology & Psychiatry'));
+
+        final paracetamol = (await service.searchIngredients(
+          'paracetamol',
+        )).singleWhere((i) => i.canonicalName == 'paracetamol');
+        expect(paracetamol.bnfChapterCode, '10');
+        expect(paracetamol.bnfSectionCode, '1004');
+        expect(paracetamol.bnfParagraphCode, '040701');
+
+        final chapters = await service.getChapters();
+        final pain = chapters.singleWhere((c) => c.code == '10');
+        final neuro = chapters.singleWhere((c) => c.code == '04');
+        expect(pain.egCount, 1568);
+        expect(pain.ukCount, 2696);
+        expect(neuro.egCount, 2139);
+        expect(neuro.ukCount, 3543);
+
+        final mismatched = await reference.rawQuery('''
+          SELECT COUNT(*) AS cnt FROM products p
+          JOIN bnf_paragraphs b ON b.code = p.bnf_paragraph_code
+          WHERE p.bnf_chapter_code != b.chapter_code
+             OR p.bnf_section_code != b.section_code
+        ''');
+        expect(mismatched.single['cnt'], 0);
+        final mismatchedIng = await reference.rawQuery('''
+          SELECT COUNT(*) AS cnt FROM ingredients i
+          JOIN bnf_paragraphs b ON b.code = i.bnf_paragraph_code
+          WHERE i.bnf_chapter_code != b.chapter_code
+             OR i.bnf_section_code != b.section_code
+        ''');
+        expect(mismatchedIng.single['cnt'], 0);
+        final neuroSections = await service.getSections('04');
+        expect(
+          neuroSections.singleWhere((s) => s.code == '0407').name,
+          'Neuropathic Pain & Migraine',
+        );
+      },
+    );
+
+    test(
+      'Autocomplete suggestions normalize names, deduplicate variants, and honor mode and market filters',
+      () async {
+        expect(await service.getSearchSuggestions('   '), isEmpty);
+        expect(await service.getSearchSuggestions('()-*/"'), isEmpty);
+
+        final panEg = await service.getSearchSuggestions(
+          'pan',
+          marketFilter: 'EG',
+          limit: 6,
+        );
+        expect(panEg, hasLength(6));
+        expect(panEg.every((s) => !s.isIngredient), isTrue);
+        expect(panEg.every((s) => s.market == null && s.subtitle == null), isTrue);
+        expect(
+          panEg.where((s) => s.text == 'Panadol Extra'),
+          hasLength(1),
+        );
+        expect(panEg.first.text.toLowerCase(), startsWith('pan'));
+        expect(
+          panEg.map((s) => s.text.toLowerCase()).toSet(),
+          hasLength(panEg.length),
+        );
+        expect(
+          panEg.any((s) => RegExp(r'\b(mg|tabs?|caps?)\b', caseSensitive: false).hasMatch(s.text)),
+          isFalse,
+        );
+
+        final egProducts = await service.getSearchSuggestions(
+          'parac',
+          marketFilter: 'EG',
+          limit: 6,
+        );
+        expect(egProducts, hasLength(6));
+        expect(egProducts.first.text, 'Paracetamol');
+        expect(
+          egProducts.map((s) => s.text.toLowerCase()).toSet(),
+          hasLength(egProducts.length),
+        );
+
+        final ukProducts = await service.getSearchSuggestions(
+          'amlo',
+          marketFilter: 'UK',
+          limit: 6,
+        );
+        expect(ukProducts, hasLength(6));
+        expect(ukProducts.first.text.toLowerCase(), startsWith('amlo'));
+        expect(ukProducts.every((s) => s.subtitle == null && s.market == null), isTrue);
+
+        final ingredients = await service.getSearchSuggestions(
+          'parac',
+          ingredients: true,
+          limit: 6,
+        );
+        expect(ingredients, isNotEmpty);
+        expect(ingredients.length, lessThanOrEqualTo(6));
+        expect(ingredients.first.text, 'Paracetamol');
+        expect(ingredients.every((s) => s.isIngredient), isTrue);
+        expect(ingredients.every((s) => s.subtitle == null && s.market == null), isTrue);
+      },
+    );
 
     test(
       'Sampled names and clinical content contain no Arabic characters',

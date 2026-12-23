@@ -314,12 +314,21 @@ class _ReadingCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 12),
                         ],
-                        if (overview)
+                        if (overview) ...[
                           Text(
                             summary!,
                             style: type.bodyLarge?.copyWith(color: c.text),
-                          )
-                        else
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            'Source: US FDA / NIH monograph — verify against local EDA or UK BNF dosing.',
+                            style: type.bodySmall?.copyWith(
+                              fontSize: 11.5,
+                              height: 1.35,
+                              color: c.secondaryText,
+                            ),
+                          ),
+                        ] else
                           _ClinicalPoints(points: points, warning: warning),
                       ],
                     ),

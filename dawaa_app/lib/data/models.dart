@@ -420,3 +420,20 @@ class DatabaseStats {
   final int totalMonographs;
   final int totalChapters;
 }
+
+@immutable
+class SearchSuggestion {
+  const SearchSuggestion({
+    required this.text,
+    this.subtitle,
+    this.market,
+    required this.isIngredient,
+    this.targetId,
+  });
+
+  final String text;
+  final String? subtitle;
+  final String? market;
+  final bool isIngredient;
+  final int? targetId;
+}

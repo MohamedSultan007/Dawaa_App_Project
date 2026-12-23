@@ -35,15 +35,20 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final _db = DatabaseService.instance;
   final _input = TextEditingController();
+  final _searchFocus = FocusNode();
   final _scroll = ScrollController();
 
   Timer? _timer;
+  Timer? _suggestTimer;
   int _request = 0;
+  int _suggestRequest = 0;
   bool _ingredients = false;
   bool _manualMarket = false;
   late String _market;
   bool _loading = false;
   bool _failed = false;
+  bool _showSuggestions = false;
+  List<SearchSuggestion> _suggestions = const [];
   List<ProductItem> _products = [];
   List<IngredientItem> _ingredientsFound = [];
   List<int> _bookmarkIds = [];
@@ -56,6 +61,7 @@ class _SearchScreenState extends State<SearchScreen> {
     super.initState();
     _market = widget.settings.defaultMarket;
     widget.settings.addListener(_settingsChanged);
+    _searchFocus.addListener(_focusChanged);
     _loadSaved();
   }
 
@@ -82,21 +88,109 @@ class _SearchScreenState extends State<SearchScreen> {
     }
   }
 
+  void _focusChanged() {
+    if (!_searchFocus.hasFocus && _showSuggestions && mounted) {
+      _dismissSuggestions();
+    }
+  }
+
   void _settingsChanged() {
     setState(_loadSaved);
     if (!_manualMarket && _market != widget.settings.defaultMarket) {
       _market = widget.settings.defaultMarket;
-      if (!_ingredients) _search();
+      if (!_ingredients) {
+        _search();
+        if (_showSuggestions) _scheduleSuggestions(debounce: false);
+      }
     }
   }
 
   @override
   void dispose() {
     widget.settings.removeListener(_settingsChanged);
+    _searchFocus.removeListener(_focusChanged);
     _timer?.cancel();
+    _suggestTimer?.cancel();
+    _searchFocus.dispose();
     _input.dispose();
     _scroll.dispose();
     super.dispose();
+  }
+
+  void _dismissSuggestions() {
+    _suggestTimer?.cancel();
+    _suggestRequest++;
+    if (!_showSuggestions && _suggestions.isEmpty) return;
+    setState(() {
+      _showSuggestions = false;
+      _suggestions = const [];
+    });
+  }
+
+  void _scheduleSuggestions({bool debounce = true}) {
+    _suggestTimer?.cancel();
+    final query = _input.text.trim();
+    if (query.isEmpty) {
+      _dismissSuggestions();
+      return;
+    }
+    final request = ++_suggestRequest;
+    if (debounce) {
+      _suggestTimer = Timer(
+        const Duration(milliseconds: 120),
+        () => _fetchSuggestions(query, request),
+      );
+    } else {
+      _fetchSuggestions(query, request);
+    }
+  }
+
+  Future<void> _fetchSuggestions(String query, int request) async {
+    try {
+      final items = await _db.getSearchSuggestions(
+        query,
+        ingredients: _ingredients,
+        marketFilter: _market,
+        limit: 6,
+      );
+      if (!mounted || request != _suggestRequest || !_searchFocus.hasFocus) {
+        return;
+      }
+      setState(() {
+        _suggestions = items;
+        _showSuggestions = items.isNotEmpty;
+      });
+    } catch (_) {
+      if (!mounted || request != _suggestRequest) return;
+      setState(() {
+        _suggestions = const [];
+        _showSuggestions = false;
+      });
+    }
+  }
+
+  void _selectSuggestion(SearchSuggestion suggestion) {
+    final text = suggestion.text.trim();
+    if (text.isEmpty) return;
+    _dismissSuggestions();
+    _searchFocus.unfocus();
+    _input.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    _saveHistory(widget.settings.recordSearch(text));
+    _search();
+  }
+
+  void _insertSuggestion(SearchSuggestion suggestion) {
+    final text = suggestion.text;
+    _input.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    if (!_searchFocus.hasFocus) _searchFocus.requestFocus();
+    _scheduleSuggestions(debounce: false);
+    _search(debounce: false);
   }
 
   void _search({bool debounce = false}) {
@@ -143,6 +237,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _lookup(String name) {
+    _dismissSuggestions();
     FocusScope.of(context).unfocus();
     _input.value = TextEditingValue(
       text: name,
@@ -170,6 +265,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _openProduct(ProductItem product) {
+    _dismissSuggestions();
     _recordSearch();
     FocusScope.of(context).unfocus();
     Navigator.of(context).push(
@@ -183,6 +279,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _openIngredient(IngredientItem item) {
+    _dismissSuggestions();
     _recordSearch();
     FocusScope.of(context).unfocus();
     Navigator.of(context).push(
@@ -201,55 +298,79 @@ class _SearchScreenState extends State<SearchScreen> {
     final type = Theme.of(context).textTheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final base = dark ? const Color(0xFF12263A) : const Color(0xFF0284C7);
-    return CustomScrollView(
-      controller: _scroll,
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      slivers: [
-        _HomeHeader(settings: widget.settings, base: base, dark: dark),
-        PinnedHeaderSliver(
-          child: Stack(
-            children: [
-              Positioned.fill(child: ColoredBox(color: colors.canvas)),
-              Positioned.fill(
-                bottom: 32,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: base,
-                    borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(24),
+    final query = _input.text.trim();
+    return NotificationListener<ScrollStartNotification>(
+      onNotification: (notification) {
+        if (notification.dragDetails != null && _showSuggestions) {
+          _dismissSuggestions();
+        }
+        return false;
+      },
+      child: CustomScrollView(
+        controller: _scroll,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          _HomeHeader(settings: widget.settings, base: base, dark: dark),
+          PinnedHeaderSliver(
+            child: Stack(
+              children: [
+                Positioned.fill(child: ColoredBox(color: colors.canvas)),
+                Positioned.fill(
+                  bottom: 32,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: base,
+                      borderRadius: const BorderRadius.vertical(
+                        bottom: Radius.circular(24),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                child: DawaaSearchInput(
-                  controller: _input,
-                  elevated: true,
-                  hint: 'Search trade name or active ingredient...',
-                  onChanged: (_) => _search(debounce: true),
-                  onSubmitted: (_) {
-                    _recordSearch();
-                    _search();
-                  },
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  child: DawaaSearchInput(
+                    controller: _input,
+                    focusNode: _searchFocus,
+                    elevated: true,
+                    hint: 'Search trade name or active ingredient...',
+                    onChanged: (_) {
+                      _scheduleSuggestions(debounce: true);
+                      _search(debounce: true);
+                    },
+                    onClear: _dismissSuggestions,
+                    onSubmitted: (_) {
+                      _dismissSuggestions();
+                      _recordSearch();
+                      _search();
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (_showSuggestions && query.isNotEmpty && _suggestions.isNotEmpty)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: _SearchSuggestionsCard(
+                  suggestions: _suggestions,
+                  query: query,
+                  onSelect: _selectSuggestion,
+                  onInsert: _insertSuggestion,
                 ),
               ),
-            ],
+            ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            sliver: SliverMainAxisGroup(
+              slivers: [
+                SliverToBoxAdapter(child: _filters()),
+                if (query.isEmpty) ..._dashboard() else _results(type),
+              ],
+            ),
           ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-          sliver: SliverMainAxisGroup(
-            slivers: [
-              SliverToBoxAdapter(child: _filters()),
-              if (_input.text.trim().isEmpty)
-                ..._dashboard()
-              else
-                _results(type),
-            ],
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -314,6 +435,7 @@ class _SearchScreenState extends State<SearchScreen> {
           selected: _ingredients,
           onSelect: (mode) {
             _ingredients = mode;
+            if (_showSuggestions) _scheduleSuggestions(debounce: false);
             _search();
           },
         ),
@@ -327,6 +449,7 @@ class _SearchScreenState extends State<SearchScreen> {
               onSelect: (market) {
                 _manualMarket = true;
                 _market = market;
+                if (_showSuggestions) _scheduleSuggestions(debounce: false);
                 _search();
               },
             ),
@@ -458,7 +581,7 @@ class _HomeHeader extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Your fast clinical guide to active ingredients, brands, and safe alternatives.',
+                    'Your fast clinical guide to active ingredients, brands, and alternatives.',
                     style: type.bodyMedium?.copyWith(color: Colors.white),
                   ),
                 ],
@@ -497,4 +620,167 @@ class _ThemeToggle extends StatelessWidget {
       }
     },
   );
+}
+
+class _SearchSuggestionsCard extends StatelessWidget {
+  const _SearchSuggestionsCard({
+    required this.suggestions,
+    required this.query,
+    required this.onSelect,
+    required this.onInsert,
+  });
+
+  final List<SearchSuggestion> suggestions;
+  final String query;
+  final ValueChanged<SearchSuggestion> onSelect;
+  final ValueChanged<SearchSuggestion> onInsert;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = DawaaColors.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return TextFieldTapRegion(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.card,
+          borderRadius: BorderRadius.circular(DawaaRadius.input),
+          border: Border.all(color: colors.border),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: dark ? .28 : .06),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(DawaaRadius.input),
+          child: Material(
+            color: Colors.transparent,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (index, item) in suggestions.indexed) ...[
+                  if (index > 0)
+                    Divider(height: 1, thickness: 1, color: colors.border),
+                  InkWell(
+                    onTap: () => onSelect(item),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 2, 0),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.search,
+                            size: 18,
+                            color: colors.secondaryText,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _HighlightedSuggestionText(
+                              text: item.text,
+                              query: query,
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: 'Insert suggestion',
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(
+                              minWidth: 40,
+                              minHeight: 40,
+                            ),
+                            style: IconButton.styleFrom(
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            color: colors.secondaryText,
+                            icon: const Icon(Icons.north_west, size: 18),
+                            onPressed: () => onInsert(item),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HighlightedSuggestionText extends StatelessWidget {
+  const _HighlightedSuggestionText({
+    required this.text,
+    required this.query,
+  });
+
+  final String text;
+  final String query;
+
+  static final _token = RegExp(r'[a-z0-9]+');
+
+  List<TextSpan> _spans(TextStyle normal, TextStyle matched) {
+    final lowerText = text.toLowerCase();
+    final lowerQuery = query.trim().toLowerCase();
+    if (lowerQuery.isEmpty) return [TextSpan(text: text, style: normal)];
+
+    final ranges = <(int, int)>[];
+    final phraseIndex = lowerText.indexOf(lowerQuery);
+    if (phraseIndex >= 0) {
+      ranges.add((phraseIndex, phraseIndex + lowerQuery.length));
+    } else {
+      for (final token in _token.allMatches(lowerQuery).map((m) => m[0]!)) {
+        final idx = lowerText.indexOf(token);
+        if (idx >= 0) ranges.add((idx, idx + token.length));
+      }
+      ranges.sort((a, b) => a.$1.compareTo(b.$1));
+    }
+
+    if (ranges.isEmpty) return [TextSpan(text: text, style: normal)];
+
+    final merged = <(int, int)>[];
+    for (final range in ranges) {
+      if (merged.isEmpty || range.$1 > merged.last.$2) {
+        merged.add(range);
+      } else if (range.$2 > merged.last.$2) {
+        merged[merged.length - 1] = (merged.last.$1, range.$2);
+      }
+    }
+
+    final spans = <TextSpan>[];
+    var cursor = 0;
+    for (final (start, end) in merged) {
+      if (start > cursor) {
+        spans.add(TextSpan(text: text.substring(cursor, start), style: normal));
+      }
+      spans.add(TextSpan(text: text.substring(start, end), style: matched));
+      cursor = end;
+    }
+    if (cursor < text.length) {
+      spans.add(TextSpan(text: text.substring(cursor), style: normal));
+    }
+    return spans;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = DawaaColors.of(context);
+    final base = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      fontSize: 14,
+      height: 1.25,
+      color: colors.text,
+      fontWeight: FontWeight.w400,
+    );
+    final normal = base ?? TextStyle(color: colors.text, fontSize: 14);
+    final matched = normal.copyWith(
+      color: colors.secondaryAccent,
+      fontWeight: FontWeight.w700,
+    );
+    return Text.rich(
+      TextSpan(children: _spans(normal, matched)),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+  }
 }

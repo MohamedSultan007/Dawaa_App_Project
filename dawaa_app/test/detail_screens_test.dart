@@ -337,6 +337,12 @@ void main() {
       expect(find.text(detail.product.tradeName), findsOneWidget);
       expect(settings.recents, [productId]);
       expect(find.text('Clinical Overview'), findsOneWidget);
+      expect(
+        find.text(
+          'Source: US FDA / NIH monograph — verify against local EDA or UK BNF dosing.',
+        ),
+        findsOneWidget,
+      );
       expect(find.text(firstPoint(notes.whatItIsFor!)), findsOneWidget);
       expect(find.text(firstPoint(notes.howToTake!)), findsOneWidget);
       expect(find.text(firstPoint(notes.seriousSideEffects!)), findsNothing);
@@ -355,8 +361,26 @@ void main() {
       expect(find.text('Clinical summary copied'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
-      await tap(tester, find.text('Equivalents (50)'));
-      expect(find.text('Egyptian Market Equivalents (30)'), findsOneWidget);
+      await tap(tester, find.text('Equivalents (20)'));
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'UK'))
+            .selected,
+        isTrue,
+      );
+      expect(find.text('20 UK equivalents'), findsOneWidget);
+      expect(find.text('Lowest Price'), findsNothing);
+      expect(
+        tester
+            .widget<ProductCard>(find.byType(ProductCard).first)
+            .product
+            .market,
+        'UK',
+      );
+      await tap(tester, find.widgetWithText(ChoiceChip, 'Egypt (EG)'));
+      expect(find.text('Equivalents (30)'), findsOneWidget);
+      expect(find.text('30 Egyptian equivalents'), findsOneWidget);
+      expect(find.text('Lowest Price'), findsOneWidget);
       expect(
         tester
             .widget<ProductCard>(find.byType(ProductCard).first)
@@ -364,28 +388,50 @@ void main() {
             .isEgypt,
         isTrue,
       );
-      final uk = find.text('UK Market Equivalents (20)');
-      await tester.scrollUntilVisible(
-        uk,
-        450,
-        scrollable: find.byType(Scrollable).first,
+      await tap(tester, find.widgetWithText(ChoiceChip, 'All'));
+      expect(find.text('Equivalents (50)'), findsOneWidget);
+      expect(find.text('50 equivalents'), findsOneWidget);
+      await tap(tester, find.textContaining('Alternatives ('));
+      expect(
+        find.text(
+          'Therapeutic alternatives share a drug class, not identical safety profiles. Verify age limits, contraindications, and interactions before switching.',
+        ),
+        findsOneWidget,
       );
-      await tester.pumpAndSettle();
-      expect(uk, findsOneWidget);
       expect(
         tester
-            .widgetList<ProductCard>(find.byType(ProductCard))
-            .any((card) => !card.product.isEgypt),
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'UK'))
+            .selected,
         isTrue,
       );
-      await tap(tester, find.textContaining('Alternatives ('));
       expect(
         find.text(
           'Different active ingredients within the same therapeutic group.',
         ),
         findsOneWidget,
       );
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -320));
+      await tester.pumpAndSettle();
       expect(find.byType(ProductCard), findsWidgets);
+      expect(
+        tester
+            .widgetList<ProductCard>(find.byType(ProductCard))
+            .every((card) => card.product.market == 'UK'),
+        isTrue,
+      );
+      final egAltChip = find.widgetWithText(ChoiceChip, 'Egypt (EG)');
+      await tester.ensureVisible(egAltChip);
+      await tester.pumpAndSettle();
+      await tap(tester, egAltChip);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -320));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProductCard), findsWidgets);
+      expect(
+        tester
+            .widgetList<ProductCard>(find.byType(ProductCard))
+            .every((card) => card.product.isEgypt),
+        isTrue,
+      );
       await tester.drag(find.byType(CustomScrollView), const Offset(0, 900));
       await tester.pumpAndSettle();
       await tap(tester, find.byType(BnfLink));
@@ -394,6 +440,68 @@ void main() {
             .widget<ParagraphDrugsScreen>(find.byType(ParagraphDrugsScreen))
             .paragraphCode,
         detail.product.bnfParagraphCode,
+      );
+    },
+  );
+
+  testWidgets(
+    'EG product CETAL 500 MG resolves to Pain & Anti-Inflammatories and defaults tabs to Egypt',
+    (tester) async {
+      await loadSettings();
+      final cetal = (await db.searchProducts('CETAL 500 MG')).singleWhere(
+        (p) => p.tradeName == 'CETAL 500 MG 20 TABS.',
+      );
+      await show(
+        tester,
+        ProductDetailScreen(productId: cetal.id, settings: settings),
+        dark: true,
+      );
+      expect(
+        find.textContaining('Pain & Anti-Inflammatories'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Neurology & Psychiatry'), findsNothing);
+      await tap(tester, find.textContaining('Equivalents ('));
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Egypt (EG)'))
+            .selected,
+        isTrue,
+      );
+      expect(find.text('Most Common'), findsOneWidget);
+      expect(find.text('Lowest Price'), findsOneWidget);
+      expect(
+        tester
+            .widgetList<ProductCard>(find.byType(ProductCard))
+            .every((c) => c.product.isEgypt),
+        isTrue,
+      );
+      await tap(tester, find.text('Lowest Price'));
+      final prices = tester
+          .widgetList<ProductCard>(find.byType(ProductCard))
+          .map((c) => c.product.priceEgp ?? double.infinity)
+          .toList();
+      expect(prices, orderedEquals([...prices]..sort()));
+      await tap(tester, find.widgetWithText(ChoiceChip, 'UK'));
+      expect(find.text('Lowest Price'), findsNothing);
+      expect(
+        tester
+            .widgetList<ProductCard>(find.byType(ProductCard))
+            .every((c) => c.product.market == 'UK'),
+        isTrue,
+      );
+      await tap(tester, find.textContaining('Alternatives ('));
+      expect(
+        find.text(
+          'Therapeutic alternatives share a drug class, not identical safety profiles. Verify age limits, contraindications, and interactions before switching.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Egypt (EG)'))
+            .selected,
+        isTrue,
       );
     },
   );

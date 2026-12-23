@@ -75,11 +75,11 @@ class DatabaseService {
 
   Future<Database> _openBundled(void Function()? onExtracting) async {
     final directory = await getDatabasesPath();
-    for (final version in [1, 2, 3]) {
+    for (final version in [1, 2, 3, 4]) {
       final old = File(path.join(directory, 'dawaa_en_v$version.db'));
       if (await old.exists()) await old.delete();
     }
-    final file = File(path.join(directory, 'dawaa_en_v4.db'));
+    final file = File(path.join(directory, 'dawaa_en_v5.db'));
     if (await file.exists() && await file.length() > 10 * 1024 * 1024) {
       try {
         return await _openReadOnly(file.path);
@@ -296,6 +296,247 @@ class DatabaseService {
       '$prefix%',
       size,
     ]);
+  }
+
+  Future<List<SearchSuggestion>> getSearchSuggestions(
+    String query, {
+    bool ingredients = false,
+    String marketFilter = 'EG',
+    int limit = 6,
+  }) => _cached((
+    'searchSuggestions',
+    query.trim().toLowerCase(),
+    ingredients,
+    marketFilter,
+    limit,
+  ), () => _searchSuggestions(query, ingredients, marketFilter, limit));
+
+  static final _trailParens = RegExp(r'\s*\([^)]*\).*$');
+  static final _formCut = RegExp(
+    r'\s+(?:'
+    r'\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)*\s*(?:(?:mg|mcg|ug|g|gm|ml|l|iu|u|w/w|w/v|mmol|meq|tab|tabs|cap|caps|f\.?c\.?|sachet|supp|amp|amps|vial|vials|drop|drops|spray|puff|puffs|patch|patches|soft|hard|film|coated|chew|eff|disp|x)\b|%(?=\s|$))|'
+    r'\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)+\b|'
+    r'\d+\s*x\s*\d+\b|'
+    r'\d+\s+(?=(?:er|sr|xr|cr|mr|dr|la|f\.?c\.?|tab|tabs|cap|caps|sachet|supp|amp|amps|vial|vials|ml|gm|mg|mcg|iu|oral|pd\.?|pdr\.?)\b)|'
+    r'(?:f\.?c\.?\s*tabs?|tab|tabs|tablet|tablets|cap|caps|capsule|capsules|caplet|caplets|soft\s+gelatin|hard\s+gelatin|'
+    r'syrup|syr|susp|suspension|oral\s+sol|oral\s+liq|oral\s+susp|oral\s+drops?|oral\s+powder|solution|soln|sol\.|pd\.?|pdr\.?|'
+    r'cream|crm|oint|ointment|gel|lotion|shampoo|foam|paste|emulsion|balm|soap|wash|'
+    r'amp|amps|ampoule|ampoules|ampule|ampules|vial|vials|inj|injection|injections|inf|infusion|prefilled|pre-filled|'
+    r'supp|suppository|suppositories|pessary|pessaries|enema|ovule|ovules|'
+    r'sachet|sachets|drop|drops|eye\s+drops?|ear\s+drops?|nasal\s+spray|spray|inhaler|inh|nebul|aerosol|'
+    r'patch|patches|lozenge|lozenges|gargle|mouthwash|eff\.?|effervescent|granules?|powder|elixir|sublingual|'
+    r'sugar\s+free|sf|b\.?p\.?|u\.?s\.?p\.?|dispersible|orodispersible|chewable|modified[- ]release|prolonged[- ]release|'
+    r'gastro[- ]resistant|enteric[- ]coated|extended[- ]release|sustained[- ]release|controlled[- ]release|'
+    r'powder\s+for|concentrate\s+for|sterile|dispensing|infantile|pediatric|paediatric|adult|adults)\b'
+    r').*$',
+    caseSensitive: false,
+  );
+  static final _trailNum = RegExp(r'\s+\d+(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)*\s*$');
+  static final _trailPrep = RegExp(r'\s+(?:for|with|and|of|in|to)\s*$', caseSensitive: false);
+  static final _trailPunct = RegExp(r'[\s\-/,.:;+]+$');
+  static final _asciiLetter = RegExp(r'[A-Za-z]');
+  static final _upperLetter = RegExp(r'[A-Z]');
+  static final _lowerLetter = RegExp(r'[a-z]');
+  static final _wordToken = RegExp(r'[A-Za-z0-9\-]+');
+  static final _dedupeSeparator = RegExp(r'[\s\-]+');
+  static const _acronyms = {
+    'sr', 'xr', 'cr', 'er', 'mr', 'dr', 'la', 'ir',
+    'iv', 'im', 'sc', 'xl', 'ds', 'od', 'bd', 'es',
+    'oa', 'hcl', 'bp', 'usp', 'ec', 'hfa', 'otc', 'co',
+    'ii', 'iii', 'b12', 'b6', 'b1', 'd3',
+  };
+  static const _connectors = {'and', 'of', 'for', 'with', 'in', 'to'};
+
+  static String _capitalizeToken(String part) {
+    if (part.isEmpty) return part;
+    final lower = part.toLowerCase();
+    if (_acronyms.contains(lower)) return part.toUpperCase();
+    return part[0].toUpperCase() + part.substring(1).toLowerCase();
+  }
+
+  static String _normalizeProductSuggestion(String raw) {
+    var s = raw.trim().replaceFirst(_trailParens, '');
+    final match = _formCut.firstMatch(s);
+    if (match != null && _asciiLetter.hasMatch(s.substring(0, match.start))) {
+      s = s.substring(0, match.start);
+    }
+    s = s.replaceFirst(_trailPunct, '').trim();
+    while (true) {
+      final prev = s;
+      if (_asciiLetter.hasMatch(s)) s = s.replaceFirst(_trailNum, '');
+      s = s.replaceFirst(_trailPrep, '');
+      s = s.replaceFirst(_trailPunct, '').trim();
+      if (s == prev) break;
+    }
+    if (s.isEmpty) s = raw.trim();
+    if (_upperLetter.hasMatch(s) && !_lowerLetter.hasMatch(s)) {
+      s = s.replaceAllMapped(_wordToken, (m) {
+        final w = m[0]!;
+        final lower = w.toLowerCase();
+        if (_acronyms.contains(lower)) return w.toUpperCase();
+        if (_connectors.contains(lower) && m.start > 0) return lower;
+        if (w.contains('-')) {
+          return w.split('-').map(_capitalizeToken).join('-');
+        }
+        return _capitalizeToken(w);
+      });
+    }
+    return s;
+  }
+
+  Future<List<SearchSuggestion>> _searchSuggestions(
+    String query,
+    bool ingredients,
+    String marketFilter,
+    int limit,
+  ) async {
+    final tokens = _tokens(query);
+    if (tokens.isEmpty || tokens.length > 400 || limit <= 0) return [];
+    final size = limit.clamp(1, 8);
+    final trimmed = query.trim().toLowerCase();
+    final escaped = trimmed
+        .replaceAll('!', '!!')
+        .replaceAll('%', '!%')
+        .replaceAll('_', '!_');
+    final prefix = '$escaped%';
+    final wordBoundary = '% $escaped%';
+    final patterns = _patterns(tokens);
+
+    if (ingredients) {
+      final fetchLimit = size * 4;
+      final where = _conditions(
+        tokens,
+        '(i.display_name_lc LIKE ? OR i.canonical_name LIKE ?)',
+      );
+      const rankAndOrder = '''
+        ORDER BY CASE
+          WHEN i.display_name_lc LIKE ? ESCAPE '!' THEN 0
+          WHEN i.canonical_name LIKE ? ESCAPE '!' THEN 1
+          WHEN i.display_name_lc LIKE ? ESCAPE '!' THEN 2
+          ELSE 3
+        END,
+        i.popularity_score DESC, i.has_monograph DESC, i.display_name ASC
+        LIMIT ?
+      ''';
+      final rankArgs = [prefix, prefix, wordBoundary, fetchLimit];
+      List<Map<String, Object?>> rows = const [];
+      if (trimmed.startsWith(tokens.first)) {
+        final range = '${tokens.first}*';
+        rows = await _db.rawQuery(
+          '''
+          SELECT i.id, i.display_name
+          FROM ingredients i
+          WHERE (i.display_name_lc GLOB ? OR i.canonical_name GLOB ?)
+            AND $where
+          $rankAndOrder
+          ''',
+          [range, range, ...patterns, ...rankArgs],
+        );
+      }
+      final deduped = _dedupeIngredientSuggestions(rows, size);
+      if (deduped.length == size) return deduped;
+      final fallback = await _db.rawQuery(
+        '''
+        SELECT i.id, i.display_name
+        FROM ingredients i
+        WHERE $where
+        $rankAndOrder
+        ''',
+        [...patterns, ...rankArgs],
+      );
+      return _dedupeIngredientSuggestions(fallback, size);
+    }
+
+    final fetchLimit = size * 20;
+    final where = _conditions(
+      tokens,
+      '(p.trade_name_lc LIKE ? OR p.scientific_name_lc LIKE ?)',
+    );
+    final market = marketFilter == 'ALL' ? '' : 'AND p.market = ?';
+    final marketArgs = [if (marketFilter != 'ALL') marketFilter];
+    const rankAndOrder = '''
+      ORDER BY CASE
+        WHEN p.trade_name_lc LIKE ? ESCAPE '!' THEN 0
+        WHEN p.trade_name_lc LIKE ? ESCAPE '!' THEN 1
+        WHEN p.scientific_name_lc LIKE ? ESCAPE '!' THEN 2
+        ELSE 3
+      END,
+      p.popularity_score DESC, p.trade_name ASC, p.id ASC
+      LIMIT ?
+    ''';
+    final rankArgs = [prefix, wordBoundary, prefix, fetchLimit];
+    List<Map<String, Object?>> rows = const [];
+    if (trimmed.startsWith(tokens.first)) {
+      final range = '${tokens.first}*';
+      rows = await _db.rawQuery(
+        '''
+        SELECT p.id, p.trade_name
+        FROM products p
+        WHERE (p.trade_name_lc GLOB ? OR p.scientific_name_lc GLOB ?)
+          AND $where $market
+        $rankAndOrder
+        ''',
+        [range, range, ...patterns, ...marketArgs, ...rankArgs],
+      );
+    }
+    final deduped = _dedupeProductSuggestions(rows, size);
+    if (deduped.length == size) return deduped;
+    final fallback = await _db.rawQuery(
+      '''
+      SELECT p.id, p.trade_name
+      FROM products p
+      WHERE $where $market
+      $rankAndOrder
+      ''',
+      [...patterns, ...marketArgs, ...rankArgs],
+    );
+    return _dedupeProductSuggestions(fallback, size);
+  }
+
+  static List<SearchSuggestion> _dedupeIngredientSuggestions(
+    List<Map<String, Object?>> rows,
+    int size,
+  ) {
+    final seen = <String>{};
+    final out = <SearchSuggestion>[];
+    for (final row in rows) {
+      final name = (row['display_name'] as String?)?.trim() ?? '';
+      if (name.isEmpty) continue;
+      if (!seen.add(name.toLowerCase())) continue;
+      out.add(
+        SearchSuggestion(
+          text: name,
+          isIngredient: true,
+          targetId: row['id'] as int?,
+        ),
+      );
+      if (out.length == size) break;
+    }
+    return out;
+  }
+
+  static List<SearchSuggestion> _dedupeProductSuggestions(
+    List<Map<String, Object?>> rows,
+    int size,
+  ) {
+    final seen = <String>{};
+    final out = <SearchSuggestion>[];
+    for (final row in rows) {
+      final raw = (row['trade_name'] as String?)?.trim() ?? '';
+      if (raw.isEmpty) continue;
+      final clean = _normalizeProductSuggestion(raw);
+      final key = clean.toLowerCase().replaceAll(_dedupeSeparator, ' ');
+      if (!seen.add(key)) continue;
+      out.add(
+        SearchSuggestion(
+          text: clean,
+          isIngredient: false,
+          targetId: row['id'] as int?,
+        ),
+      );
+      if (out.length == size) break;
+    }
+    return out;
   }
 
   Future<List<BnfChapter>> getChapters() => _cached(('chapters',), () async {

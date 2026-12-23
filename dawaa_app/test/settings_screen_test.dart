@@ -87,12 +87,20 @@ void main() {
         '7,787',
         '2,425',
         '16',
-        'Dawaa v1.0.1 · Offline Clinical Reference',
+        'Dawaa v1.0.2 · Offline Clinical Reference',
       ]) {
         expect(find.text(heading), findsOneWidget);
       }
       expect(
-        find.textContaining('Dawaa is intended as a quick offline reference'),
+        find.textContaining(
+          'licensed healthcare professionals and medical or pharmacy students',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          'Egyptian pharmaceutical catalog snapshot (Dec 2026)',
+        ),
         findsOneWidget,
       );
       expect(
@@ -103,6 +111,12 @@ void main() {
       );
       expect(
         find.textContaining('PubChem / NIH (NCIt, LiverTox, LactMed)'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          'US FDA/NIH labels; indications, formulations, or dosing may differ from UK BNF or Egyptian Drug Authority (EDA) guidelines',
+        ),
         findsOneWidget,
       );
       final visibleText = tester

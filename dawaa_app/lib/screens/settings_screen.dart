@@ -166,19 +166,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
             title: 'Clinical Disclaimer & Data Sources',
             children: [
               Text(
-                'Dawaa is intended as a quick offline reference for licensed healthcare professionals. Always verify dosing, contraindications, and interactions against official prescribing information and current clinical guidelines.',
+                'Dawaa is intended as a quick offline reference and educational aid for licensed healthcare professionals and medical or pharmacy students. Always verify dosing, contraindications, and interactions against official prescribing information and local clinical guidelines.',
               ),
               Divider(),
+              Text(
+                'Egyptian Market & EGP Pricing: Egyptian pharmaceutical catalog snapshot (Dec 2026) — verify current retail pharmacy price before dispensing.',
+              ),
               Text(
                 'BNF Classification & UK Formulary: NHSBSA Open Data Portal (Open Government Licence v3.0)',
               ),
               Text(
                 'Clinical Monographs: openFDA / DailyMed and PubChem / NIH (NCIt, LiverTox, LactMed)',
               ),
+              Text(
+                'Note: Monographs originate from US FDA/NIH labels; indications, formulations, or dosing may differ from UK BNF or Egyptian Drug Authority (EDA) guidelines.',
+              ),
             ],
           ),
           Text(
-            'Dawaa v1.0.1 · Offline Clinical Reference',
+            'Dawaa v1.0.2 · Offline Clinical Reference',
             textAlign: TextAlign.center,
             style: type.bodySmall,
           ),

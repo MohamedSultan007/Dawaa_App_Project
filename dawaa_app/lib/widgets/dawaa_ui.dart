@@ -14,13 +14,17 @@ class DawaaSearchInput extends StatefulWidget {
     required this.hint,
     required this.onChanged,
     this.controller,
+    this.focusNode,
     this.onSubmitted,
+    this.onClear,
     this.elevated = false,
   });
   final String hint;
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final ValueChanged<String> onChanged;
   final ValueChanged<String>? onSubmitted;
+  final VoidCallback? onClear;
   final bool elevated;
 
   @override
@@ -41,6 +45,7 @@ class _DawaaSearchInputState extends State<DawaaSearchInput> {
   @override
   Widget build(BuildContext context) => TextField(
     controller: _input,
+    focusNode: widget.focusNode,
     autocorrect: false,
     enableSuggestions: false,
     textInputAction: TextInputAction.search,
@@ -65,6 +70,7 @@ class _DawaaSearchInputState extends State<DawaaSearchInput> {
                 onPressed: () {
                   _input.clear();
                   widget.onChanged('');
+                  widget.onClear?.call();
                 },
               ),
       ),

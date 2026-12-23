@@ -3,8 +3,9 @@
     <color name="launch_surface">#F5F8FA</color>
     <style name="DawaaLaunch" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@drawable/launch_background</item>
-        <item name="android:statusBarColor">@color/launch_surface</item>
-        <item name="android:navigationBarColor">@color/launch_surface</item>
+        <item name="android:statusBarColor">@color/splash_background</item>
+        <item name="android:navigationBarColor">@color/splash_background</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
     <style name="NormalTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/launch_surface</item>

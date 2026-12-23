@@ -1,7 +1,7 @@
 name: dawaa_app
-description: An offline clinical drug reference for physicians.
+description: An offline clinical drug reference for healthcare professionals and students.
 publish_to: 'none'
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.14.3
@@ -28,6 +28,7 @@ flutter:
     - assets/db/dawaa_en.db.gz
     - assets/images/doctor_hero.jpg
     - assets/images/dawaa_logo.png
+    - assets/images/splash_logo_transparent.png
     - assets/fonts/OFL.txt
   fonts:
     - family: ReadexPro
@@ -44,5 +45,5 @@ flutter:
 flutter_launcher_icons:
   android: true
   image_path: assets/images/dawaa_logo.png
-  adaptive_icon_background: "#0EA5E9"
+  adaptive_icon_background: "#20B5F3"
   adaptive_icon_foreground: assets/images/dawaa_logo.png
