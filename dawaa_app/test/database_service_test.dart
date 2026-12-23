@@ -53,13 +53,13 @@ void main() {
       try {
         await databaseFactory.setDatabasesPath(directory.path);
         final legacy = [
-          for (final version in [1, 2, 3, 4, 5, 6, 7, 8, 9])
+          for (final version in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
             File('${directory.path}/dawaa_en_v$version.db'),
         ];
         for (final old in legacy) {
           await old.writeAsString('old');
         }
-        final file = File('${directory.path}/dawaa_en_v10.db');
+        final file = File('${directory.path}/dawaa_en_v11.db');
         for (var attempt = 0; attempt < 2; attempt++) {
           if (attempt == 1) await file.writeAsString('truncated');
           var extracting = false;
@@ -640,9 +640,9 @@ void main() {
         final chapters = await service.getChapters();
         final pain = chapters.singleWhere((c) => c.code == '10');
         final neuro = chapters.singleWhere((c) => c.code == '04');
-        expect(pain.egCount, 1902);
+        expect(pain.egCount, 1904);
         expect(pain.ukCount, 2700);
-        expect(neuro.egCount, 1850);
+        expect(neuro.egCount, 1848);
         expect(neuro.ukCount, 3541);
 
         final mismatched = await reference.rawQuery('''
@@ -908,6 +908,26 @@ void main() {
           expect(eq.tradeName.toUpperCase(), isNot(contains('CONCOR AMLO')));
           expect(eq.tradeName.toUpperCase(), isNot(contains('ALKAPRESS PLUS')));
         }
+        // AMLODIPINE 10MG EG alternatives: genuine CCBs only (no Cibadrex, Vastarel, or Vastor).
+        final amloEgAlts = amlo.therapeuticAlternatives
+            .where((a) => a.isEgypt)
+            .toList();
+        expect(amloEgAlts, isNotEmpty);
+        for (final alt in amloEgAlts) {
+          expect(alt.bnfParagraphCode, '020602');
+          final up = alt.tradeName.toUpperCase();
+          expect(up, isNot(contains('CIBADREX')));
+          expect(up, isNot(contains('VASTAREL')));
+          expect(up, isNot(contains('VASTOR')));
+        }
+        final cibadrex = (await service.getProductDetail(33420))!.product;
+        expect(cibadrex.bnfParagraphCode, '020505');
+        final vastarel = (await service.getProductDetail(52601))!.product;
+        expect(vastarel.bnfParagraphCode, '020603');
+        final vastor = (await service.getProductDetail(52610))!.product;
+        expect(vastor.bnfParagraphCode, '020603');
+        final norflex = (await service.getProductDetail(44646))!.product;
+        expect(norflex.bnfParagraphCode, '100202');
 
         // PANADOL EXTRA & PANADOL COLD & FLU resolve under Paracetamol, not Caffeine/0404 ADHD.
         for (final pid in [45830, 45828]) {
@@ -1049,11 +1069,26 @@ void main() {
 
         final para = (await reference.query(
           'monographs',
-          columns: ['how_to_take'],
+          columns: ['summary', 'what_it_is_for', 'how_to_take'],
           where: 'ingredient_id = ?',
           whereArgs: [684],
-        )).single['how_to_take'] as String;
-        final paraLines = para.split('\n');
+        )).single;
+        final paraSummary = para['summary'] as String;
+        expect(
+          paraSummary.toLowerCase(),
+          isNot(contains('uses temporarily relieves')),
+        );
+        expect(
+          paraSummary,
+          'Analgesic and antipyretic used for the temporary relief of mild to moderate pain and reduction of fever.',
+        );
+        final paraWifLines = (para['what_it_is_for'] as String).split('\n');
+        expect(paraWifLines, hasLength(2));
+        expect(paraWifLines[0], startsWith('1. '));
+        expect(paraWifLines[0], endsWith('.'));
+        expect(paraWifLines[1], startsWith('2. '));
+        expect(paraWifLines[1], endsWith('.'));
+        final paraLines = (para['how_to_take'] as String).split('\n');
         expect(paraLines, hasLength(4));
         expect(
           paraLines.first,

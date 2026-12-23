@@ -158,6 +158,34 @@ void main() {
     },
   );
 
+  test(
+    'Recent searches deduplicate case-insensitively on load and on recordSearch',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'recentSearches': [
+          'Panadol Cold & Flu',
+          'panadol   cold & flu',
+          '  ASPIRIN ',
+          'aspirin',
+          '   ',
+          'PANADOL COLD & FLU',
+        ],
+      });
+      final settings = await AppSettings.load();
+      addTearDown(settings.dispose);
+      expect(settings.recentSearches, ['Panadol Cold & Flu', 'ASPIRIN']);
+
+      await settings.recordSearch('panadol cold & flu');
+      expect(settings.recentSearches, ['panadol cold & flu', 'ASPIRIN']);
+      await settings.recordSearch('Panadol Cold & Flu');
+      expect(settings.recentSearches, ['Panadol Cold & Flu', 'ASPIRIN']);
+      expect(
+        (await SharedPreferences.getInstance()).getStringList('recentSearches'),
+        ['Panadol Cold & Flu', 'ASPIRIN'],
+      );
+    },
+  );
+
   testWidgets(
     'Submitted and opened searches can be replayed and cleared independently',
     (tester) async {

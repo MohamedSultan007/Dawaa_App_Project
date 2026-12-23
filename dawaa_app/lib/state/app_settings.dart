@@ -12,10 +12,9 @@ class AppSettings extends ChangeNotifier {
       _textScale = _preferences.getDouble('textScale') ?? 1.0,
       _defaultMarket = _preferences.getString('defaultMarket') ?? 'EG',
       _hasSeenOnboarding = _preferences.getBool('hasSeenOnboarding') ?? false,
-      _recentSearches =
-          (_preferences.getStringList('recentSearches') ?? const <String>[])
-              .take(maxSearches)
-              .toList(),
+      _recentSearches = _dedupeSearches(
+        _preferences.getStringList('recentSearches') ?? const <String>[],
+      ),
       _bookmarks = _readIds(_preferences, 'bookmarks'),
       _recents = _readIds(_preferences, 'recents').take(maxRecents).toList() {
     if (!textScales.contains(_textScale)) _textScale = 1.0;
@@ -109,15 +108,29 @@ class AppSettings extends ChangeNotifier {
 
   Future<void> recordSearch(String query) => _enqueue(() async {
     final text = query.trim().replaceAll(RegExp(r'\s+'), ' ');
-    if (text.isEmpty || _recentSearches.firstOrNull == text) return;
-    final key = text.toLowerCase();
-    await _saveSearches(
-      [
-        text,
-        ..._recentSearches.where((item) => item.toLowerCase() != key),
-      ].take(maxSearches).toList(),
-    );
+    if (text.isEmpty) return;
+    final updated = _dedupeSearches([text, ..._recentSearches]);
+    var unchanged = updated.length == _recentSearches.length;
+    for (var i = 0; unchanged && i < updated.length; i++) {
+      unchanged = updated[i] == _recentSearches[i];
+    }
+    if (unchanged) return;
+    await _saveSearches(updated);
   });
+
+  static List<String> _dedupeSearches(Iterable<String> raw) {
+    final seen = <String>{};
+    final result = <String>[];
+    for (final entry in raw) {
+      final normalized = entry.trim().replaceAll(RegExp(r'\s+'), ' ');
+      if (normalized.isEmpty) continue;
+      if (seen.add(normalized.toLowerCase())) {
+        result.add(normalized);
+        if (result.length >= maxSearches) break;
+      }
+    }
+    return result;
+  }
 
   Future<void> clearRecentSearches() => _enqueue(() => _saveSearches([]));
 

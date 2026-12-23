@@ -574,6 +574,149 @@ MONOGRAPH_OVERRIDES = {
             "dosing against official prescribing guidelines (EDA / UK BNF)."
         ),
     },
+    684: {  # Paracetamol
+        "summary": (
+            "Analgesic and antipyretic used for the temporary relief of mild to moderate pain and reduction of fever."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of minor aches and pains including headache, muscular aches, backache, "
+            "minor arthritis pain, toothache, and menstrual cramps.\n"
+            "2. Temporary reduction of fever and relief of aches associated with the common cold."
+        ),
+    },
+    452: {  # Loratadine
+        "summary": (
+            "Second-generation non-sedating antihistamine used for the temporary relief of hay fever "
+            "and upper respiratory allergy symptoms."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of runny nose, sneezing, itchy or watery eyes, and itching of the nose "
+            "or throat due to hay fever or other upper respiratory allergies."
+        ),
+    },
+    454: {  # Brompheniramine maleate
+        "summary": (
+            "First-generation antihistamine used for the temporary relief of allergic rhinitis "
+            "and upper respiratory allergy symptoms."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of sneezing, runny nose, itchy or watery eyes, and itching of the nose "
+            "or throat due to hay fever or other upper respiratory allergies."
+        ),
+    },
+    455: {  # Chlorphenamine maleate
+        "summary": (
+            "First-generation antihistamine used for the temporary relief of allergy and common cold symptoms "
+            "such as sneezing and runny nose."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of sneezing, runny nose, itchy or watery eyes, and itching of the nose "
+            "or throat due to hay fever, allergies, or the common cold.\n"
+            "2. Commonly included in multi-ingredient cold preparations; verify whether this product contains "
+            "additional decongestants, antitussives, or analgesics."
+        ),
+    },
+    318: {  # Phenylephrine hydrochloride
+        "summary": (
+            "Alpha-1 adrenergic nasal decongestant used for the temporary relief of nasal and sinus congestion."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of nasal congestion and sinus congestion or pressure due to the common cold, "
+            "hay fever, or other upper respiratory allergies.\n"
+            "2. Often combined with other active ingredients in multi-symptom cold and flu products; "
+            "check the full product label."
+        ),
+    },
+    348: {  # Aspirin
+        "summary": (
+            "Salicylate analgesic, antipyretic, and antiplatelet agent used for mild to moderate pain, "
+            "fever, and cardiovascular risk reduction depending on dose."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of minor aches and pains (such as headache, muscular aches, toothache, "
+            "minor arthritis pain, and menstrual cramps) and temporary reduction of fever.\n"
+            "2. Low-dose regimens are also used under medical supervision for antiplatelet cardiovascular "
+            "protection; avoid in children and teenagers under 16 years due to Reye's syndrome risk."
+        ),
+    },
+    521: {  # Pseudoephedrine hydrochloride
+        "summary": (
+            "Sympathomimetic nasal decongestant used for the temporary relief of nasal and sinus congestion."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of nasal congestion due to the common cold, hay fever, or other upper "
+            "respiratory allergies.\n"
+            "2. Temporary relief of sinus congestion and pressure."
+        ),
+    },
+    634: {  # Caffeine
+        "summary": (
+            "Central nervous system stimulant used to help restore mental alertness or wakefulness during "
+            "fatigue or drowsiness, and as an analgesic adjuvant."
+        ),
+        "what_it_is_for": (
+            "1. Helps restore mental alertness or wakefulness when experiencing fatigue or drowsiness.\n"
+            "2. Frequently included as an adjuvant in combination headache or cold-and-flu analgesic products."
+        ),
+    },
+    2006: {  # Naproxen sodium
+        "summary": (
+            "Nonsteroidal anti-inflammatory drug (NSAID) used for the temporary relief of minor aches, "
+            "pains, inflammation, and fever."
+        ),
+        "what_it_is_for": (
+            "1. Temporary relief of minor aches and pains including minor arthritis pain, muscular aches, "
+            "backache, menstrual cramps, headache, toothache, and aches associated with the common cold.\n"
+            "2. Temporary reduction of fever."
+        ),
+    },
+    508: {  # Guaifenesin
+        "summary": (
+            "Expectorant used to help loosen phlegm (mucus) and thin bronchial secretions to make coughs "
+            "more productive."
+        ),
+        "what_it_is_for": (
+            "1. Helps loosen phlegm (mucus) and thin bronchial secretions to make coughs more productive "
+            "during chest congestion."
+        ),
+    },
+    21: {  # Calcium carbonate
+        "summary": (
+            "Antacid and calcium supplement used for the relief of acid indigestion, heartburn, "
+            "and sour stomach."
+        ),
+        "what_it_is_for": (
+            "1. Relief of acid indigestion, heartburn, sour stomach, and upset stomach associated with "
+            "excess gastric acid.\n"
+            "2. Also used as a dietary calcium supplement where clinically indicated."
+        ),
+    },
+    804: {  # Nicotine
+        "summary": (
+            "Nicotine replacement therapy (NRT) agent used to reduce withdrawal symptoms and cravings "
+            "associated with smoking cessation."
+        ),
+        "what_it_is_for": (
+            "1. Reduces withdrawal symptoms, including nicotine craving, associated with quitting smoking."
+        ),
+    },
+    2219: {  # Salicylic acid
+        "summary": (
+            "Topical keratolytic agent used in the treatment of acne and hyperkeratotic skin conditions."
+        ),
+        "what_it_is_for": (
+            "1. Topical treatment of acne and scaly or hyperkeratotic skin conditions depending on "
+            "formulation and concentration."
+        ),
+    },
+    1633: {  # Sodium fluoride
+        "summary": (
+            "Fluoride compound used for the prevention of dental caries (cavities)."
+        ),
+        "what_it_is_for": (
+            "1. Aids in the prevention of dental cavities when used in appropriate dental preparations."
+        ),
+    },
 }
 
 # Wrong-drug / vet / cosmetic / homeopathic oil contaminations to clear to concise neutral reference text.
@@ -954,6 +1097,75 @@ def main():
     conn.execute(
         "UPDATE ingredients SET bnf_chapter_code='03', bnf_section_code='0304', bnf_paragraph_code='030401' WHERE id=3770"
     )
+
+    # Fix misplaced ingredients/products in BNF 020602 (Calcium-channel blockers), 020400, and 040701.
+    moved_ingredients = []
+    moved_products = []
+
+    def _move_ing(ing_id, ch, sec, par):
+        row = conn.execute(
+            "SELECT id, display_name, bnf_chapter_code, bnf_section_code, bnf_paragraph_code FROM ingredients WHERE id=?",
+            (ing_id,),
+        ).fetchone()
+        if row and (row[2], row[3], row[4]) != (ch, sec, par):
+            conn.execute(
+                "UPDATE ingredients SET bnf_chapter_code=?, bnf_section_code=?, bnf_paragraph_code=? WHERE id=?",
+                (ch, sec, par, ing_id),
+            )
+            moved_ingredients.append((row[0], row[1], f"{row[2]}/{row[3]}/{row[4]}", f"{ch}/{sec}/{par}"))
+
+    def _move_prods(where_sql, params, ch, sec, par):
+        rows = conn.execute(
+            f"SELECT id, market, trade_name, bnf_chapter_code, bnf_section_code, bnf_paragraph_code "
+            f"FROM products WHERE ({where_sql}) AND (bnf_chapter_code<>? OR bnf_section_code<>? OR bnf_paragraph_code<>?)",
+            (*params, ch, sec, par),
+        ).fetchall()
+        for r in rows:
+            conn.execute(
+                "UPDATE products SET bnf_chapter_code=?, bnf_section_code=?, bnf_paragraph_code=? WHERE id=?",
+                (ch, sec, par, r[0]),
+            )
+            moved_products.append((r[0], r[1], r[2], f"{r[3]}/{r[4]}/{r[5]}", f"{ch}/{sec}/{par}"))
+
+    # Trimetazidine (287): metabolic antianginal, NOT a CCB -> 02/0206/020603 (Other antianginal drugs).
+    _move_ing(287, "02", "0206", "020603")
+    _move_prods(
+        "id IN (SELECT product_id FROM product_ingredients WHERE ingredient_id=287)",
+        (),
+        "02",
+        "0206",
+        "020603",
+    )
+    # Benazepril (3035): ACE inhibitor -> 02/0205/020505; move non-CCB products (Cibadrex, Unitense)
+    # while keeping genuine Amlodipine+Benazepril combos in 02/0206/020602.
+    _move_ing(3035, "02", "0205", "020505")
+    _move_prods(
+        "id IN (SELECT product_id FROM product_ingredients WHERE ingredient_id=3035) "
+        "AND id NOT IN (SELECT product_id FROM product_ingredients WHERE ingredient_id IN (285, 286, 288, 289, 290, 291, 292, 293, 294, 295, 296)) "
+        "AND LOWER(scientific_name) NOT LIKE '%amlodipine%' "
+        "AND LOWER(scientific_name) NOT LIKE '%lercanidipine%' "
+        "AND LOWER(scientific_name) NOT LIKE '%nifedipine%'",
+        (),
+        "02",
+        "0205",
+        "020505",
+    )
+    # Hydrochlorothiazide12. (3606) -> 02/0202/020201 (Thiazides); keep triple-combo product BLOKATENS HCT in 020505.
+    _move_ing(3606, "02", "0202", "020201")
+    # Chlorthalidone (3255) -> 02/0202/020201 (Thiazides); combos with Atenolol/Azilsartan stay in 020400/020505.
+    _move_ing(3255, "02", "0202", "020201")
+    # Skeletal muscle relaxants in 040701: Chlorzoxazone (4327) & Orphenadrin (6491) -> 10/1002/100202.
+    # Move standalone Orphenadrin (NORFLEX) products to 10/1002/100202; analgesic combos remain with Paracetamol/NSAIDs.
+    _move_ing(4327, "10", "1002", "100202")
+    _move_ing(6491, "10", "1002", "100202")
+    _move_prods(
+        "id IN (SELECT product_id FROM product_ingredients WHERE ingredient_id=6491) "
+        "AND scientific_name NOT LIKE '%+%'",
+        (),
+        "10",
+        "1002",
+        "100202",
+    )
     # --------------------------------------------------------------
     # 2. Fix trade-name vs stored route conflicts across all products
     # --------------------------------------------------------------
@@ -1229,6 +1441,12 @@ def main():
         shutil.copyfileobj(src, dst)
     temp.replace(ASSET_GZ)
 
+    print(f"Moved ingredients: {len(moved_ingredients)}")
+    for mi in moved_ingredients:
+        print(f"  ING [{mi[0]}] {mi[1]}: {mi[2]} -> {mi[3]}")
+    print(f"Moved products (explicit BNF fixes): {len(moved_products)}")
+    for mp in moved_products:
+        print(f"  PROD [{mp[0]}] ({mp[1]}) {mp[2]}: {mp[3]} -> {mp[4]}")
     print(f"Route conflicts fixed: {len(route_updates)}")
     print(f"Combo product BNF chapters updated: {len(prod_bnf_updates)}")
     print(f"product_ingredients display_order rows set: {len(pi_order_updates)}")
