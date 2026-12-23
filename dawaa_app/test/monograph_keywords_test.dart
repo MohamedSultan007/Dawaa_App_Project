@@ -232,4 +232,15 @@ void main() {
     );
     expect(genuine, contains('Pediatric Dose'));
   });
+
+  test('Allergy bronchospasm and anaphylactic shock do not trigger Asthma or Hypotension', () {
+    final ppi = extract(
+      Section.contraindications,
+      'Hypersensitivity reactions may include anaphylaxis, anaphylactic shock, angioedema, bronchospasm, acute interstitial nephritis, and urticaria.',
+    );
+    expect(ppi, isNot(contains('Asthma')));
+    expect(ppi, isNot(contains('COPD')));
+    expect(ppi, isNot(contains('Hypotension')));
+    expect(ppi, contains('Anaphylaxis'));
+  });
 }

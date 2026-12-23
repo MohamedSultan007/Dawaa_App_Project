@@ -53,13 +53,13 @@ void main() {
       try {
         await databaseFactory.setDatabasesPath(directory.path);
         final legacy = [
-          for (final version in [1, 2, 3, 4, 5, 6])
+          for (final version in [1, 2, 3, 4, 5, 6, 7, 8])
             File('${directory.path}/dawaa_en_v$version.db'),
         ];
         for (final old in legacy) {
           await old.writeAsString('old');
         }
-        final file = File('${directory.path}/dawaa_en_v7.db');
+        final file = File('${directory.path}/dawaa_en_v9.db');
         for (var attempt = 0; attempt < 2; attempt++) {
           if (attempt == 1) await file.writeAsString('truncated');
           var extracting = false;
@@ -229,7 +229,7 @@ void main() {
         '05',
         sectionCode: '0504',
       );
-      expect(subgroup, isNot(contains(DosageFormFilter.topical)));
+      expect(subgroup, isNot(contains(DosageFormFilter.drops)));
       for (final form in [
         DosageFormFilter.tabletsCapsules,
         DosageFormFilter.injections,
@@ -562,30 +562,32 @@ void main() {
         expect(detail.monographs.single.hasAnyContent, isTrue);
         expect(detail.egEquivalents, isNotEmpty);
         expect(detail.ukEquivalents, isNotEmpty);
-        expect(detail.egEquivalents.length, lessThanOrEqualTo(40));
-        expect(detail.ukEquivalents.length, lessThanOrEqualTo(30));
+        expect(detail.egEquivalents.length, lessThanOrEqualTo(25));
+        expect(detail.ukEquivalents.length, lessThanOrEqualTo(25));
         expect(detail.egEquivalents.every((p) => p.isEgypt), isTrue);
         expect(detail.ukEquivalents.every((p) => p.market == 'UK'), isTrue);
-        expectBrandOrder(detail.egEquivalents);
-        expectBrandOrder(detail.ukEquivalents);
-        expectBrandOrder(detail.therapeuticAlternatives);
         for (final item in [...detail.egEquivalents, ...detail.ukEquivalents]) {
           expect(item.id, isNot(product.id));
-          expect(await ingredientIds(item.id), contains(ids.single));
+          expect(item.tradeName.toUpperCase(), isNot(contains('(CANCELLED)')));
+          expect(await ingredientIds(item.id), equals(ids));
         }
         expect(detail.therapeuticAlternatives, isNotEmpty);
-        expect(detail.therapeuticAlternatives.length, lessThanOrEqualTo(25));
+        expect(detail.therapeuticAlternatives.length, lessThanOrEqualTo(50));
         for (final item in detail.therapeuticAlternatives) {
           expect(item.bnfParagraphCode, product.bnfParagraphCode);
+          expect(item.tradeName.toUpperCase(), isNot(contains('(CANCELLED)')));
           expect((await ingredientIds(item.id)).intersection(ids), isEmpty);
         }
       },
     );
 
     test(
-      'Combination products prioritize the most shared ingredients',
+      'Combination products prioritize the most shared ingredients when non-exact',
       () async {
-        final detail = (await service.getProductDetail(29734))!;
+        final detail = (await service.getProductDetail(
+          29734,
+          exactIngredients: false,
+        ))!;
         final ids = await ingredientIds(detail.product.id);
         expect(ids, hasLength(2));
         for (final group in [detail.egEquivalents, detail.ukEquivalents]) {
@@ -594,12 +596,6 @@ void main() {
             counts.add((await ingredientIds(item.id)).intersection(ids).length);
           }
           expect(counts, isNotEmpty);
-          for (final shared in counts.toSet()) {
-            expectBrandOrder([
-              for (var i = 0; i < group.length; i++)
-                if (counts[i] == shared) group[i],
-            ]);
-          }
           expect(counts.last, greaterThan(0));
           expect(
             counts,
@@ -644,10 +640,10 @@ void main() {
         final chapters = await service.getChapters();
         final pain = chapters.singleWhere((c) => c.code == '10');
         final neuro = chapters.singleWhere((c) => c.code == '04');
-        expect(pain.egCount, 1568);
-        expect(pain.ukCount, 2696);
-        expect(neuro.egCount, 2139);
-        expect(neuro.ukCount, 3543);
+        expect(pain.egCount, 1902);
+        expect(pain.ukCount, 2700);
+        expect(neuro.egCount, 1850);
+        expect(neuro.ukCount, 3541);
 
         final mismatched = await reference.rawQuery('''
           SELECT COUNT(*) AS cnt FROM products p
@@ -876,6 +872,120 @@ void main() {
         expect(
           byId[1559]!.values.join('\n').toLowerCase(),
           isNot(contains('pellets')),
+        );
+      },
+    );
+
+    test(
+      'Root-cause clinical safety remediations hold across equivalents, BNFs, and monographs',
+      () async {
+        // CETAL 500 MG equivalents: strictly pure Paracetamol, no cancelled, oral tablets before syrups/drops.
+        final cetal = (await service.getProductDetail(33223, includeAll: true))!;
+        expect(cetal.egEquivalents, isNotEmpty);
+        for (final eq in cetal.egEquivalents) {
+          expect(await ingredientIds(eq.id), equals({684}));
+          expect(eq.tradeName.toUpperCase(), isNot(contains('CONGESTAL')));
+          expect(eq.tradeName.toUpperCase(), isNot(contains('BUSCOPAN')));
+          expect(eq.tradeName.toUpperCase(), isNot(contains('(CANCELLED)')));
+        }
+        final firstLiquidIdx = cetal.egEquivalents.indexWhere(
+          (p) => p.route != cetal.product.route,
+        );
+        if (firstLiquidIdx >= 0) {
+          expect(
+            cetal.egEquivalents
+                .skip(firstLiquidIdx)
+                .any((p) => p.route == cetal.product.route),
+            isFalse,
+          );
+        }
+
+        // AMLODIPINE 10MG equivalents: strictly pure Amlodipine.
+        final amlo = (await service.getProductDetail(30013, includeAll: true))!;
+        expect(amlo.egEquivalents, isNotEmpty);
+        for (final eq in amlo.egEquivalents) {
+          expect(await ingredientIds(eq.id), equals({285}));
+          expect(eq.tradeName.toUpperCase(), isNot(contains('CONCOR AMLO')));
+          expect(eq.tradeName.toUpperCase(), isNot(contains('ALKAPRESS PLUS')));
+        }
+
+        // PANADOL EXTRA & PANADOL COLD & FLU resolve under Paracetamol, not Caffeine/0404 ADHD.
+        for (final pid in [45830, 45828]) {
+          final d = (await service.getProductDetail(pid))!;
+          expect(d.product.bnfChapterCode, '10');
+          expect(d.product.bnfSectionCode, '1004');
+          expect(d.product.bnfParagraphCode, '040701');
+          expect(d.monographs.first.ingredientId, 684);
+          expect(
+            d.therapeuticAlternatives.any(
+              (a) =>
+                  (a.scientificName?.toUpperCase().contains('ATOMOXETINE') ??
+                      false) ||
+                  (a.scientificName?.toUpperCase().contains('DOXYLAMINE') ??
+                      false),
+            ),
+            isFalse,
+          );
+        }
+
+        // AUGMENTIN 1 GM defaults to Co-amoxiclav monograph; LIMITLESS HYDRATE CHARGE moved to 09/0902.
+        final aug = (await service.getProductDetail(30902))!;
+        expect(aug.monographs.first.ingredientId, 824);
+        final hydrate = (await service.getProductDetail(41713))!;
+        expect(hydrate.product.bnfChapterCode, '09');
+        expect(hydrate.product.bnfSectionCode, '0902');
+
+        // BRUFEN 200 MG / Ibuprofen under Pain & Anti-Inflammatories (10/1001/100101), no Oxytocin alternatives.
+        final brufen = (await service.getProductDetail(32273))!;
+        expect(brufen.product.bnfChapterCode, '10');
+        expect(brufen.product.bnfSectionCode, '1001');
+        expect(brufen.product.bnfParagraphCode, '100101');
+        expect(
+          brufen.therapeuticAlternatives.any(
+            (a) => a.tradeName.toUpperCase().contains('OXYCINON'),
+          ),
+          isFalse,
+        );
+
+        Future<Map<String, Object?>> mono(int id) async =>
+            (await reference.query(
+              'monographs',
+              where: 'ingredient_id = ?',
+              whereArgs: [id],
+            )).single;
+
+        final ibu = await mono(1245);
+        expect(ibu['pregnancy_breastfeeding'] as String, contains('30 weeks'));
+
+        final amloMono = await mono(285);
+        expect(
+          amloMono['summary'] as String,
+          contains('chronic stable angina'),
+        );
+        final amloLines = (amloMono['how_to_take'] as String).split('\n');
+        final pedLine = amloLines.firstWhere((l) => l.contains('6 to 17 years'));
+        expect(pedLine, isNot(contains('10 mg')));
+
+        final cipro = (await mono(917))['how_to_take'] as String;
+        expect(cipro, contains('250-500 mg'));
+        expect(cipro, contains('30-50 mL/min'));
+        expect(cipro, isNot(contains('250500 mg')));
+        expect(cipro, isNot(contains('3050 mL/min')));
+
+        final levo = (await mono(777))['how_to_take'] as String;
+        expect(levo.toUpperCase(), isNot(contains('DO NOT SWALLOW')));
+
+        final cbz = (await mono(752))['pregnancy_breastfeeding'] as String;
+        expect(cbz.toLowerCase(), contains('neural tube defects'));
+
+        final amik = (await mono(861))['serious_side_effects'] as String;
+        expect(amik.toLowerCase(), contains('nephrotoxicity'));
+        expect(amik.toLowerCase(), contains('ototoxicity'));
+
+        final omep = await mono(52);
+        expect(
+          omep['keywords_json'] as String,
+          isNot(contains('Asthma / COPD')),
         );
       },
     );

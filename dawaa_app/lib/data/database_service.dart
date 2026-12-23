@@ -75,11 +75,11 @@ class DatabaseService {
 
   Future<Database> _openBundled(void Function()? onExtracting) async {
     final directory = await getDatabasesPath();
-    for (final version in [1, 2, 3, 4, 5, 6]) {
+    for (final version in [1, 2, 3, 4, 5, 6, 7, 8]) {
       final old = File(path.join(directory, 'dawaa_en_v$version.db'));
       if (await old.exists()) await old.delete();
     }
-    final file = File(path.join(directory, 'dawaa_en_v7.db'));
+    final file = File(path.join(directory, 'dawaa_en_v9.db'));
     if (await file.exists() && await file.length() > 10 * 1024 * 1024) {
       try {
         return await _openReadOnly(file.path);
@@ -749,13 +749,60 @@ class DatabaseService {
     [paragraphCode],
   );
 
+  static final _strengthToken = RegExp(
+    r'(\d+(?:\.\d+)?)\s*(mg|mcg|ug|gm|g|iu|ml|%)\b',
+    caseSensitive: false,
+  );
+
+  static String? _strengthKey(String tradeName) {
+    final matches = _strengthToken.allMatches(tradeName).take(2).toList();
+    if (matches.isEmpty) return null;
+    return matches
+        .map((m) {
+          var unit = m.group(2)!.toLowerCase();
+          if (unit == 'gm') unit = 'g';
+          if (unit == 'ug') unit = 'mcg';
+          return '${m.group(1)}$unit';
+        })
+        .join('/');
+  }
+
+  static bool _isCancelled(ProductItem p) =>
+      p.tradeName.toUpperCase().contains('(CANCELLED)');
+
+  static int _rankEquivalent(
+    ProductItem target,
+    String? targetStrength,
+    ProductItem a,
+    ProductItem b,
+  ) {
+    final routeA = a.route == target.route ? 0 : 1;
+    final routeB = b.route == target.route ? 0 : 1;
+    if (routeA != routeB) return routeA.compareTo(routeB);
+    if (targetStrength != null) {
+      final strA = _strengthKey(a.tradeName) == targetStrength ? 0 : 1;
+      final strB = _strengthKey(b.tradeName) == targetStrength ? 0 : 1;
+      if (strA != strB) return strA.compareTo(strB);
+    }
+    final pop = b.popularityScore.compareTo(a.popularityScore);
+    if (pop != 0) return pop;
+    final priceA = a.priceEgp ?? double.infinity;
+    final priceB = b.priceEgp ?? double.infinity;
+    final price = priceA.compareTo(priceB);
+    if (price != 0) return price;
+    final name = a.tradeName.compareTo(b.tradeName);
+    return name != 0 ? name : a.id.compareTo(b.id);
+  }
+
   Future<List<ProductItem>> _equivalents(
-    int id,
+    ProductItem target,
     String market,
     int limit, {
-    int? exactCount,
-  }) => _productRows(
-    '''
+    required int? exactCount,
+  }) async {
+    if (exactCount != null && exactCount == 0) return [];
+    final rows = await _productRows(
+      '''
         $_products
         JOIN (
           SELECT candidate.product_id, COUNT(*) AS shared_count
@@ -772,15 +819,52 @@ class DatabaseService {
           )
         ) shared ON shared.product_id = p.id
         WHERE p.market = ?
-        ORDER BY shared.shared_count DESC, $_brandOrder
+          AND UPPER(p.trade_name) NOT LIKE '%(CANCELLED)%'
+        ORDER BY shared.shared_count DESC,
+                 CASE WHEN p.route = ? THEN 0 ELSE 1 END ASC,
+                 $_brandOrder
         LIMIT ?
       ''',
-    [id, id, exactCount, exactCount, market, limit],
+      [
+        target.id,
+        target.id,
+        exactCount,
+        exactCount,
+        market,
+        target.route,
+        limit < 0 ? -1 : limit,
+      ],
+    );
+    final strength = _strengthKey(target.tradeName);
+    rows.sort((a, b) => _rankEquivalent(target, strength, a, b));
+    return rows;
+  }
+
+  Future<List<ProductItem>> _alternativesByMarket(
+    ProductItem target,
+    String market,
+    int limit,
+  ) => _productRows(
+    '''
+      $_products
+      WHERE p.bnf_paragraph_code = ? AND p.id <> ?
+        AND p.market = ?
+        AND UPPER(p.trade_name) NOT LIKE '%(CANCELLED)%'
+        AND NOT EXISTS (
+          SELECT 1 FROM product_ingredients original
+          JOIN product_ingredients candidate
+            ON candidate.ingredient_id = original.ingredient_id
+          WHERE original.product_id = ? AND candidate.product_id = p.id
+        )
+      ORDER BY CASE WHEN p.route = ? THEN 0 ELSE 1 END ASC, $_brandOrder
+      LIMIT ?
+    ''',
+    [target.bnfParagraphCode, target.id, market, target.id, target.route, limit],
   );
 
   Future<ProductDetailData?> getProductDetail(
     int productId, {
-    bool exactIngredients = false,
+    bool exactIngredients = true,
     bool includeAll = false,
   }) async {
     final product = (await _productRows('$_products WHERE p.id = ?', [
@@ -792,7 +876,7 @@ class DatabaseService {
       $_ingredients
       JOIN product_ingredients pi ON pi.ingredient_id = i.id
       WHERE pi.product_id = ?
-      ORDER BY i.has_monograph DESC, i.display_name ASC
+      ORDER BY pi.display_order ASC, i.has_monograph DESC, i.display_name ASC
     ''',
       [productId],
     );
@@ -800,23 +884,20 @@ class DatabaseService {
       '''
       $_monographs
       JOIN product_ingredients pi ON pi.ingredient_id = m.ingredient_id
-      WHERE pi.product_id = ? ORDER BY i.display_name ASC
+      WHERE pi.product_id = ?
+      ORDER BY pi.display_order ASC, i.display_name ASC
     ''',
       [productId],
     );
-    final alternatives = await _productRows(
-      '''
-      $_products
-      WHERE p.bnf_paragraph_code = ? AND p.id <> ?
-        AND NOT EXISTS (
-          SELECT 1 FROM product_ingredients original
-          JOIN product_ingredients candidate
-            ON candidate.ingredient_id = original.ingredient_id
-          WHERE original.product_id = ? AND candidate.product_id = p.id
-        )
-      ORDER BY $_brandOrder LIMIT ?
-    ''',
-      [product.bnfParagraphCode, productId, productId, includeAll ? -1 : 25],
+    final egAlts = await _alternativesByMarket(
+      product,
+      'EG',
+      includeAll ? -1 : 25,
+    );
+    final ukAlts = await _alternativesByMarket(
+      product,
+      'UK',
+      includeAll ? -1 : 25,
     );
     final exactCount = exactIngredients ? ingredients.length : null;
     return ProductDetailData(
@@ -824,18 +905,21 @@ class DatabaseService {
       ingredients: ingredients,
       monographs: monographs.map(ClinicalMonograph.fromMap).toList(),
       egEquivalents: await _equivalents(
-        productId,
+        product,
         'EG',
-        includeAll ? -1 : 40,
+        includeAll ? -1 : 25,
         exactCount: exactCount,
       ),
       ukEquivalents: await _equivalents(
-        productId,
+        product,
         'UK',
-        includeAll ? -1 : 30,
+        includeAll ? -1 : 25,
         exactCount: exactCount,
       ),
-      therapeuticAlternatives: alternatives,
+      therapeuticAlternatives: [
+        ...egAlts.where((p) => !_isCancelled(p)),
+        ...ukAlts.where((p) => !_isCancelled(p)),
+      ],
     );
   }
 

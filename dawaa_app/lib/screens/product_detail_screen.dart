@@ -79,6 +79,46 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return a.id.compareTo(b.id);
   }
 
+  static final _strengthToken = RegExp(
+    r'(\d+(?:\.\d+)?)\s*(mg|mcg|ug|gm|g|iu|ml|%)\b',
+    caseSensitive: false,
+  );
+
+  static String? _strengthKey(String tradeName) {
+    final matches = _strengthToken.allMatches(tradeName).take(2).toList();
+    if (matches.isEmpty) return null;
+    return matches
+        .map((m) {
+          var unit = m.group(2)!.toLowerCase();
+          if (unit == 'gm') unit = 'g';
+          if (unit == 'ug') unit = 'mcg';
+          return '${m.group(1)}$unit';
+        })
+        .join('/');
+  }
+
+  static int _compareClinical(
+    ProductItem target,
+    ProductItem a,
+    ProductItem b, {
+    required bool lowestPrice,
+    required bool matchStrength,
+  }) {
+    if (lowestPrice) return _compareByPrice(a, b);
+    final routeA = a.route == target.route ? 0 : 1;
+    final routeB = b.route == target.route ? 0 : 1;
+    if (routeA != routeB) return routeA.compareTo(routeB);
+    if (matchStrength) {
+      final targetStr = _strengthKey(target.tradeName);
+      if (targetStr != null) {
+        final strA = _strengthKey(a.tradeName) == targetStr ? 0 : 1;
+        final strB = _strengthKey(b.tradeName) == targetStr ? 0 : 1;
+        if (strA != strB) return strA.compareTo(strB);
+      }
+    }
+    return _compareByCommon(a, b);
+  }
+
   static List<ProductItem> _filterEquivalents(
     ProductDetailData data,
     String market,
@@ -93,7 +133,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         lowestPrice &&
         market != 'UK' &&
         base.any((p) => p.isEgypt && (p.priceEgp ?? 0) > 0);
-    base.sort(usePriceSort ? _compareByPrice : _compareByCommon);
+    base.sort(
+      (a, b) => _compareClinical(
+        data.product,
+        a,
+        b,
+        lowestPrice: usePriceSort,
+        matchStrength: true,
+      ),
+    );
     return base;
   }
 
@@ -111,7 +159,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         lowestPrice &&
         market != 'UK' &&
         base.any((p) => p.isEgypt && (p.priceEgp ?? 0) > 0);
-    base.sort(usePriceSort ? _compareByPrice : _compareByCommon);
+    base.sort(
+      (a, b) => _compareClinical(
+        data.product,
+        a,
+        b,
+        lowestPrice: usePriceSort,
+        matchStrength: false,
+      ),
+    );
     return base;
   }
 

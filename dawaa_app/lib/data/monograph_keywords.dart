@@ -739,6 +739,31 @@ abstract final class MonographKeywordExtractor {
       );
       if (_negative.hasMatch(before)) return;
       if (label == 'Potassium' && before.endsWith('clavulanate ')) return;
+      if ((label == 'Asthma' || label == 'COPD') &&
+          match[0] == 'bronchospasm' &&
+          !text.contains('asthma') &&
+          !text.contains('copd')) {
+        final sents = text
+            .split(_sentenceSplit)
+            .where((s) => s.contains('bronchospasm'))
+            .toList();
+        final allergyOnly =
+            sents.isNotEmpty &&
+            sents.every(
+              (s) =>
+                  s.contains('hypersensitiv') ||
+                  s.contains('anaphyla') ||
+                  s.contains('allerg') ||
+                  s.contains('angioedema') ||
+                  s.contains('urticaria'),
+            );
+        if (allergyOnly) return;
+      }
+      if (label == 'Hypotension' &&
+          match[0] == 'shock' &&
+          before.endsWith('anaphylactic ')) {
+        return;
+      }
       hits[key] = (priority, match.start, label);
     }
 

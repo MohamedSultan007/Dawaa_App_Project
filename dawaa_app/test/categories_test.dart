@@ -144,8 +144,8 @@ void main() {
       for (final form in [
         DosageFormFilter.injections,
         DosageFormFilter.tabletsCapsules,
-        DosageFormFilter.drops,
         DosageFormFilter.topical,
+        DosageFormFilter.drops,
       ]) {
         await tap(tester, form.label);
         final products = tester.widgetList<ProductCard>(
@@ -157,7 +157,7 @@ void main() {
         }
       }
       await tap(tester, 'Antiprotozoals & Antiparasitics');
-      expect(find.text('Creams & Topical'), findsNothing);
+      expect(find.text('Drops'), findsNothing);
       expect(
         tester
             .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'All Forms'))
@@ -311,7 +311,7 @@ void main() {
             .singleWhere((chip) => chip.selected);
         expect((selected.label as Text).data, otc ? 'All' : 'UK');
         expect(
-          find.text(otc ? '1180 products' : '161 products'),
+          find.text(otc ? '1097 products' : '161 products'),
           findsOneWidget,
         );
         if (otc) {

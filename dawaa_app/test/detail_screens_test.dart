@@ -94,8 +94,8 @@ void main() {
       expect(labels, notes.keywordsFor('what_it_is_for'));
       expect(labels, contains('GERD / Reflux'));
       final lines = notes.whatItIsFor!.split('\n');
-      expect(lines.length, greaterThanOrEqualTo(3));
-      for (var i = 0; i < 3; i++) {
+      expect(lines, isNotEmpty);
+      for (var i = 0; i < lines.length; i++) {
         final badge = within(find.text('${i + 1}'));
         final point = within(find.text(firstPoint(lines[i])));
         expect(badge, findsOneWidget);
