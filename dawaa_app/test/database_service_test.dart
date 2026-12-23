@@ -53,13 +53,13 @@ void main() {
       try {
         await databaseFactory.setDatabasesPath(directory.path);
         final legacy = [
-          for (final version in [1, 2, 3, 4, 5, 6, 7, 8])
+          for (final version in [1, 2, 3, 4, 5, 6, 7, 8, 9])
             File('${directory.path}/dawaa_en_v$version.db'),
         ];
         for (final old in legacy) {
           await old.writeAsString('old');
         }
-        final file = File('${directory.path}/dawaa_en_v9.db');
+        final file = File('${directory.path}/dawaa_en_v10.db');
         for (var attempt = 0; attempt < 2; attempt++) {
           if (attempt == 1) await file.writeAsString('truncated');
           var extracting = false;
@@ -986,6 +986,78 @@ void main() {
         expect(
           omep['keywords_json'] as String,
           isNot(contains('Asthma / COPD')),
+        );
+      },
+    );
+
+    test(
+      'All 2,425 monographs have clean sequential numbering without stub lines',
+      () async {
+        final numberedFields = [
+          'what_it_is_for',
+          'how_to_take',
+          'missed_dose',
+          'overdose',
+          'common_side_effects',
+          'serious_side_effects',
+          'who_can_cannot_take',
+          'pregnancy_breastfeeding',
+          'interactions',
+          'food_alcohol',
+        ];
+        final rows = await reference.rawQuery(
+          'SELECT ingredient_id, summary, ${numberedFields.join(', ')} FROM monographs',
+        );
+        final stubLine = RegExp(r'^\d+\.\s*\d*\.?$');
+        final doubleNum = RegExp(r'^\d+\.\s+\d+[\.\)]\s+');
+        final sumNum = RegExp(r'^\s*\d+[\.\)]\s+');
+        for (final row in rows) {
+          final id = row['ingredient_id'] as int;
+          final summary = row['summary'] as String?;
+          if (summary != null && summary.isNotEmpty) {
+            expect(
+              sumNum.hasMatch(summary),
+              isFalse,
+              reason: 'Ingredient $id summary has leading number: $summary',
+            );
+          }
+          for (final f in numberedFields) {
+            final text = row[f] as String?;
+            if (text == null || text.isEmpty) continue;
+            final lines = text.split('\n');
+            for (var i = 0; i < lines.length; i++) {
+              final ln = lines[i];
+              expect(
+                stubLine.hasMatch(ln),
+                isFalse,
+                reason: 'Stub line in [$id:$f]: "$ln"',
+              );
+              expect(
+                doubleNum.hasMatch(ln),
+                isFalse,
+                reason: 'Double-numbered line in [$id:$f]: "$ln"',
+              );
+              final match = RegExp(r'^(\d+)\.\s+(.+)$').firstMatch(ln);
+              expect(
+                match != null && int.parse(match.group(1)!) == i + 1,
+                isTrue,
+                reason: 'Non-sequential line in [$id:$f]: "$ln"',
+              );
+            }
+          }
+        }
+
+        final para = (await reference.query(
+          'monographs',
+          columns: ['how_to_take'],
+          where: 'ingredient_id = ?',
+          whereArgs: [684],
+        )).single['how_to_take'] as String;
+        final paraLines = para.split('\n');
+        expect(paraLines, hasLength(4));
+        expect(
+          paraLines.first,
+          startsWith('1. Adults and adolescents 12 years and older:'),
         );
       },
     );

@@ -70,8 +70,24 @@ class _MonographViewState extends State<MonographView> {
   int _jumpRequest = 0;
   final _open = {_Section.indications, _Section.dosage};
 
-  static final _prefix = RegExp(r'^\d+\.\s+');
+  static final _prefix = RegExp(r'^\s*\d+[\.\)](?:\s+|$)');
+  static final _stubOnly = RegExp(r'^[\d\.\)\-\u2022:;,\s]*$');
   late Map<_Section, _SectionData> _sections;
+
+  static String _stripLeadingNumbers(String line) {
+    var current = line.trim();
+    while (true) {
+      final next = current.replaceFirst(_prefix, '').trim();
+      if (next == current) return current;
+      current = next;
+    }
+  }
+
+  static List<String> _cleanPoints(String raw) => raw
+      .split('\n')
+      .map(_stripLeadingNumbers)
+      .where((line) => line.isNotEmpty && !_stubOnly.hasMatch(line))
+      .toList(growable: false);
 
   @override
   void initState() {
@@ -92,21 +108,20 @@ class _MonographViewState extends State<MonographView> {
       _Section.food: m.foodAlcohol,
       _Section.overdose: m.overdose,
     }..removeWhere((_, text) => text == null || text.trim().isEmpty);
-    return {
-      for (final entry in values.entries)
-        entry.key: (
-          keywords: MonographKeywordExtractor.forSection(
-            m,
-            entry.key,
-            entry.value!,
-          ),
-          points: entry.value!
-              .split('\n')
-              .map((line) => line.trim().replaceFirst(_prefix, ''))
-              .where((line) => line.isNotEmpty)
-              .toList(growable: false),
+    final result = <_Section, _SectionData>{};
+    for (final entry in values.entries) {
+      final points = _cleanPoints(entry.value!);
+      if (points.isEmpty) continue;
+      result[entry.key] = (
+        keywords: MonographKeywordExtractor.forSection(
+          m,
+          entry.key,
+          entry.value!,
         ),
-    };
+        points: points,
+      );
+    }
+    return result;
   }
 
   void _jump(_Section section) {
@@ -176,8 +191,9 @@ class _MonographViewState extends State<MonographView> {
                 }),
               ),
             ),
-          if (m.summary?.trim().isNotEmpty ?? false)
-            _ReadingCard(summary: m.summary!.trim()),
+          if (m.summary != null &&
+              _stripLeadingNumbers(m.summary!).isNotEmpty)
+            _ReadingCard(summary: _stripLeadingNumbers(m.summary!)),
           if (jumps.isNotEmpty)
             SingleChildScrollView(
               key: ValueKey(m.ingredientId),

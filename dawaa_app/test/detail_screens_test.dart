@@ -745,4 +745,71 @@ void main() {
       isNot(first),
     );
   });
+
+  testWidgets(
+    'MonographView renders CETAL dosage item 1 directly and strips malformed stub lines',
+    (tester) async {
+      await loadSettings();
+      final cetal = (await db.searchProducts('CETAL 500 MG')).singleWhere(
+        (p) => p.tradeName == 'CETAL 500 MG 20 TABS.',
+      );
+      final detail = (await db.getProductDetail(cetal.id))!;
+      final notes = detail.monographs.single;
+      await show(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: MonographView(monograph: notes, showProductDosingNote: true),
+          ),
+        ),
+      );
+      final dosingCard = find
+          .ancestor(
+            of: find.text('Dosage & Administration'),
+            matching: find.byType(Card),
+          )
+          .first;
+      expect(
+        find.descendant(
+          of: dosingCard,
+          matching: find.textContaining(
+            'Adults and adolescents 12 years and older:',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: dosingCard, matching: find.text('1.')),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: dosingCard, matching: find.text('2.')),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: dosingCard, matching: find.text('3.')),
+        findsNothing,
+      );
+
+      final malformed = ClinicalMonograph.fromMap({
+        'ingredient_id': -101,
+        'ingredient_name': 'StubTest',
+        'summary': '1) Plain overview prose.',
+        'how_to_take': '1. 1.\n2. 2.\n3.\n-\n4. 1. Take 5 mg once daily.',
+      });
+      await show(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: MonographView(monograph: malformed),
+          ),
+        ),
+      );
+      expect(find.text('Plain overview prose.'), findsOneWidget);
+      expect(find.text('Take 5 mg once daily.'), findsOneWidget);
+      expect(find.text('1.'), findsNothing);
+      expect(find.text('2.'), findsNothing);
+      expect(find.text('1. Take 5 mg once daily.'), findsNothing);
+    },
+  );
 }

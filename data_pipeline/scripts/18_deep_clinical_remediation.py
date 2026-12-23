@@ -674,6 +674,43 @@ def derive_canonical_route(trade_name: str, current_route: str) -> str:
     return cur
 
 
+LEADING_NUM_RE = re.compile(r"^\s*\d+[\.\)](?:\s+|$)")
+EMPTY_OR_STUB_RE = re.compile(r"^[\d\.\)\-\u2022:;,\s]*$")
+
+
+def strip_all_leading_numbers(line: str) -> str:
+    cur = line.strip()
+    while True:
+        nxt = LEADING_NUM_RE.sub("", cur, count=1).strip()
+        if nxt == cur:
+            break
+        cur = nxt
+    return cur
+
+
+def normalize_numbered_field(val: str, is_summary: bool = False):
+    """Strip repeated leading numbers, discard number/punctuation stubs, renumber sequentially."""
+    if not val:
+        return None
+    raw_lines = [strip_all_leading_numbers(ln) for ln in val.split("\n")]
+    kept = []
+    for ln in raw_lines:
+        ln = re.sub(r"^\s*\]\s*", "", ln).strip()
+        if not ln or EMPTY_OR_STUB_RE.match(ln):
+            continue
+        if is_summary:
+            kept.append(ln)
+            continue
+        if ln[0].islower():
+            ln = ln[0].upper() + ln[1:]
+        kept.append(ln)
+    if not kept:
+        return None
+    if is_summary:
+        return " ".join(kept)
+    return "\n".join(f"{idx}. {ln}" for idx, ln in enumerate(kept, 1))
+
+
 def clean_junk_and_initials(text: str, field: str, drug_name: str, iid: int) -> str:
     if not text:
         return text
@@ -711,6 +748,14 @@ def clean_junk_and_initials(text: str, field: str, drug_name: str, iid: int) -> 
     s = re.sub(r"^\s*®\s+is\s+indicated\b", f"{drug_name} is indicated", s)
     s = re.sub(r"^(\d+\.\s*)?®\s+is\s+indicated\b", lambda m: f"{m.group(1) or ''}{drug_name} is indicated", s)
     s = re.sub(r"^(1\.\s*)Is\s+contraindicated\b", lambda m: f"{m.group(1) or ''}{drug_name} is contraindicated", s)
+    # Strip repeated leading bullet numbers BEFORE splitting sentences so "1. Adults" never splits into "1.\nAdults".
+    pre_lines = []
+    for raw_ln in s.split("\n"):
+        ln_clean = strip_all_leading_numbers(raw_ln)
+        if not ln_clean or EMPTY_OR_STUB_RE.match(ln_clean):
+            continue
+        pre_lines.append(ln_clean)
+    s = "\n".join(pre_lines)
     # Split fused adult/pediatric dosing sentences onto separate bullets
     if field == "how_to_take":
         s = re.sub(
@@ -721,13 +766,14 @@ def clean_junk_and_initials(text: str, field: str, drug_name: str, iid: int) -> 
             s,
         )
     # Normalize per-line whitespace, remove empty noise headers & fix spacing
-    raw_lines = [re.sub(r"^\d+\.\s*", "", ln).strip() for ln in s.split("\n") if ln.strip()]
+    raw_lines = [strip_all_leading_numbers(ln) for ln in s.split("\n") if ln.strip()]
     kept = []
     for ln in raw_lines:
         ln = re.sub(r"[ \t]{2,}", " ", ln)
         ln = re.sub(r"\s+([,.;:])", r"\1", ln)
+        ln = re.sub(r"^\s*\]\s*", "", ln)
         ln = ln.strip(" -*;:,/")
-        if not ln:
+        if not ln or EMPTY_OR_STUB_RE.match(ln):
             continue
         if NOISE_HEADER_LINES.match(ln):
             continue
@@ -1096,6 +1142,10 @@ def main():
             vals["how_to_take"] = ROUTE_VERIFY_LINE
             touched_override = True
             neutral_count += 1
+
+        # Step 4b2: Global idempotent normalization across ALL 11 fields.
+        for f in TEXT_FIELDS:
+            vals[f] = normalize_numbered_field(vals[f], is_summary=(f == "summary"))
 
         # Step 4c: Recompute keywords_json cleanly with Fix 7 false-badge guards across ALL 2,425 monographs.
         kw_map = {}
