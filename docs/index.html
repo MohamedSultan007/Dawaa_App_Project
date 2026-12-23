@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dawaa: offline drug reference for Egypt and UK (BNF)</title>
+  <meta name="description" content="Free offline Android drug reference for Egyptian (EG) and UK (BNF) formularies. 51,021 medicines, no ads, no account, no internet permission.">
+  <meta name="theme-color" content="#F3F7FA">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Social cards need absolute image URLs. After publishing, put your full site address
+       in front of assets/banner.png in og:image and twitter:image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dawaa: offline drug reference for Egypt and UK (BNF)">
+  <meta property="og:description" content="100% offline clinical drug reference for Egyptian (EG) and UK (BNF) formularies.">
+  <meta property="og:image" content="https://mohamedsultan007.github.io/Dawaa_App_Progect/assets/banner.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dawaa: offline drug reference for Egypt and UK (BNF)">
+  <meta name="twitter:description" content="100% offline clinical drug reference for Egyptian (EG) and UK (BNF) formularies.">
+  <meta name="twitter:image" content="https://mohamedsultan007.github.io/Dawaa_App_Progect/assets/banner.png">
+
+  <!-- Softer clinical font pairing: Figtree (headings) + Nunito Sans (body/UI) + JetBrains Mono (technical tokens) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Nunito+Sans:wght@400;500;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="" width="32" height="32">
+        <span>Dawaa</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to Graphite Dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">Android app for Egyptian (EG) and UK (BNF) formularies</p>
+          <h1 id="hero-title">Offline clinical drug reference</h1>
+          <p class="lead">Look up 51,021 medicines, their equivalents and therapeutic alternatives, and structured monographs. The database sits on your phone, and the app has no internet permission.</p>
+          <a class="btn" href="https://github.com/MohamedSultan007/Dawaa_App_Progect/releases/download/v1.0.2/Dawaa-v1.0.2-release.apk">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11m0 0 4.5-4.5M12 14.5 7.5 10M4.5 20h15"/></svg>
+            <span>Download APK</span>
+            <span class="btn-meta">v1.0.2 &middot; 65.8 MB</span>
+          </a>
+          <p class="release-line">Android 7.0+ &middot; Free &middot; No ads &middot; Zero internet permission</p>
+          <p class="sub-link"><a href="https://github.com/MohamedSultan007/Dawaa_App_Progect/releases">All releases on GitHub</a></p>
+          <p class="audience">For healthcare professionals and medical or pharmacy students.</p>
+        </div>
+        <div class="hero-showcase">
+          <div class="hero-phones">
+            <a class="hero-phone hero-phone--front" href="assets/screen-monograph.png" data-lightbox data-caption="Structured monograph: paracetamol indications and dosing, with the dosing context notice.">
+              <span class="hero-phone-screen">
+                <img src="assets/screen-monograph.png" alt="Dawaa monograph screen showing numbered indications and dosing points for paracetamol" width="800" height="1642">
+              </span>
+            </a>
+            <a class="hero-phone hero-phone--back hero-phone--back-light" href="assets/screen-filters.png" data-lightbox data-caption="Pain &amp; Anti-Inflammatories filtered to tablets and capsules, with EGP prices.">
+              <span class="hero-phone-screen">
+                <img src="assets/screen-filters.png" alt="Specialty screen listing ibuprofen tablets with EGP prices and dosage-form filters" width="800" height="1642">
+              </span>
+            </a>
+            <a class="hero-phone hero-phone--back hero-phone--back-dark" href="assets/screen-home-dark.png" data-lightbox data-caption="Home screen in Graphite Dark mode.">
+              <span class="hero-phone-screen">
+                <img src="assets/screen-home-dark.png" alt="Dawaa home screen in Graphite Dark mode with search field and specialty shortcuts" width="800" height="1642">
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="database-title">
+      <div class="wrap ledger-layout">
+        <div class="ledger-header">
+          <h2 class="section-title" id="database-title">Database contents</h2>
+          <p class="section-intro">Counts from the SQLite database embedded in release <code>v1.0.2</code>. Everything is queried locally on the device.</p>
+          <p class="footnote">Clinical monographs cover 2,425 of the 7,787 active ingredients.</p>
+        </div>
+        <dl class="ledger">
+          <div class="ledger-row ledger-total">
+            <dt>Total medicines</dt>
+            <dd>51,021</dd>
+          </div>
+          <div class="ledger-row ledger-sub">
+            <dt>Egyptian market products, with EGP pricing</dt>
+            <dd>25,070</dd>
+          </div>
+          <div class="ledger-row ledger-sub">
+            <dt>UK BNF formulary entries</dt>
+            <dd>25,951</dd>
+          </div>
+          <div class="ledger-row ledger-group-start">
+            <dt>Active ingredients</dt>
+            <dd>7,787</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Structured clinical monographs</dt>
+            <dd>2,425</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Medical specialties</dt>
+            <dd>16</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 class="section-title" id="features-title">What it does</h2>
+        <p class="section-intro">Five functions, all of which work without a connection.</p>
+        <ul class="features">
+          <li>
+            <h3>Search by brand or ingredient</h3>
+            <p>Completions appear as you type, one line each, with pack sizes merged.</p>
+            <p>Results are ranked by prefix match and clinical frequency.</p>
+          </li>
+          <li>
+            <h3>16 medical specialties</h3>
+            <p>Filter by subgroup and dosage form: tablets and capsules, syrups, injections, drops, topical and inhalers.</p>
+            <p>Pain &amp; Anti-Inflammatories groups analgesics (BNF 4.7) alongside NSAIDs.</p>
+          </li>
+          <li>
+            <h3>Full monographs</h3>
+            <p>Text is not cut short. It is set out as numbered points under clinical tags.</p>
+            <ul class="tags">
+              <li>Indications</li>
+              <li>Dosing</li>
+              <li>Contraindications</li>
+              <li>Pregnancy &amp; lactation</li>
+              <li>Warnings</li>
+              <li>Side effects</li>
+              <li>Interactions</li>
+              <li>Overdose</li>
+            </ul>
+            <p>Dosing is ingredient-level, with notices on strength, route and combination products.</p>
+          </li>
+          <li>
+            <h3>Equivalents and therapeutic alternatives</h3>
+            <p>Equivalents match the exact ingredient. Alternatives share a class and are ranked by subclass, so dihydropyridine calcium-channel blockers come before verapamil or diltiazem.</p>
+            <p>Matching form and strength come first. Filter by Egypt (EG), UK or All, starting from the product's own market. Sort by common use or lowest EGP price.</p>
+            <p>A caution notice is shown for switching.</p>
+          </li>
+          <li>
+            <h3>Readable on a shift</h3>
+            <p>Light mode by default, with an optional Graphite Dark mode for night shifts.</p>
+            <p>Clinical text can be scaled to four sizes.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section band" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="wrap">
+        <h2 class="section-title" id="screenshots-title">Screenshots</h2>
+        <p class="section-intro">Swipe, use the arrows, or pick a screen below to rotate through the deck. Click the centered screen to enlarge it.</p>
+
+        <div class="drawer" data-drawer aria-roledescription="carousel" aria-label="App screenshots">
+          <div class="drawer-stage" data-drawer-stage>
+            <button type="button" class="drawer-nav drawer-prev" data-drawer-prev aria-label="Previous screenshot">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+
+            <div class="drawer-track" data-drawer-track>
+              <figure class="drawer-slide" data-slide data-index="0" data-pos="center" data-title="Live search" data-caption="Completions for &quot;pan&quot; with the Egypt filter.">
+                <a class="drawer-card" href="assets/screen-home-light.png" data-lightbox data-lightbox-gallery="0" data-caption="Live search: completions for &quot;pan&quot; with the Egypt filter.">
+                  <img src="assets/screen-home-light.png" alt="Search screen listing brand completions for the letters pan" width="800" height="1642">
+                </a>
+                <figcaption class="drawer-fallback-caption"><strong>Live search</strong>Completions for &quot;pan&quot; with the Egypt filter.</figcaption>
+              </figure>
+
+              <figure class="drawer-slide" data-slide data-index="1" data-pos="next-1" data-title="Monograph" data-caption="Numbered points, tags and the dosing context notice.">
+                <a class="drawer-card" href="assets/screen-monograph.png" data-lightbox data-lightbox-gallery="1" data-caption="Structured monograph: paracetamol indications and dosing, with the dosing context notice.">
+                  <img src="assets/screen-monograph.png" alt="Monograph screen with numbered indications, dose tags and a notice about ingredient-level dosing" width="800" height="1642">
+                </a>
+                <figcaption class="drawer-fallback-caption"><strong>Monograph</strong>Numbered points, tags and the dosing context notice.</figcaption>
+              </figure>
+
+              <figure class="drawer-slide" data-slide data-index="2" data-pos="next-2" data-title="Graphite Dark" data-caption="Home screen for night shifts.">
+                <a class="drawer-card" href="assets/screen-home-dark.png" data-lightbox data-lightbox-gallery="2" data-caption="Home screen in Graphite Dark mode.">
+                  <img src="assets/screen-home-dark.png" alt="Home screen in Graphite Dark mode" width="800" height="1642">
+                </a>
+                <figcaption class="drawer-fallback-caption"><strong>Graphite Dark</strong>Home screen for night shifts.</figcaption>
+              </figure>
+
+              <figure class="drawer-slide" data-slide data-index="3" data-pos="back" data-title="Filters" data-caption="Specialty and dosage form, with EGP prices.">
+                <a class="drawer-card" href="assets/screen-filters.png" data-lightbox data-lightbox-gallery="3" data-caption="Pain &amp; Anti-Inflammatories filtered to tablets and capsules, with EGP prices.">
+                  <img src="assets/screen-filters.png" alt="Specialty screen listing ibuprofen tablets with EGP prices and dosage-form filters" width="800" height="1642">
+                </a>
+                <figcaption class="drawer-fallback-caption"><strong>Filters</strong>Specialty and dosage form, with EGP prices.</figcaption>
+              </figure>
+
+              <figure class="drawer-slide" data-slide data-index="4" data-pos="prev-2" data-title="Alternatives" data-caption="Amlodipine 10 mg, with market filter and caution notice.">
+                <a class="drawer-card" href="assets/screen-alternatives.png" data-lightbox data-lightbox-gallery="4" data-caption="Therapeutic alternatives to amlodipine 10 mg, with market filter and caution notice.">
+                  <img src="assets/screen-alternatives.png" alt="Alternatives tab for amlodipine 10 mg showing a caution notice and EG and UK filters" width="800" height="1642">
+                </a>
+                <figcaption class="drawer-fallback-caption"><strong>Alternatives</strong>Amlodipine 10 mg, with market filter and caution notice.</figcaption>
+              </figure>
+
+              <figure class="drawer-slide" data-slide data-index="5" data-pos="prev-1" data-title="Database" data-caption="Totals, sources and the Dec 2026 pricing note.">
+                <a class="drawer-card" href="assets/screen-database.png" data-lightbox data-lightbox-gallery="5" data-caption="Offline database summary, disclaimer and data sources.">
+                  <img src="assets/screen-database.png" alt="Settings screen with database totals, clinical disclaimer and data sources" width="800" height="1642">
+                </a>
+                <figcaption class="drawer-fallback-caption"><strong>Database</strong>Totals, sources and the Dec 2026 pricing note.</figcaption>
+              </figure>
+            </div>
+
+            <button type="button" class="drawer-nav drawer-next" data-drawer-next aria-label="Next screenshot">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="drawer-meta" aria-live="polite">
+            <p class="drawer-caption">
+              <strong data-drawer-title>Live search</strong>
+              <span data-drawer-caption>Completions for &quot;pan&quot; with the Egypt filter.</span>
+            </p>
+            <span class="drawer-count" data-drawer-count>01 / 06</span>
+          </div>
+
+          <div class="drawer-tabs" role="tablist" aria-label="Choose screenshot">
+            <button type="button" role="tab" class="drawer-tab" data-drawer-tab="0" aria-selected="true">Search</button>
+            <button type="button" role="tab" class="drawer-tab" data-drawer-tab="1" aria-selected="false">Monograph</button>
+            <button type="button" role="tab" class="drawer-tab" data-drawer-tab="2" aria-selected="false">Dark</button>
+            <button type="button" role="tab" class="drawer-tab" data-drawer-tab="3" aria-selected="false">Filters</button>
+            <button type="button" role="tab" class="drawer-tab" data-drawer-tab="4" aria-selected="false">Alternatives</button>
+            <button type="button" role="tab" class="drawer-tab" data-drawer-tab="5" aria-selected="false">Database</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 class="section-title" id="install-title">Install the APK</h2>
+        <p class="section-intro">One universal file for Android 7.0 and higher.</p>
+        <div class="install-grid">
+          <div>
+            <ol class="steps">
+              <li>
+                <div>
+                  <h3>Download the APK</h3>
+                  <p><a href="https://github.com/MohamedSultan007/Dawaa_App_Progect/releases/download/v1.0.2/Dawaa-v1.0.2-release.apk">Dawaa-v1.0.2-release.apk</a>, 65.8 MB.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Allow &quot;Install unknown apps&quot;</h3>
+                  <p>Android asks you to allow it for your browser. You can turn it off again afterwards.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Install and open</h3>
+                  <p>Open the file, install it, and use Dawaa offline.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="table-title" id="verify-title">Verify the file</h3>
+            <table class="verify" aria-labelledby="verify-title">
+              <tbody>
+                <tr><th scope="row">Version</th><td>1.0.2 (Build 3)</td></tr>
+                <tr><th scope="row">Package</th><td>com.dawaa</td></tr>
+                <tr><th scope="row">Architectures</th><td>arm64-v8a, armeabi-v7a, x86_64</td></tr>
+                <tr><th scope="row">Size</th><td>65.8 MB (68,968,663 bytes)</td></tr>
+                <tr><th scope="row">Permissions</th><td>None &mdash; zero INTERNET access</td></tr>
+                <tr><th scope="row">SHA-256</th><td><code class="hash">ec69c0fee84bb3e012328021b3e7d74c1b3623fc334bcf4ec794a9c2d50ae3f8</code></td></tr>
+              </tbody>
+            </table>
+            <p class="footnote">A package inspector may list <code>com.dawaa.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. It is an internal AndroidX entry and gives the app no access to your data or the network.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <h2 class="section-title" id="sources-title">Sources and disclaimer</h2>
+        <p class="section-intro">Where the data comes from, and its limits.</p>
+        <dl class="sources">
+          <div>
+            <dt>Egyptian market and EGP pricing</dt>
+            <dd>Egyptian pharmaceutical catalog snapshot (Dec 2026). Verify the current retail pharmacy price before dispensing.</dd>
+          </div>
+          <div>
+            <dt>BNF classification and UK formulary</dt>
+            <dd>NHSBSA Open Data Portal (Open Government Licence v3.0). Contains public sector information licensed under the Open Government Licence v3.0.</dd>
+          </div>
+          <div>
+            <dt>Clinical monographs</dt>
+            <dd>openFDA / DailyMed and PubChem / NIH (NCIt, LiverTox, LactMed). Monographs originate from US FDA/NIH labels. Indications and dosing may differ from UK BNF or Egyptian Drug Authority (EDA) guidelines.</dd>
+          </div>
+        </dl>
+        <div class="callout">
+          <h3>Clinical disclaimer</h3>
+          <p>Dawaa is intended as a quick offline reference and educational aid for licensed healthcare professionals and medical or pharmacy students. Always verify dosing, contraindications, and interactions against official prescribing information and local clinical guidelines.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="footer-brand"><img src="assets/logo.png" alt="" width="28" height="28"><span>Dawaa</span></p>
+        <p>Developed by Mohamed Sultan</p>
+        <p>&copy; 2026 Mohamed Sultan</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:s2025.mohamed.soltan@cis.dmu.edu.eg">s2025.mohamed.soltan@cis.dmu.edu.eg</a></li>
+        <li><a href="https://github.com/MohamedSultan007/Dawaa_App_Progect">GitHub repository</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Enlarged image">
+    <div class="lightbox-bar">
+      <p data-lightbox-caption></p>
+      <div class="lightbox-actions">
+        <button type="button" data-lightbox-prev aria-label="Previous screenshot" hidden>Prev</button>
+        <button type="button" data-lightbox-next aria-label="Next screenshot" hidden>Next</button>
+        <button type="button" data-lightbox-close>Close</button>
+      </div>
+    </div>
+    <img src="assets/screen-home-light.png" alt="" width="800" height="1642">
+  </dialog>
+</body>
+</html>
